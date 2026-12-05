@@ -920,7 +920,6 @@ public final class VideoInformation extends BaseVideoInformation {
 
         Logger.printDebug(() -> "isLiveStream: " + nowLive);
         RememberPlaybackSpeedPatch.onLiveStreamChanged(nowLive);
-        SkipLiveShortsPatch.onLiveStreamChanged(nowLive);
     }
 
     /**
