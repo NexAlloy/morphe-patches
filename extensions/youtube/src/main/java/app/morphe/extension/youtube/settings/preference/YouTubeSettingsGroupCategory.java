@@ -63,7 +63,7 @@ public class YouTubeSettingsGroupCategory extends SettingsGroupCategory {
                 Color.red(foreground), Color.green(foreground), Color.blue(foreground)));
         LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp1);
-        dividerParams.topMargin = Dim.dp8;
+        dividerParams.bottomMargin = Dim.dp8;
         layout.addView(divider, dividerParams);
 
         layout.addView(category, new LinearLayout.LayoutParams(
@@ -76,9 +76,9 @@ public class YouTubeSettingsGroupCategory extends SettingsGroupCategory {
         super.onBindView(view);
 
         // Rows are reused for other sections, so the line is shown or hidden on every bind.
-        // The first section has no line above it.
+        // The first section has no line above it, but keeps its space like the YouTube settings.
         PreferenceGroup parent = getParent();
         final boolean isFirstSection = parent != null && parent.getPreference(0) == this;
-        view.findViewWithTag(DIVIDER_TAG).setVisibility(isFirstSection ? View.GONE : View.VISIBLE);
+        view.findViewWithTag(DIVIDER_TAG).setVisibility(isFirstSection ? View.INVISIBLE : View.VISIBLE);
     }
 }
