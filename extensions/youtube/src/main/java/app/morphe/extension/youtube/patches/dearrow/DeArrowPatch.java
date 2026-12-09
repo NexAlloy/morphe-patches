@@ -178,15 +178,14 @@ public final class DeArrowPatch {
 
     /**
      * Available if the DeArrow icon can be shown before the titles: if DeArrow titles are used,
-     * or if DeArrow thumbnails are used and the original titles are restored, as the icon
-     * is shown only where titles are replaced.
+     * or if thumbnails are replaced with DeArrow thumbnails or still captures and the original titles
+     * are restored, as the icon is shown only where titles are replaced.
      */
     public static final class DeArrowTitleIconAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
             return DeArrowTitlesAvailability.usingDeArrowTitlesAnywhere()
-                    || (DeArrowThumbnailsAvailability.usingDeArrowThumbnailsAnywhere()
-                    && Settings.RESTORE_ORIGINAL_TITLES.get());
+                    || (replacesThumbnailsAnywhere() && Settings.RESTORE_ORIGINAL_TITLES.get());
         }
 
         @Override
@@ -433,16 +432,6 @@ public final class DeArrowPatch {
         );
     }
 
-    /**
-     * Does not start fetching the branding. Can be called on any thread.
-     *
-     * @return If the thumbnail of the video is replaced with its crowdsourced DeArrow thumbnail
-     *         for the current navigation.
-     */
-    static boolean showsDeArrowThumbnailForCurrentNavigation(String videoId) {
-        return showsDeArrowThumbnail(thumbnailOptionForCurrentNavigation(), videoId);
-    }
-
     private static boolean showsDeArrowThumbnail(ThumbnailOption option, String videoId) {
         return option.useDeArrow && canUseDeArrowAPI()
                 && !isThumbnailUnavailable(videoId) && DeArrowBrandingRequest.hasThumbnailIfFetched(videoId);
@@ -456,7 +445,18 @@ public final class DeArrowPatch {
      */
     static boolean replacesThumbnailForCurrentNavigation(String videoId) {
         ThumbnailOption option = thumbnailOptionForCurrentNavigation();
-        return option.useStillImages || showsDeArrowThumbnail(option, videoId);
+        return (option.useStillImages && isStillCaptureAvailable(videoId)) || showsDeArrowThumbnail(option, videoId);
+    }
+
+    /**
+     * @return If a still capture of the video is shown instead of the original thumbnail,
+     *         which is not known until a still capture fails to load.
+     */
+    private static boolean isStillCaptureAvailable(String videoId) {
+        UnavailableQualities unavailable = UnavailableQualities.unavailableVideoIdLookup.get(videoId);
+        // The highest quality, which falls back to a lower quality if available.
+        return unavailable == null
+                || unavailable.getAvailableQuality(videoId, ThumbnailQuality.MAXRESDEFAULT) != null;
     }
 
     /**
@@ -622,7 +622,7 @@ public final class DeArrowPatch {
     /**
      * @return If the thumbnails of any navigation are replaced, with DeArrow thumbnails or still captures.
      */
-    private static boolean replacesThumbnailsAnywhere() {
+    static boolean replacesThumbnailsAnywhere() {
         return Settings.DEARROW_THUMBNAIL_HOME.get() != ThumbnailOption.ORIGINAL
                 || Settings.DEARROW_THUMBNAIL_SUBSCRIPTIONS.get() != ThumbnailOption.ORIGINAL
                 || Settings.DEARROW_THUMBNAIL_LIBRARY.get() != ThumbnailOption.ORIGINAL
@@ -906,6 +906,10 @@ public final class DeArrowPatch {
                         decodedURL.videoId, key -> new UnavailableQualities()
                 ).setNotAvailable(decodedURL.videoId, quality);
                 loadThumbnailAgain(decodedURL.videoId, false);
+                if (!isStillCaptureAvailable(decodedURL.videoId)) {
+                    // The original thumbnail is shown, so the DeArrow icon of the still capture is removed.
+                    LithoRelayoutPatch.relayoutOutdatedTexts();
+                }
             }
         } catch (Exception ex) {
             Logger.printException(() -> "Callback success error", ex);
