@@ -302,7 +302,8 @@ public abstract class BaseSearchViewController {
             otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
                     "morphe_settings_language", str("morphe_language_title"), this::showLanguageDialog));
             otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
-                    "morphe_settings_screen_about", str("morphe_about_screen_title"), this::showAboutDialog));
+                    ToolbarButtons.APP_INFO_ICON, ToolbarButtons.APP_INFO_ICON_BOLD,
+                    str("morphe_about_screen_title"), this::showAboutDialog));
         }
     }
 
@@ -321,6 +322,8 @@ public abstract class BaseSearchViewController {
         searchMenuItem.setVisible(false);
         toolbar.setTitle("");
         searchView.setQueryHint(SettingsNamePatch.getSettingsName());
+        // The hint is only the settings name, so TalkBack gets a label that says what tapping does.
+        searchEditText.setContentDescription(str("morphe_settings_search_idle_description"));
         // Not focusable, so the keyboard does not open with the settings.
         searchEditText.setFocusable(false);
         searchEditText.setOnClickListener(v -> {
@@ -602,6 +605,7 @@ public abstract class BaseSearchViewController {
         if (useWideSearchBar()) {
             searchEditText.setFocusableInTouchMode(true);
             searchView.setQueryHint(str("morphe_settings_search_hint"));
+            searchEditText.setContentDescription(null);
             setSearchViewEndMargin(Dim.dp8);
         }
         Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(preferenceChangeListener);

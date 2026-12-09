@@ -188,6 +188,7 @@
         <item>STABLE</item>
         <item>DEV</item>
     </string-array>
+    <!-- misc.assistant.settingsAssistantPatch -->
     <!-- misc.debugging.enableDebuggingPatch -->
     <string-array name="morphe_debug_level_entries">
         <item>@string/morphe_debug_level_entry_disabled</item>

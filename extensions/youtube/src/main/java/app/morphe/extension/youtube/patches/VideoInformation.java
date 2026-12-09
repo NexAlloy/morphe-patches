@@ -13,6 +13,7 @@ package app.morphe.extension.youtube.patches;
 import static io.github.nexalloy.morphe.youtube.video.information.VideoInformationPatchKt.onUserSelectedPlaybackSpeed;
 
 import android.icu.text.NumberFormat;
+import android.view.View;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -51,6 +52,11 @@ public final class VideoInformation extends BaseVideoInformation {
         boolean patch_seekTo(long videoTime);
         void patch_seekToRelative(long videoTimeOffset);
         long patch_getVideoTime();
+        // Caption scope methods, added in 21.30+.
+        @Nullable
+        default Object patch_getCaptionSession() { return null; }
+        @Nullable
+        default View patch_getCaptionHostView() { return null; }
     }
 
     /**
