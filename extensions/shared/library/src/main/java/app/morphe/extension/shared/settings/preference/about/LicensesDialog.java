@@ -19,7 +19,6 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Collections;
@@ -71,7 +70,7 @@ class LicensesDialog extends AboutWebViewDialog {
      */
     private static final String LICENSE_ROUTE_PREFIX = "https://license/";
 
-    LicensesDialog(@NonNull Context context) {
+    LicensesDialog(Context context) {
         super(context, buildListHtml(context), false);
     }
 
