@@ -19,6 +19,8 @@ public class SharedSettings extends BaseSettings {
     public static final StringSetting SETTINGS_NAME = new StringSetting("morphe_settings_name", "DEFAULT", true);
 
     public static final BooleanSetting SETTINGS_SEARCH_HISTORY = new BooleanSetting("morphe_settings_search_history", TRUE, true);
+    /** The main settings screen shows a search bar with Language and About buttons, instead of the settings name and a search button. */
+    public static final BooleanSetting SETTINGS_SEARCH_BAR = new BooleanSetting("morphe_settings_search_bar", TRUE, true);
     public static final StringSetting SETTINGS_SEARCH_ENTRIES = new StringSetting("morphe_settings_search_entries", "");
 
     /** Days a dot is shown next to new settings. Used by YouTube, YouTube Music and Reddit. */
