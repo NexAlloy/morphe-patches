@@ -245,9 +245,13 @@ public class FeedCardLayoutPatch {
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
     private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
     /**
-     * Parameter of the playlist id in the url of the mixes.
+     * Parameter of the playlist id in the url of the mixes and the playlists.
      */
-    private static final String MIX_PLAYLIST_URL_PARAMETER = "list";
+    private static final String PLAYLIST_URL_PARAMETER = "list";
+    /**
+     * Path of the url of the playlists.
+     */
+    private static final String PLAYLIST_URL_PATH = "/playlist";
     /**
      * Values of the playlists and the mixes of the classic layout.
      */
@@ -607,6 +611,14 @@ public class FeedCardLayoutPatch {
      * The list item whose spacing is set, until its element is known.
      */
     private static WeakReference<View> dividerItemView = new WeakReference<>(null);
+    /**
+     * If the comment button of a card is opening the comments panel.
+     */
+    private static boolean openingCommentsPanel;
+    /**
+     * The engagement panel controller that shows the comments panel that the comment button of the cards opens.
+     */
+    private static WeakReference<Object> commentsPanelController = new WeakReference<>(null);
     /**
      * Whether the elements are shelves with the card layout, by the bytes of the converted element.
      * The arrays are compared by identity.
@@ -1044,18 +1056,26 @@ public class FeedCardLayoutPatch {
                         }
 
                         // Playlists open their page, and show the number of videos instead of the duration.
+                        // The playlists below the player play their videos instead, and are known by their url.
                         // Mixes open their first video, and show the mix badge instead of the duration.
                         InnertubeCommandHolder onTap = InnertubeCommandHolder.parseFrom(data.getOnTap());
+                        Uri url = Uri.parse(videoData.getUrl());
                         final boolean isMix = thumbnail.getIsMix();
-                        final boolean isPlaylist = isMix || onTap.getInnertubeCommand().hasBrowseEndpoint();
+                        final boolean hasPlaylistPage = onTap.getInnertubeCommand().hasBrowseEndpoint();
+                        final boolean isPlaylist = isMix || hasPlaylistPage || PLAYLIST_URL_PATH.equals(url.getPath());
                         String contentId;
                         String badgeText;
                         String badgeLabel;
                         if (isPlaylist) {
                             if (isMix) {
                                 // The url of the mixes is the url of the first video in the mix playlist.
-                                contentId = Uri.parse(videoData.getUrl()).getQueryParameter(MIX_PLAYLIST_URL_PARAMETER);
+                                contentId = url.getQueryParameter(PLAYLIST_URL_PARAMETER);
                                 if (contentId == null || !contentId.startsWith(MIX_PLAYLIST_ID_PREFIX)) {
+                                    break toCard;
+                                }
+                            } else if (!hasPlaylistPage) {
+                                contentId = url.getQueryParameter(PLAYLIST_URL_PARAMETER);
+                                if (Utils.isEmpty(contentId)) {
                                     break toCard;
                                 }
                             } else {
@@ -2914,8 +2934,14 @@ public class FeedCardLayoutPatch {
                         ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD, renderer));
                 output.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_IDENTIFIER_FIELD, identifier);
             });
-            CommandRouterPatch.executeCommand(ProtoNode.encodeMessage(
-                    SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint), new HashMap<>());
+            // The app gets the controller of the panel while the command runs.
+            openingCommentsPanel = true;
+            try {
+                CommandRouterPatch.executeCommand(ProtoNode.encodeMessage(
+                        SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint), new HashMap<>());
+            } finally {
+                openingCommentsPanel = false;
+            }
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "openCommentsPanel failure", ex);
@@ -2942,13 +2968,55 @@ public class FeedCardLayoutPatch {
      * @return If the panel without a surface is shown over the feed, with the comments panel that the cards opened.
      */
     public static boolean showPanelOverFeed(@Nullable String shownPanelId) {
-        if (shownPanelId == null || !(Utils.equalsAny(shownPanelId, COMMENTS_PANEL_IDS)
-                || shownPanelId.startsWith(COMMENT_REPLIES_PANEL_ID_PREFIX))) {
+        if (!isCommentsPanel(shownPanelId)) {
             return false;
         }
 
         Logger.printDebug(() -> "Showing the panel over the feed, above: " + shownPanelId);
         return true;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param controller The engagement panel controller of the surface of a panel that the app shows.
+     */
+    public static void setPanelController(Object controller) {
+        if (openingCommentsPanel) {
+            commentsPanelController = new WeakReference<>(controller);
+        }
+    }
+
+    /**
+     * Injection point.
+     * The comments panel that the cards of the watch page open is shown over the watch page, by the controller
+     * of the panels of the feed, which the back button does not close while the watch page is open.
+     *
+     * @return The engagement panel controller that shows the comments panel of the cards, or null.
+     */
+    @Nullable
+    public static Object getCommentsPanelController() {
+        return ACTION_BUTTONS ? commentsPanelController.get() : null;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param shownPanelId The panel that the controller of the comments panel of the cards shows, if any.
+     * @return If the back button closes the panel, instead of the panel of the watch page or the watch page.
+     */
+    public static boolean closeCommentsPanelOnBack(@Nullable String shownPanelId) {
+        if (!isCommentsPanel(shownPanelId)) {
+            return false;
+        }
+
+        Logger.printDebug(() -> "Closing the panel over the watch page: " + shownPanelId);
+        return true;
+    }
+
+    private static boolean isCommentsPanel(@Nullable String panelId) {
+        return panelId != null && (Utils.equalsAny(panelId, COMMENTS_PANEL_IDS)
+                || panelId.startsWith(COMMENT_REPLIES_PANEL_ID_PREFIX));
     }
 
     /**

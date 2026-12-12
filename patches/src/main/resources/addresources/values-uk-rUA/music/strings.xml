@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">Запам\'ятовувати стан повтору</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Запам\'ятовувати стан перемішування</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Перемішувати лише непрограні треки альбому</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Увімкнення перемішування під час відтворення альбому зберігає треки, які вже були відтворені до поточного, і перемішує лише решту</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Пауза за вимкненого звуку</string>
   <string name="morphe_music_pause_when_muted_summary">Призупиняє відтворення, коли системний звук вимкнено, і відновлює його, коли гучність збільшується</string>
@@ -434,6 +437,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_library_button_title">Приховати кнопку \"Бібліотека\"</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Приховати кнопку \"Підписка\"</string>
+  <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_downloads_button_title">Показувати кнопку \"Завантаження\"</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Якщо ввімкнено, натискання відкриває налаштування Morphe, а натискання й утримування відкриває налаштування YouTube Music. Вимкніть, щоб поміняти місцями</string>
   <string name="morphe_music_navigation_bar_glass_summary">Показує панель навігації як плаваючу закруглену напівпрозору капсулу</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Розмір і стиль скляної панелі навігації</string>
@@ -917,6 +922,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">Введіть назву пісні та виконавця</string>
   <string name="morphe_music_lyrics_search_google">Пошук у Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Жоден з увімкнених постачальників не може шукати інші пісні</string>
+  <string name="morphe_music_lyrics_import_ttml">Імпортувати TTML-файл</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Тексти пісень імпортовано з файлу</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">У файлі немає текстів пісень у форматі TTML</string>
   <string name="morphe_music_lyrics_saved">Збережено</string>
   <string name="morphe_music_lyrics_written_by">Автор: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Підсвічувати синхронізовані слова або склади</string>
