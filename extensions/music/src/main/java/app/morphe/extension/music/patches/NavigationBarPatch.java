@@ -35,7 +35,9 @@ import androidx.annotation.Nullable;
 import com.google.protobuf.MessageLite;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.Settings;
@@ -43,7 +45,10 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.ButtonRenderer;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.PivotBarItemRendererBytes;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.TextRun;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
+import app.morphe.extension.shared.patches.ButtonsOrder;
 
 @SuppressWarnings("unused")
 public class NavigationBarPatch {
@@ -76,7 +81,7 @@ public class NavigationBarPatch {
     }
 
     //
-    // Downloads and Settings buttons
+    // Downloads and Settings buttons, and the order of the buttons
     //
 
     /**
@@ -109,26 +114,61 @@ public class NavigationBarPatch {
     private static final String SETTINGS_LABEL_STRING_NAME = "settings";
 
     /**
-     * Injection point.
-     * Adds the Downloads and Settings buttons after the other buttons of the navigation bar.
-     *
-     * @param buttons Proto messages of the navigation buttons.
+     * Order of the navigation buttons, as their ids. Empty to keep the order of the server.
      */
-    public static List<Object> addNavigationButtons(List<Object> buttons) {
+    private static final List<String> NAVIGATION_BUTTONS_ORDER = ButtonsOrder.parseOrder(Settings.NAVIGATION_BUTTONS_ORDER);
+
+    /**
+     * Navigation buttons seen in the navigation bar, as id and label, in the order they were seen.
+     * Synchronized on itself.
+     */
+    public static final Map<String, String> discoveredNavigationButtons =
+            ButtonsOrder.loadDiscovered(Settings.NAVIGATION_BUTTONS_DISCOVERED);
+
+    /**
+     * Ids of the navigation buttons of the last navigation bar, in their order.
+     */
+    public static volatile List<String> navigationButtons = Collections.emptyList();
+
+    /**
+     * Id and label of a navigation button.
+     */
+    private record NavigationButtonInfo(String id, String label) {}
+
+    /**
+     * Injection point.
+     * Adds the Downloads and Settings buttons after the other buttons of the navigation bar,
+     * and sorts the buttons in the order of the order setting.
+     *
+     * @param buttonFactory Calls the app factory with its receiver on 9.50 and newer.
+     * @param buttons       Proto messages of the navigation buttons.
+     */
+    public static List<?> addNavigationButtons(NavigationButtonFactory buttonFactory, List<?> buttons) {
         final boolean showDownloads = Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get();
         final boolean showSettings = SHOW_NAVIGATION_BAR_SETTINGS_BUTTON;
-        if (!showDownloads && !showSettings) return buttons;
 
         try {
             List<Object> newButtons = new ArrayList<>(buttons);
             if (showDownloads) {
-                newButtons.add(createNavigationButton(DOWNLOADS_BUTTON_BROWSE_ID,
+                newButtons.add(buttonFactory.create(DOWNLOADS_BUTTON_BROWSE_ID,
                         str(DOWNLOADS_LABEL_STRING_NAME), YTIconType.OFFLINE_DOWNLOAD_VALUE));
             }
             if (showSettings) {
-                newButtons.add(createNavigationButton(SETTINGS_BUTTON_BROWSE_ID,
+                newButtons.add(buttonFactory.create(SETTINGS_BUTTON_BROWSE_ID,
                         str(SETTINGS_LABEL_STRING_NAME), YTIconType.SETTINGS_VALUE));
             }
+
+            String[] ids = new String[newButtons.size()];
+            for (int i = 0; i < ids.length; i++) {
+                NavigationButtonInfo info = getNavigationButtonInfo(newButtons.get(i));
+                if (info == null) continue;
+
+                ids[i] = info.id();
+                ButtonsOrder.discover(Settings.NAVIGATION_BUTTONS_DISCOVERED, discoveredNavigationButtons,
+                        info.id(), info.label());
+            }
+            navigationButtons = ButtonsOrder.sort(newButtons, ids, NAVIGATION_BUTTONS_ORDER);
+
             return newButtons;
         } catch (Exception ex) {
             Logger.printException(() -> "addNavigationButtons failure", ex);
@@ -137,11 +177,30 @@ public class NavigationBarPatch {
     }
 
     /**
-     * Method is modified during patching to create the navigation button proto with the factory of the app.
+     * @param button PivotBarItemRenderer proto of a navigation button.
+     * @return The pivot identifier and the title of the button.
      */
-    @SuppressWarnings("SameParameterValue")
-    private static Object createNavigationButton(String browseId, String label, int iconType) {
-        throw new UnsupportedOperationException();
+    @Nullable
+    private static NavigationButtonInfo getNavigationButtonInfo(Object button) {
+        try {
+            // The host and the module load different copies of MessageLite.
+            byte[] bytes = (byte[]) button.getClass().getMethod("toByteArray").invoke(button);
+            PivotBarItemRendererBytes renderer = PivotBarItemRendererBytes.parseFrom(bytes);
+            if (renderer.getPivotIdentifier().isEmpty()) return null;
+
+            StringBuilder label = new StringBuilder();
+            for (TextRun run : renderer.getTitle().getRunsList()) {
+                label.append(run.getText());
+            }
+            return new NavigationButtonInfo(renderer.getPivotIdentifier(), label.toString());
+        } catch (Exception ex) {
+            Logger.printException(() -> "getNavigationButtonInfo failure", ex);
+            return null;
+        }
+    }
+
+    public interface NavigationButtonFactory {
+        Object create(String browseId, String label, int iconType);
     }
 
     /**
