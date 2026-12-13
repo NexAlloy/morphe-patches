@@ -14,7 +14,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Deque;
 import java.util.LinkedList;
@@ -95,9 +94,13 @@ public class SearchHistoryManager {
 
         // Initialize search history from settings.
         if (showSettingsSearchHistory) {
-            String entries = SharedSettings.SETTINGS_SEARCH_ENTRIES.get();
-            if (!entries.isBlank()) {
-                searchHistory.addAll(Arrays.asList(entries.split("\n")));
+            // Imported settings can have more entries than the size limit, or blank entries.
+            // Entries are newest first, so keep the first non-blank ones.
+            for (String entry : SharedSettings.SETTINGS_SEARCH_ENTRIES.get().split("\n")) {
+                if (searchHistory.size() >= MAX_HISTORY_SIZE) break;
+                if (!entry.isBlank()) {
+                    searchHistory.add(entry);
+                }
             }
         } else {
             // Clear old saved history if the feature is disabled.
