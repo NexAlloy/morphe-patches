@@ -20,6 +20,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
@@ -231,6 +232,15 @@ public final class LithoFilterPatch {
      * and find no spacing for this item.
      */
     private static final Object LIST_ITEM_WITHOUT_SPACING = new Object();
+
+    // NexAlloy cannot add FilteredListItemInterface to the host's list item class.
+    private static Class<?> listItemClass;
+    private static Set<Object> filteredListItems;
+
+    public static void registerFilteredListItems(Class<?> itemClass, Set<Object> items) {
+        listItemClass = itemClass;
+        filteredListItems = items;
+    }
 
     /**
      * Observable lists that hold the items of the lists, such as the feed.
@@ -503,6 +513,8 @@ public final class LithoFilterPatch {
     private static void setListItemFiltered(Object item) {
         if (item instanceof FilteredListItemInterface listItem) {
             listItem.patch_setFiltered(true);
+        } else if (listItemClass != null && listItemClass.isInstance(item)) {
+            filteredListItems.add(item);
         }
     }
 
@@ -517,7 +529,8 @@ public final class LithoFilterPatch {
      * @return The item, or an item without spacing if the whole element of the item is filtered.
      */
     public static Object getListItemSpacingItem(@Nullable Object item) {
-        if (item instanceof FilteredListItemInterface listItem && listItem.patch_isFiltered()) {
+        if (item instanceof FilteredListItemInterface listItem ? listItem.patch_isFiltered()
+                : filteredListItems != null && filteredListItems.contains(item)) {
             return LIST_ITEM_WITHOUT_SPACING;
         }
         return item;
