@@ -4,6 +4,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/654
  * https://github.com/MorpheApp/morphe-patches/pull/4696
  * https://github.com/MorpheApp/morphe-patches/pull/4422
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -22,8 +23,6 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
 import com.google.android.libraries.youtube.rendering.ui.pivotbar.PivotBar;
 import com.google.protobuf.MessageLite;
 
@@ -41,6 +40,7 @@ import java.util.function.Supplier;
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -1063,6 +1063,8 @@ public final class ShortsFilter extends Filter {
                     }
                     // A text or a view other than an empty Litho host, such as the bar of another feature.
                     // A Litho host without children or texts is what is left of a hidden bar.
+                    // RenderNext draws the texts and images of its views, and a RenderNext view
+                    // that draws neither, such as a background, is empty too.
                     ArrayDeque<View> views = new ArrayDeque<>();
                     views.add(container);
                     while (!views.isEmpty()) {
@@ -1070,15 +1072,17 @@ public final class ShortsFilter extends Filter {
                         if (view.getVisibility() != View.VISIBLE) {
                             continue;
                         }
-                        if (view instanceof ComponentHost host) {
-                            TextContent textContent = host.getTextContent();
-                            if (textContent != null && !textContent.getTextItems().isEmpty()) {
+                        if (ElementHostsPatch.isRenderNextView(view)) {
+                            if (!ElementHostsPatch.getTexts(view).isEmpty()
+                                    || !ElementHostsPatch.getDrawnImages(view).isEmpty()) {
                                 return true;
                             }
-                        } else if (!(view instanceof ViewGroup)) {
+                        } else if (!(view instanceof ViewGroup) || !ElementHostsPatch.getTexts(view).isEmpty()) {
                             return true;
                         }
-                        ViewGroup group = (ViewGroup) view;
+                        if (!(view instanceof ViewGroup group)) {
+                            continue;
+                        }
                         for (int i = 0, count = group.getChildCount(); i < count; i++) {
                             views.add(group.getChildAt(i));
                         }
