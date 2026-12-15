@@ -341,7 +341,6 @@ public class FeedCardLayoutPatch {
                     (corners & 8) != 0, (corners & 4) != 0, (corners & 2) != 0, (corners & 1) != 0);
         }
     }
-    private static final ShortsCellOutlineProvider SHORTS_CELL_OUTLINE = SHORTS_CELL_OUTLINES[0];
 
     private static final int BUTTON_STYLE_MONO = 9;
     private static final int BUTTON_TYPE_TEXT = 3;
@@ -2183,7 +2182,10 @@ public class FeedCardLayoutPatch {
 
                         fitShelfHeaders(current);
 
-                        final boolean feed = current.getId() == getFeedId();
+                        // The containers of the inline players are shared by every list. A list that is not shown,
+                        // such as the Home feed below a search, has no card under the player, so it would remove
+                        // the outline that the list that is shown set.
+                        final boolean feed = current.getId() == getFeedId() && current.isShown();
                         if (feed) {
                             // The autoplay of a Short shows the player in a container above the Short, outside
                             // the list, which clips the player with its own rounded background. It has the clip
