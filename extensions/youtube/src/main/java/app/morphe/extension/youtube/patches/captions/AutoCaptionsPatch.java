@@ -78,7 +78,7 @@ public class AutoCaptionsPatch {
     private static final long STARTUP_GRACE_MS = 150;
     private static final AtomicLong legacyCaptionGuardUntil = new AtomicLong(Long.MAX_VALUE);
 
-    private static boolean shortsInFront() {
+    public static boolean shortsInFront() {
         return VideoInformation.isShortsPlayerInFront()
                 && PlayerType.getCurrent() != PlayerType.WATCH_WHILE_PICTURE_IN_PICTURE;
     }
@@ -150,8 +150,7 @@ public class AutoCaptionsPatch {
             }
             CaptionScope scope = captionScope(manager);
             return scope.isKnown()
-                    ? rememberedVisibility(scope == CaptionScope.SHORTS)
-                            .enableDefaultSelection(Settings.AUTO_CAPTIONS_STYLE.get(), nativeEnabled)
+                    ? enableRememberedCaptions(nativeEnabled, scope == CaptionScope.SHORTS)
                     : nativeEnabled;
         } catch (Exception ex) {
             Logger.printException(() -> "enableRememberedCaptions failure", ex);
@@ -169,7 +168,7 @@ public class AutoCaptionsPatch {
         if (reason != SELECTION_REASON_TRACKS_LOADED) return false;
         if (!hasCaptionScope(manager)) return rememberedVisibility() == ManualVisibility.ON;
         CaptionScope scope = captionScope(manager);
-        return scope.isKnown() && rememberedVisibility(scope == CaptionScope.SHORTS) == ManualVisibility.ON;
+        return scope.isKnown() && isRememberedOn(scope == CaptionScope.SHORTS);
     }
 
     static void rememberManualChoice(boolean enabled, String source, SubtitleManagerInterface manager) {
@@ -181,6 +180,11 @@ public class AutoCaptionsPatch {
         } else {
             shorts = shortsInFront();
         }
+        rememberManualChoice(enabled, source, shorts);
+    }
+
+    // NexAlloy resolves the native manager and player in the runtime hooks.
+    public static void rememberManualChoice(boolean enabled, String source, boolean shorts) {
         EnumSetting<ManualVisibility> setting = shorts
                 ? Settings.SHORTS_CAPTION_VISIBILITY : Settings.VIDEO_CAPTION_VISIBILITY;
         ManualVisibility choice = enabled ? ManualVisibility.ON : ManualVisibility.OFF;
@@ -188,6 +192,19 @@ public class AutoCaptionsPatch {
             setting.save(choice);
             if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.ccMemory(source, choice.name(), shorts);
         }
+    }
+
+    public static boolean enableRememberedCaptions(boolean nativeEnabled, boolean shorts) {
+        return rememberedVisibility(shorts).enableDefaultSelection(Settings.AUTO_CAPTIONS_STYLE.get(), nativeEnabled);
+    }
+
+    public static boolean isRememberedOn(boolean shorts) {
+        return rememberedVisibility(shorts) == ManualVisibility.ON;
+    }
+
+    public static boolean isCurrentCaptionTrack(@Nullable String url) {
+        var parameters = AutoTranslateCaptionsPatch.captionParameters(url);
+        return parameters != null && VideoInformation.getVideoId().equals(parameters.get("v"));
     }
 
     public static void resetRememberedChoices() {
