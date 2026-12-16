@@ -14,6 +14,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import static io.github.nexalloy.morphe.youtube.misc.imageurlhook.CronetImageUrlHookKt.getHookedUrl;
 
+import android.content.Context;
 import android.net.Uri;
 import android.util.Base64;
 import android.view.View;
@@ -36,6 +37,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch.HostAdapter;
 import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.requests.NetworkReconnect;
 import app.morphe.extension.shared.requests.Requester;
@@ -269,8 +271,37 @@ public final class DeArrowPatch {
      *
      * @param target The target, or a cleared reference if the target is not a view target.
      */
-    private record ThumbnailLoad(String videoId, WeakReference<ImageTargetInterface> target) {
+    private record ThumbnailLoad(String videoId, WeakReference<Object> target) {
     }
+
+    /**
+     * Interface added to the RenderNext image paint unit class during patching, from 21.12.
+     */
+    public interface ImagePaintUnitInterface {
+        /**
+         * Loads the image source of the paint unit again, which it does not do otherwise
+         * for a source that it loaded. Does nothing if the paint unit has no image or no source.
+         * Must be called on the main thread.
+         */
+        void patch_loadImageAgain(Context context);
+    }
+
+    /**
+     * Interface added to the Glide target class of the RenderNext image paint units during patching, from 21.12.
+     */
+    public interface ImagePaintUnitTargetInterface {
+        /**
+         * @return The paint unit that the target loads the image of.
+         */
+        @Nullable
+        Object patch_getPaintUnit();
+    }
+
+    // NexAlloy: keep weak references to the actual Glide targets and paint units. Temporary
+    // adapters would be collected even while the thumbnail is still on screen.
+    public static final HostAdapter<ImageTargetInterface> IMAGE_TARGET = new HostAdapter<>(ImageTargetInterface.class);
+    public static final HostAdapter<ImagePaintUnitTargetInterface> PAINT_TARGET = new HostAdapter<>(ImagePaintUnitTargetInterface.class);
+    public static final HostAdapter<ImagePaintUnitInterface> PAINT_UNIT = new HostAdapter<>(ImagePaintUnitInterface.class);
 
     public enum ThumbnailOption {
         ORIGINAL(false, false),
@@ -362,6 +393,14 @@ public final class DeArrowPatch {
      */
     private static final Set<String> untrackedThumbnailVideoIds = Collections.synchronizedSet(
             Collections.newSetFromMap(Utils.createSizeRestrictedMap(100)));
+
+    /**
+     * RenderNext image paint unit that loads a video thumbnail -> video id of the thumbnail. A paint unit
+     * that loads another image is updated when the image starts loading. Accessed on the main thread
+     * and the image loading threads.
+     */
+    private static final Map<Object, String> paintUnitThumbnailLoads =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
     static {
         dearrowAPIURI = validateSettings();
@@ -590,6 +629,27 @@ public final class DeArrowPatch {
      *                          such as after the DeArrow icon of the video was tapped.
      */
     static void loadThumbnailAgain(String videoId, boolean imageModelChanged) {
+        // A paint unit does not load again its image source when its Litho view is mounted again.
+        List<Object> paintUnits = new ArrayList<>();
+        synchronized (paintUnitThumbnailLoads) {
+            for (Map.Entry<Object, String> entry : paintUnitThumbnailLoads.entrySet()) {
+                if (videoId.equals(entry.getValue())) {
+                    paintUnits.add(entry.getKey());
+                }
+            }
+        }
+        if (!paintUnits.isEmpty()) {
+            Utils.runOnMainThread(() -> {
+                Context context = Utils.getContext();
+                for (Object paintUnit : paintUnits) {
+                    // A paint unit that loaded another image meanwhile is not loaded again.
+                    if (videoId.equals(paintUnitThumbnailLoads.get(paintUnit))) {
+                        ImagePaintUnitInterface unit = PAINT_UNIT.get(paintUnit);
+                        if (unit != null) unit.patch_loadImageAgain(context);
+                    }
+                }
+            });
+        }
         if (untrackedThumbnailVideoIds.contains(videoId)) {
             // The thumbnail can be shown by a view that is not known.
             LithoRelayoutPatch.remountListViews();
@@ -625,7 +685,7 @@ public final class DeArrowPatch {
                 if (!LithoRelayoutPatch.isShownOrInBackground(view) || thumbnailViewLoads.get(view) != load) {
                     continue;
                 }
-                ImageTargetInterface target = load.target().get();
+                ImageTargetInterface target = IMAGE_TARGET.get(load.target().get());
                 if (target == null || !target.patch_restartRequest()) {
                     remountViews.add(view);
                 }
@@ -732,15 +792,22 @@ public final class DeArrowPatch {
             }
             String url = model instanceof String || model instanceof Uri ? model.toString() : null;
             DecodedThumbnailURL decodedURL = url == null ? null : DecodedThumbnailURL.decodeImageURL(url);
-            if (view == null) {
+            ImagePaintUnitTargetInterface paintUnitTarget = view == null ? PAINT_TARGET.get(target) : null;
+            Object paintUnit = paintUnitTarget == null ? null : paintUnitTarget.patch_getPaintUnit();
+            if (paintUnit != null) {
+                if (decodedURL == null) {
+                    paintUnitThumbnailLoads.remove(paintUnit);
+                } else {
+                    paintUnitThumbnailLoads.put(paintUnit, decodedURL.videoId);
+                }
+            } else if (view == null) {
                 if (decodedURL != null) {
                     untrackedThumbnailVideoIds.add(decodedURL.videoId);
                 }
             } else if (decodedURL == null) {
                 thumbnailViewLoads.remove(view);
             } else {
-                thumbnailViewLoads.put(view, new ThumbnailLoad(decodedURL.videoId, new WeakReference<>(
-                        target instanceof ImageTargetInterface imageTarget ? imageTarget : null)));
+                thumbnailViewLoads.put(view, new ThumbnailLoad(decodedURL.videoId, new WeakReference<>(target)));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onImageLoadStarted failure", ex);

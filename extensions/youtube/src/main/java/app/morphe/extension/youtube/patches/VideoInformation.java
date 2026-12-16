@@ -497,7 +497,7 @@ public final class VideoInformation extends BaseVideoInformation {
         playerVideo.videoIdSet = true;
         if (changed) {
             Logger.printDebug(() -> "New video ID: " + newlyLoadedVideoId);
-            LocalQueuePatch.onVideoChanged();
+            LocalQueuePatch.onVideoChanged(newlyLoadedVideoId);
             onVideoIdChange.invoke(newlyLoadedVideoId);
             NekoCap.observe(getVideoId());
         }

@@ -371,7 +371,7 @@ Second \"item\" text"</string>
     <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (shortcut)</string>
     <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Or paste a custom feed link</string>
     <string name="morphe_navigation_bar_shortcut_custom_feed">Custom feed</string>
-    <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Your custom feeds show up here after you open Custom Feeds from Reddit\'s side menu once. You can also paste a feed link, e.g. reddit.com/user/name/m/feed.</string>
+    <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Your custom feeds show up here after you open Custom Feeds from Reddit\'s side menu once. You can also paste a feed link, e.g. reddit.com/user/name/m/feed</string>
     <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Remove from list</string>
     <string name="morphe_navigation_bar_shortcut_drafts">Drafts</string>
     <string name="morphe_navigation_bar_shortcut_explore">Explore</string>
@@ -397,9 +397,9 @@ Second \"item\" text"</string>
     <string name="morphe_navigation_bar_tab_profile">Profile</string>
     <string name="morphe_navigation_bar_tab_search">Search</string>
     <string name="morphe_navigation_bar_tabs_title">Edit navigation bar</string>
-    <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Drag to reorder. Home can\'t be removed. Removing You shows it as an icon in the top bar. Changes apply after restarting Reddit.</string>
-    <string name="morphe_navigation_bar_tabs_dialog_summary">Drag to reorder. Home and You can\'t be removed. Changes apply after restarting Reddit.</string>
-    <string name="morphe_navigation_bar_tabs_full">The bar holds up to %s buttons. Remove one to add another.</string>
+    <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Drag to reorder. Home can\'t be removed. Removing You shows it as an icon in the top bar. Changes apply after restarting Reddit</string>
+    <string name="morphe_navigation_bar_tabs_dialog_summary">Drag to reorder. Home and You can\'t be removed. Changes apply after restarting Reddit</string>
+    <string name="morphe_navigation_bar_tabs_full">The bar holds up to %s buttons. Remove one to add another</string>
     <string name="morphe_navigation_bar_tabs_removed">Removed</string>
     <string name="morphe_subreddit_create_button_title">Create button in communities</string>
     <string name="morphe_subreddit_create_button_summary">Shows a Create post button in communities when Create is removed from the navigation bar</string>
@@ -561,7 +561,7 @@ Second \"item\" text"</string>
 
 This cannot be turned off in the app. Only clearing the app data undoes it."</string>
     <string name="morphe_nsfw_blocked_title">NSFW content is permanently disabled</string>
-    <string name="morphe_nsfw_blocked_message">This content is unavailable because NSFW content is permanently disabled.</string>
+    <string name="morphe_nsfw_blocked_message">This content is unavailable because NSFW content is permanently disabled</string>
     <string name="morphe_remove_nsfw_dialog_title">Remove NSFW warning dialog</string>
     <string name="morphe_remove_nsfw_dialog_summary">Automatically accepts the NSFW content warning when visiting a subreddit</string>
 
