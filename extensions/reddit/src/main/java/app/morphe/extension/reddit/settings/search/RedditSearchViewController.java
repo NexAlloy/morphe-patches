@@ -8,6 +8,7 @@
 package app.morphe.extension.reddit.settings.search;
 
 import android.app.Activity;
+import android.preference.Preference;
 import android.preference.PreferenceScreen;
 import android.view.Window;
 import android.widget.FrameLayout;
@@ -16,6 +17,7 @@ import android.widget.Toolbar;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.patches.ThemePatch;
+import app.morphe.extension.reddit.settings.preference.NavigationBarPreviewPreference;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.Utils;
@@ -58,6 +60,12 @@ public class RedditSearchViewController extends BaseSearchViewController {
         if (RedditSettingsStyle.isModernStyle()) {
             overlayContainer.setBackgroundColor(RedditSettingsStyle.getBackgroundColor());
         }
+    }
+
+    @Override
+    protected boolean shouldIncludePreference(Preference preference, int currentDepth, int includeDepth) {
+        return super.shouldIncludePreference(preference, currentDepth, includeDepth)
+                && !(preference instanceof NavigationBarPreviewPreference);
     }
 
     @Override

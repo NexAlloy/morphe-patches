@@ -86,6 +86,7 @@ public final class ElementHostsPatch {
     public static final HostAdapter<PaintUnitInterface> PAINT_UNIT = new HostAdapter<>(PaintUnitInterface.class);
     public static final HostAdapter<PaintUnitLayerInterface> LAYER = new HostAdapter<>(PaintUnitLayerInterface.class);
     public static final HostAdapter<BackgroundPaintUnitInterface> BACKGROUND = new HostAdapter<>(BackgroundPaintUnitInterface.class);
+    public static final HostAdapter<NodeTreeProcessorInterface> NODE_TREE_PROCESSOR = new HostAdapter<>(NodeTreeProcessorInterface.class);
     public static final HostAdapter<NodeViewInterface> NODE_VIEW = new HostAdapter<>(NodeViewInterface.class);
     public static final HostAdapter<TextPaintUnitInterface> TEXT = new HostAdapter<>(TextPaintUnitInterface.class);
     public static final HostAdapter<ImagePaintUnitInterface> IMAGE = new HostAdapter<>(ImagePaintUnitInterface.class);
@@ -152,6 +153,11 @@ public final class ElementHostsPatch {
          * Draws the paint unit where its bounds are, on a canvas of the view that draws it.
          */
         void patch_draw(Canvas canvas);
+
+        /**
+         * @return The id of the node that the paint unit draws.
+         */
+        int patch_getNodeId();
     }
 
     /**
@@ -199,6 +205,16 @@ public final class ElementHostsPatch {
          */
         @Nullable
         String patch_getElementKeyPath();
+    }
+
+    /**
+     * Interface added to the RenderNext node tree processor class during patching.
+     */
+    public interface NodeTreeProcessorInterface {
+        /**
+         * Measures the node again, and resizes its element if the size changed.
+         */
+        void patch_relayoutNode(int nodeId);
     }
 
     /**
@@ -760,6 +776,22 @@ public final class ElementHostsPatch {
         TextPaintUnitInterface textUnit = TEXT.get(unit);
         if (textUnit != null) {
             textUnit.patch_setLayout(layout);
+        }
+    }
+
+    /**
+     * Measures a RenderNext text again, and resizes its element if the text size changed.
+     * Must be called on the main thread.
+     *
+     * @param view The view that draws the text paint unit.
+     */
+    public static void relayoutText(View view, Object unit) {
+        WeakReference<Object> reference = rootViewProcessors.get(getRootView(view));
+        Object processor = reference == null ? null : reference.get();
+        var tree = NODE_TREE_PROCESSOR.get(processor);
+        var paintUnit = PAINT_UNIT.get(unit);
+        if (tree != null && paintUnit != null) {
+            tree.patch_relayoutNode(paintUnit.patch_getNodeId());
         }
     }
 
