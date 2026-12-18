@@ -11,8 +11,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import androidx.annotation.Nullable;
 
-import com.google.protobuf.MessageLite;
-
+import app.morphe.extension.music.patches.DownloadsPatch;
 import app.morphe.extension.music.patches.downloads.ExportMenuItem;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -47,11 +46,11 @@ public final class SmartDownloadsMenuItem {
      * @return The menu item renderer of the pin item, or none if the menu is not the menu of a song.
      */
     public static byte[][] getSmartDownloadsMenuItems(@Nullable Object menu) {
-        if (!Settings.SMART_DOWNLOADS.get() || !(menu instanceof MessageLite message)) {
+        if (!Settings.SMART_DOWNLOADS.get() || menu == null) {
             return NO_ITEMS;
         }
         try {
-            String videoId = ExportMenuItem.getVideoId(MenuRenderer.parseFrom(message.toByteArray()));
+            String videoId = ExportMenuItem.getVideoId(MenuRenderer.parseFrom(DownloadsPatch.serializeMessage(menu)));
             if (videoId == null) {
                 return NO_ITEMS;
             }
@@ -80,11 +79,11 @@ public final class SmartDownloadsMenuItem {
      * Called on the main thread when an item of a menu is clicked.
      */
     public static void onMenuItemClick(@Nullable Object item) {
-        if (!Settings.SMART_DOWNLOADS.get() || !(item instanceof MessageLite message)) {
+        if (!Settings.SMART_DOWNLOADS.get() || item == null) {
             return;
         }
         try {
-            MenuNavigationItemRenderer renderer = MenuItem.parseFrom(message.toByteArray())
+            MenuNavigationItemRenderer renderer = MenuItem.parseFrom(DownloadsPatch.serializeMessage(item))
                     .getMenuNavigationItemRenderer();
             if (!renderer.hasMorpheSmartDownloadsPinVideoId()) {
                 return;

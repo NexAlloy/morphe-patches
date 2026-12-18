@@ -335,6 +335,12 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
      */
     @Nullable
     public static byte[] replaceOfflineUpsell(@Nullable MessageLite command, @Nullable Object response) {
+        return replaceOfflineUpsell((Object) command, response);
+    }
+
+    // NexAlloy: the host and extension use separate protobuf class loaders.
+    @Nullable
+    public static byte[] replaceOfflineUpsell(@Nullable Object command, @Nullable Object response) {
         if (Settings.EXTERNAL_DOWNLOADER_MENU.get()) {
             return null;
         }
@@ -362,6 +368,10 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
     }
 
     // NexAlloy: the host and extension use separate protobuf class loaders.
+    public static byte[] serializeMessage(Object message) {
+        return messageSerializer.apply(message);
+    }
+
     @Nullable
     public static byte[] replaceDownloadCommand(
             @Nullable Object command,

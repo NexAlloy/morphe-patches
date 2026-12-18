@@ -12,8 +12,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import androidx.annotation.Nullable;
 
-import com.google.protobuf.MessageLite;
-
+import app.morphe.extension.music.patches.DownloadsPatch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.innertube.Menu.MenuCommand;
 import app.morphe.extension.shared.innertube.Menu.MenuIcon;
@@ -51,11 +50,11 @@ public final class ExportMenuItem {
      */
     public static byte[][] getExportMenuItems(@Nullable Object menu) {
         try {
-            if (!(menu instanceof MessageLite message)) {
+            if (menu == null) {
                 return NO_ITEMS;
             }
 
-            MenuRenderer renderer = MenuRenderer.parseFrom(message.toByteArray());
+            MenuRenderer renderer = MenuRenderer.parseFrom(DownloadsPatch.serializeMessage(menu));
             String playlistId = getOfflinePlaylistId(renderer);
             String videoId = playlistId == null ? getVideoId(renderer) : null;
             InAppDownloadState.onMenuHeader(videoId);
@@ -164,11 +163,11 @@ public final class ExportMenuItem {
      */
     public static void onMenuItemClick(@Nullable Object item) {
         try {
-            if (!(item instanceof MessageLite message)) {
+            if (item == null) {
                 return;
             }
 
-            MenuNavigationItemRenderer renderer = MenuItem.parseFrom(message.toByteArray())
+            MenuNavigationItemRenderer renderer = MenuItem.parseFrom(DownloadsPatch.serializeMessage(item))
                     .getMenuNavigationItemRenderer();
             if (renderer.hasMorpheExportVideoId()) {
                 OfflineVideoExporter.exportVideo(renderer.getMorpheExportVideoId());
