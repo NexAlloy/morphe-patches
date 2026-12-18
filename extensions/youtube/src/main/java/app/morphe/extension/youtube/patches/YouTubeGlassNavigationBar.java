@@ -194,7 +194,9 @@ public final class YouTubeGlassNavigationBar {
             ResourceUtils.getIdentifier(ResourceType.ID, "thumbnail_layout"),
             ResourceUtils.getIdentifier(ResourceType.ID, "image")
     };
-    public static final int BUTTON_LABEL = ResourceUtils.getIdentifier(ResourceType.ID, "text");
+    // NexAlloy: the module also defines id/text and is searched first for unqualified names.
+    public static final int BUTTON_LABEL = ResourceUtils.getIdentifier(
+            ResourceType.ID, Utils.getContext().getPackageName() + ":id/text");
 
     /**
      * Buttons hidden because they do not fit in the width of the bar, shown again when they fit,
