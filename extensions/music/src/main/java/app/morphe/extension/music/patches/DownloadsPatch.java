@@ -358,17 +358,28 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
             @Nullable MessageLite command,
             @Nullable Map<Object, Object> map
     ) {
+        return replaceDownloadCommand(command, map, false);
+    }
+
+    // NexAlloy: the host and extension use separate protobuf class loaders.
+    @Nullable
+    public static byte[] replaceDownloadCommand(
+            @Nullable Object command,
+            @Nullable Map<?, ?> map,
+            boolean nativeMenuClick
+    ) {
         try {
             if (!isFlyoutMenuOverridden() || command == null) {
                 return null;
             }
 
-            byte[] commandBytes = command.toByteArray();
+            byte[] commandBytes = messageSerializer.apply(command);
             if (commandBytes.length == 0) {
                 return null;
             }
 
-            final boolean insideDialog = map != null && isViewInsideDialog(map.get(ELEMENTS_SENDER_VIEW));
+            // Native menu items resolve commands without the Elements sender view.
+            final boolean insideDialog = nativeMenuClick || (map != null && isViewInsideDialog(map.get(ELEMENTS_SENDER_VIEW)));
             OfflineCommand offlineCommand = OfflineCommand.parseFrom(commandBytes);
 
             // The app resolves each command of a list on its own. Only the upsell of the list
@@ -474,7 +485,7 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
                         return videoDownload(videoId, false);
                     }
                     // Commands the app resolves itself have no sender view.
-                    if (map != null && map.get(ELEMENTS_SENDER_VIEW) instanceof View) {
+                    if (nativeMenuClick || (map != null && map.get(ELEMENTS_SENDER_VIEW) instanceof View)) {
                         InAppDownloadState.onDownloadTapped(videoId);
                     }
                 }
@@ -624,7 +635,7 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
     /**
      * The label is the localized download text litho gave us, so no hard coded language is needed.
      */
-    private static boolean isPlayerDownloadButton(@Nullable Map<Object, Object> map) {
+    private static boolean isPlayerDownloadButton(@Nullable Map<?, ?> map) {
         if (map == null || downloadButtonLabel.isEmpty()
                 || !(map.get(ELEMENTS_SENDER_VIEW) instanceof ViewGroup senderViewGroup)) {
             return false;
