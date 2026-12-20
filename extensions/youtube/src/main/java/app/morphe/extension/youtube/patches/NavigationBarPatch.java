@@ -50,7 +50,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.google.android.apps.youtube.app.application.Shell_SettingsActivity;
-import com.google.protobuf.ExtensionRegistryLite;
 import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
@@ -2474,23 +2473,10 @@ public final class NavigationBarPatch {
         }
     }
 
-    /**
-     * Parses a message with the extension registry. The commands of the buttons are extensions,
-     * which are lost if the message is parsed without the registry.
-     *
-     * @param message Message of the class to parse.
-     */
-    @SuppressWarnings("SameReturnValue")
-    private static MessageLite parseWithRegistry(MessageLite message, byte[] bytes, ExtensionRegistryLite registry) {
-        return null; // Modified during patching.
-    }
-
-    /**
-     * @return The extension registry of the app.
-     */
-    @SuppressWarnings("SameReturnValue")
-    private static ExtensionRegistryLite getGeneratedRegistry() {
-        return null; // Modified during patching.
+    // NexAlloy applies the host registry when it converts the module proto back to the host type.
+    private static MessageLite parseWithRegistry(MessageLite message, byte[] bytes)
+            throws com.google.protobuf.InvalidProtocolBufferException {
+        return message.getParserForType().parseFrom(bytes);
     }
 
     /**
@@ -2565,8 +2551,7 @@ public final class NavigationBarPatch {
                                 .build();
                         buttonRenderer = parseWithRegistry(buttonRenderer, renderer.toBuilder()
                                         .setNavigationEndpoint(endpoint.toBuilder().setCreationEntrySheetEndpoint(creationModesSheetEndpoint))
-                                        .build().toByteArray(),
-                                getGeneratedRegistry());
+                                        .build().toByteArray());
                         Logger.printDebug(() -> "Toolbar create button opens the upload in the creation modes");
                     }
                 }

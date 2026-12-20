@@ -138,6 +138,7 @@ public class AutoCaptionsPatch {
      * @param nativeEnabled If YouTube selects a caption track when the video loads.
      */
     public static boolean enableCaptionsOnLoad(boolean nativeEnabled, SubtitleManagerInterface manager) {
+        if (!CaptionsActive.captions()) return nativeEnabled;
         try {
             CaptionScope scope = captionScope(manager);
             if (!scope.isKnown()) return nativeEnabled;
@@ -159,6 +160,7 @@ public class AutoCaptionsPatch {
      * Their dispatchers expose the manager but no player view.
      */
     public static boolean disableAutoCaptions(SubtitleManagerInterface manager, int reason, boolean original) {
+        if (!CaptionsActive.captions()) return original;
         try {
             return disableAutoCaptions(original, reason, style(shortsInFront()),
                     PreferredCaptionLanguagePatch.manualVisibility(manager),
@@ -183,16 +185,19 @@ public class AutoCaptionsPatch {
     // NexAlloy resolves the owning player and playback in the runtime hooks.
     public static boolean disableAutoCaptionsForPlayer(@Nullable CaptionStartup player, boolean shorts,
                                                        ManualVisibility memory, int reason, boolean original) {
+        if (!CaptionsActive.captions()) return original;
         long now = SystemClock.uptimeMillis();
         boolean startup = player == null ? now < legacyCaptionGuardUntil.get() : inStartup(player, now);
         return disableAutoCaptions(original, reason, style(shorts), memory, startup);
     }
 
     public static boolean enableCaptionsOnLoad(boolean original, boolean shorts, ManualVisibility memory) {
+        if (!CaptionsActive.captions()) return original;
         return memory.enableDefaultSelection(style(shorts), original);
     }
 
     public static boolean ignoreMuteSelection(boolean shorts, ManualVisibility memory) {
+        if (!CaptionsActive.captions()) return false;
         return !memory.useMuteAutoCaptions(style(shorts), true);
     }
 
@@ -202,6 +207,7 @@ public class AutoCaptionsPatch {
     }
 
     public static boolean showForcedCaptions(boolean shorts, boolean original) {
+        if (!CaptionsActive.captions()) return original;
         return original && style(shorts).allowsForcedCaptions();
     }
 
@@ -240,6 +246,7 @@ public class AutoCaptionsPatch {
      * @return If the forced caption track is shown.
      */
     public static boolean showForcedCaptions(SubtitleManagerInterface manager, boolean hasForcedTrack) {
+        if (!CaptionsActive.captions()) return hasForcedTrack;
         if (!hasForcedTrack) return false;
         try {
             CaptionScope scope = captionScope(manager);
@@ -258,12 +265,13 @@ public class AutoCaptionsPatch {
 
     /** This flag controls the Watch mute listener. Shorts has its own subscription. */
     public static boolean enableMuteListener(boolean original) {
+        if (!CaptionsActive.captions()) return original;
         return style(false).disableMuteAutoCaptions(original);
     }
 
     /** Injection point before the native mute selection, including the unmute clear on Shorts. */
     public static boolean ignoreMuteSelection(KnownCaptionLanguages.Dispatcher dispatcher, int reason) {
-        if (reason != CaptionVisibility.SELECTION_REASON_MUTE
+        if (!CaptionsActive.captions() || reason != CaptionVisibility.SELECTION_REASON_MUTE
                 || !(dispatcher instanceof SubtitleManagerInterface manager)) return false;
         try {
             CaptionScope scope = captionScope(manager);
@@ -277,6 +285,7 @@ public class AutoCaptionsPatch {
 
     /** Hosts before 21.30 lack a verified controller-scoped dispatch. */
     public static boolean disableMuteAutoCaptions(boolean original) {
+        if (!CaptionsActive.captions()) return original;
         return style(shortsInFront()).disableMuteAutoCaptions(original);
     }
 
@@ -285,6 +294,7 @@ public class AutoCaptionsPatch {
      * Called before {@link #disableAutoCaptions(SubtitleManagerInterface, int, boolean)}.
      */
     public static void newVideoStarted(VideoInformation.PlaybackController ignoredPlayerController) {
+        if (!CaptionsActive.captions()) return;
         legacyCaptionGuardUntil.set(Long.MAX_VALUE);
     }
 
@@ -293,12 +303,14 @@ public class AutoCaptionsPatch {
      * Called after {@link #disableAutoCaptions(SubtitleManagerInterface, int, boolean)}.
      */
     public static void videoInformationLoaded() {
+        if (!CaptionsActive.captions()) return;
         // Repeated loaded events must not re-lock a video after its initial guard expired.
         legacyCaptionGuardUntil.compareAndSet(Long.MAX_VALUE, SystemClock.uptimeMillis() + STARTUP_GRACE_MS);
     }
 
     /** Injection point for the native ready callback that supplies its controller (21.30+). */
     public static synchronized void videoInformationLoaded(@Nullable Object controller) {
+        if (!CaptionsActive.captions()) return;
         if (controller instanceof CaptionStartup player && player.patch_getCaptionStartupDeadline() == 0) {
             player.patch_setCaptionStartupDeadline(SystemClock.uptimeMillis() + STARTUP_GRACE_MS);
         }

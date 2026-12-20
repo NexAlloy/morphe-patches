@@ -215,6 +215,8 @@ public final class LithoFilterPatch {
      */
     private static final ThreadLocal<Boolean> renderNextCheckFiltered = ThreadLocal.withInitial(() -> false);
 
+    private static final ThreadLocal<byte[]> renderNextCheckElement = ThreadLocal.withInitial(() -> EMPTY_BYTE_ARRAY);
+
     /**
      * Protobuf key of the StyleSheet extension (484616221) of the element properties,
      * the stylesheet the CSS classes of the element are resolved with.
@@ -386,8 +388,13 @@ public final class LithoFilterPatch {
      */
     public static byte[] getRenderNextElement(byte[] element) {
         byte[] checkedElement = getCheckedRenderNextElement(element);
+        renderNextCheckElement.set(element);
         renderNextCheckFiltered.set(checkedElement != element);
         return checkedElement;
+    }
+
+    public static byte[] getRenderNextCheckElement() {
+        return renderNextCheckElement.get();
     }
 
     /**
