@@ -1,6 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull634
+ * https://github.com/MorpheApp/morphe-patches/pull/4432
+ * https://github.com/MorpheApp/morphe-patches/pull/5255
+ * https://github.com/MorpheApp/morphe-patches/pull/5995
+ * https://github.com/MorpheApp/morphe-patches/pull/6538
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -36,9 +40,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.ViewOutlineProvider;
 import android.view.ViewStub;
+import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -50,6 +54,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.google.android.apps.youtube.app.application.Shell_SettingsActivity;
+import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
@@ -67,11 +72,6 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.Setting;
-import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.Dim;
-import app.morphe.extension.shared.ui.glass.GlassBackdrop;
-import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Accessibility;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.AccessibilityData;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.BrowseEndpoint;
@@ -86,6 +86,7 @@ import app.morphe.extension.shared.innertube.GuideResponseOuterClass.CreationMod
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.CreationModesControlsRendererHolder;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.CreationModesSwitcherRenderer;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.CreationModesSwitcherRendererHolder;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.DownloadsEndpoint;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationEndpoint;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.NavigationType;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.PivotBarIconOnlyItemRendererBytes;
@@ -98,7 +99,12 @@ import app.morphe.extension.shared.innertube.GuideResponseOuterClass.SignInEndpo
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.Title;
 import app.morphe.extension.shared.innertube.IconOuterClass.Icon;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
+import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.ButtonsOrder;
+import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
@@ -1865,6 +1871,79 @@ public final class NavigationBarPatch {
     @Nullable
     private static Object pivotBarWatchLaterRenderer = null;
 
+    private static final boolean SHOW_DOWNLOADS_BUTTON = Settings.SHOW_DOWNLOADS_BUTTON.get();
+    public static final String DOWNLOADS_PIVOT_IDENTIFIER = "morphe_downloads";
+
+    @Nullable
+    private static Object pivotBarDownloadsRenderer = null;
+
+    private static final boolean SHOW_HISTORY_BUTTON = Settings.SHOW_HISTORY_BUTTON.get();
+    public static final String HISTORY_PIVOT_IDENTIFIER = "morphe_history";
+    private static final String HISTORY_BROWSE_ID = "FEhistory";
+
+    @Nullable
+    private static Object pivotBarHistoryRenderer = null;
+
+    private static NavigationEndpoint browseEndpoint(String browseId) {
+        return NavigationEndpoint.newBuilder()
+                .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(browseId))
+                .build();
+    }
+
+    private static NavigationEndpoint downloadsEndpoint() {
+        // A FEdownloads browse request goes to the server and fails offline.
+        // Use the same local library command as the You tab.
+        return NavigationEndpoint.newBuilder()
+                .setDownloadsEndpoint(DownloadsEndpoint.getDefaultInstance())
+                .build();
+    }
+
+    @Nullable
+    private static Object createNavigationButton(PivotBarItemRenderer renderer, String id,
+                                             NavigationEndpoint endpoint, String label, YTIconType icon)
+            throws InvalidProtocolBufferException {
+        byte[] item = renderer.toBuilder()
+                .setPivotIdentifier(id)
+                .setNavigationEndpoint(endpoint)
+                .setAccessibility(Accessibility.newBuilder()
+                        .setAccessibilityData(AccessibilityData.newBuilder().setLabel(label)))
+                .setTitle(Title.newBuilder().setRuns(Runs.newBuilder().setText(label)))
+                .setIcon(Icon.newBuilder().setYtIconType(icon))
+                .clearTargetId()
+                .build().toByteArray();
+
+        // The tracking params and thumbnail belong to the home button.
+        var itemBytes = PivotBarItemRendererBytes.parseFrom(item).toBuilder()
+                .clearTrackingParams()
+                .clearThumbnail()
+                .setNavigationType(NavigationType.PIVOT_BAR_NAVIGATION_TYPE_SELECT_TAB_VALUE)
+                .build().toByteString();
+
+        return buildPivotBarItem(PivotBarItemBytes.newBuilder()
+                .setPivotBarItemRenderer(itemBytes)
+                .build().toByteArray());
+    }
+
+    @Nullable
+    private static Object createNavigationButton(PivotBarIconOnlyItemRendererBytes renderer, String id,
+                                             NavigationEndpoint endpoint, String label, YTIconType icon) {
+        // The tracking params and thumbnail belong to the home button.
+        return buildPivotBarItem(PivotBarItemBytes.newBuilder()
+                .setPivotBarIconOnlyItemRenderer(renderer.toBuilder()
+                        .setPivotIdentifier(id)
+                        .setNavigationEndpoint(endpoint.toByteString())
+                        .setAccessibility(Title.newBuilder()
+                                .setRuns(Runs.newBuilder().setText(label)))
+                        .setIcon(Icon.newBuilder().setYtIconType(icon)
+                                .build().toByteString())
+                        .clearTargetId()
+                        .clearTrackingParams()
+                        .clearThumbnail()
+                        .setNavigationType(NavigationType.PIVOT_BAR_NAVIGATION_TYPE_SELECT_TAB_VALUE)
+                        .build().toByteString())
+                .build().toByteArray());
+    }
+
     private static final View.OnClickListener openSearchBarOnClickListener = v -> {
         if (NavigationBar.isSearchBarActive() && searchQueryRef.get() != null) {
             // If the search bar is active, simply click on the search query view.
@@ -1882,7 +1961,7 @@ public final class NavigationBarPatch {
         }
     };
 
-    private static final int searchEditTextId = ResourceUtils.getIdIdentifier("search_edit_text");
+    static final int SEARCH_EDIT_TEXT = ResourceUtils.getIdIdentifier("search_edit_text");
 
     /**
      * Injection point.
@@ -1896,7 +1975,7 @@ public final class NavigationBarPatch {
                 return;
             }
 
-            if (!(view.findViewById(searchEditTextId) instanceof EditText editText)) {
+            if (!(view.findViewById(SEARCH_EDIT_TEXT) instanceof EditText editText)) {
                 return;
             }
 
@@ -1968,7 +2047,7 @@ public final class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Called after {@link #createPivotBarItems(MessageLite)}.
+     * Called after {@link #createPivotBarItems(PivotBarItemRenderer)}.
      *
      * @param list Proto list containing PivotBarRenderer.
      */
@@ -1981,6 +2060,12 @@ public final class NavigationBarPatch {
         int index = ClassicSubscriptionsLayoutPatch.indexOfLibraryButton(newList);
         if (SHOW_WATCH_LATER_BUTTON && pivotBarWatchLaterRenderer != null) {
             newList.add(index++, pivotBarWatchLaterRenderer);
+        }
+        if (SHOW_DOWNLOADS_BUTTON && pivotBarDownloadsRenderer != null) {
+            newList.add(index++, pivotBarDownloadsRenderer);
+        }
+        if (SHOW_HISTORY_BUTTON && pivotBarHistoryRenderer != null) {
+            newList.add(index++, pivotBarHistoryRenderer);
         }
         if (SHOW_SEARCH_BUTTON && pivotBarRenderer != null) {
             newList.add(index++, pivotBarRenderer);
@@ -2003,18 +2088,20 @@ public final class NavigationBarPatch {
         return newList;
     }
 
+    public static boolean hasAdditionalNavigationButtons() {
+        return SHOW_SEARCH_BUTTON || SHOW_SETTINGS_BUTTON || SHOW_WATCH_LATER_BUTTON
+                || SHOW_DOWNLOADS_BUTTON || SHOW_HISTORY_BUTTON;
+    }
+
     /**
      * Injection point.
-     * Creates the Search, Settings and Watch later buttons from the home button.
+     * Creates the additional navigation buttons from the home button.
      * The buttons are created with the factory of the app, so the app reads their own pivot identifier.
      *
-     * @param messageLite MessageLite class of PivotBarItemRenderer.
+     * @param renderer Home button renderer.
      */
-    public static void createPivotBarItems(MessageLite messageLite) {
-        if (!SHOW_SEARCH_BUTTON && !SHOW_SETTINGS_BUTTON && !SHOW_WATCH_LATER_BUTTON) return;
-
+    public static void createPivotBarItems(PivotBarItemRenderer renderer) {
         try {
-            var renderer = PivotBarItemRenderer.parseFrom(messageLite.toByteArray());
             var iconName = renderer.getIcon().getYtIconType().name();
             if (!NavigationBar.NavigationButton.HOME.ytEnumNames.contains(iconName)) return;
 
@@ -2045,29 +2132,17 @@ public final class NavigationBarPatch {
             }
 
             if (SHOW_WATCH_LATER_BUTTON) {
-                String label = str("morphe_watch_later");
-                byte[] watchLaterRenderer = renderer.toBuilder()
-                        .setPivotIdentifier(WATCH_LATER_PIVOT_IDENTIFIER)
-                        .setNavigationEndpoint(NavigationEndpoint.newBuilder()
-                                .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(WATCH_LATER_BROWSE_ID)))
-                        .setAccessibility(Accessibility.newBuilder()
-                                .setAccessibilityData(AccessibilityData.newBuilder().setLabel(label)))
-                        .setTitle(Title.newBuilder().setRuns(Runs.newBuilder().setText(label)))
-                        // The Cairo icon has no drawable in some app versions.
-                        .setIcon(Icon.newBuilder().setYtIconType(YTIconType.WATCH_LATER))
-                        .clearTargetId()
-                        .build().toByteArray();
-
-                // The tracking params and thumbnail belong to the home button.
-                var watchLaterRendererBytes = PivotBarItemRendererBytes.parseFrom(watchLaterRenderer).toBuilder()
-                        .clearTrackingParams()
-                        .clearThumbnail()
-                        .setNavigationType(NavigationType.PIVOT_BAR_NAVIGATION_TYPE_SELECT_TAB_VALUE)
-                        .build().toByteString();
-
-                pivotBarWatchLaterRenderer = buildPivotBarItem(PivotBarItemBytes.newBuilder()
-                        .setPivotBarItemRenderer(watchLaterRendererBytes)
-                        .build().toByteArray());
+                // The Cairo icon has no drawable in some app versions.
+                pivotBarWatchLaterRenderer = createNavigationButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
+                        browseEndpoint(WATCH_LATER_BROWSE_ID), str("morphe_watch_later"), YTIconType.WATCH_LATER);
+            }
+            if (SHOW_DOWNLOADS_BUTTON) {
+                pivotBarDownloadsRenderer = createNavigationButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
+                        downloadsEndpoint(), str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
+            }
+            if (SHOW_HISTORY_BUTTON) {
+                pivotBarHistoryRenderer = createNavigationButton(renderer, HISTORY_PIVOT_IDENTIFIER,
+                        browseEndpoint(HISTORY_BROWSE_ID), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "createPivotBarItems failure", ex);
@@ -2076,16 +2151,13 @@ public final class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Creates the Search, Settings and Watch later buttons from the home button of the A/B layout without labels,
+     * Creates the additional navigation buttons from the home button of the A/B layout without labels,
      * if its buttons are not converted to buttons with labels, so the buttons have no label either.
      *
-     * @param messageLite MessageLite class of PivotBarIconOnlyItemRenderer.
+     * @param renderer Home button renderer without a label.
      */
-    public static void createIconOnlyPivotBarItems(MessageLite messageLite) {
-        if (!SHOW_SEARCH_BUTTON && !SHOW_SETTINGS_BUTTON && !SHOW_WATCH_LATER_BUTTON) return;
-
+    public static void createIconOnlyPivotBarItems(PivotBarIconOnlyItemRendererBytes renderer) {
         try {
-            var renderer = PivotBarIconOnlyItemRendererBytes.parseFrom(messageLite.toByteArray());
             var iconName = Icon.parseFrom(renderer.getIcon()).getYtIconType().name();
             if (!NavigationBar.NavigationButton.HOME.ytEnumNames.contains(iconName)) return;
 
@@ -2115,24 +2187,17 @@ public final class NavigationBarPatch {
             }
 
             if (SHOW_WATCH_LATER_BUTTON) {
-                // The tracking params and thumbnail belong to the home button.
-                pivotBarWatchLaterRenderer = buildPivotBarItem(PivotBarItemBytes.newBuilder()
-                        .setPivotBarIconOnlyItemRenderer(renderer.toBuilder()
-                                .setPivotIdentifier(WATCH_LATER_PIVOT_IDENTIFIER)
-                                .setNavigationEndpoint(NavigationEndpoint.newBuilder()
-                                        .setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId(WATCH_LATER_BROWSE_ID))
-                                        .build().toByteString())
-                                .setAccessibility(Title.newBuilder()
-                                        .setRuns(Runs.newBuilder().setText(str("morphe_watch_later"))))
-                                // The Cairo icon has no drawable in some app versions.
-                                .setIcon(Icon.newBuilder().setYtIconType(YTIconType.WATCH_LATER)
-                                        .build().toByteString())
-                                .clearTargetId()
-                                .clearTrackingParams()
-                                .clearThumbnail()
-                                .setNavigationType(NavigationType.PIVOT_BAR_NAVIGATION_TYPE_SELECT_TAB_VALUE)
-                                .build().toByteString())
-                        .build().toByteArray());
+                // The Cairo icon has no drawable in some app versions.
+                pivotBarWatchLaterRenderer = createNavigationButton(renderer, WATCH_LATER_PIVOT_IDENTIFIER,
+                        browseEndpoint(WATCH_LATER_BROWSE_ID), str("morphe_watch_later"), YTIconType.WATCH_LATER);
+            }
+            if (SHOW_DOWNLOADS_BUTTON) {
+                pivotBarDownloadsRenderer = createNavigationButton(renderer, DOWNLOADS_PIVOT_IDENTIFIER,
+                        downloadsEndpoint(), str("morphe_navigation_downloads"), YTIconType.OFFLINE_DOWNLOAD);
+            }
+            if (SHOW_HISTORY_BUTTON) {
+                pivotBarHistoryRenderer = createNavigationButton(renderer, HISTORY_PIVOT_IDENTIFIER,
+                        browseEndpoint(HISTORY_BROWSE_ID), str("morphe_navigation_history"), YTIconType.WATCH_HISTORY);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "createIconOnlyPivotBarItems failure", ex);
@@ -2140,25 +2205,36 @@ public final class NavigationBarPatch {
     }
 
     /**
-     * Method is modified during patching to create the navigation bar item with the factory of the app.
+     * Create the navigation bar item with the factory of the app.
      *
      * @param pivotBarItem Navigation bar item proto.
      */
     @Nullable
-    @SuppressWarnings("SameReturnValue")
     private static Object buildPivotBarItem(byte[] pivotBarItem) {
-        return null;
+        return NavigationBarPatchKt.buildPivotBarItem(pivotBarItem);
     }
 
     /**
      * Injection point.
-     * The app has no selected icon for the Watch later icon, so the outline icon is shown
-     * when the Watch later button is selected.
+     * Adds the selected icons that are missing from the map of selected navigation icons of the app.
+     * The app has no selected icon for Watch later, and some app versions have none for Downloads and History,
+     * so the outline icon is shown when these buttons are selected.
      */
-    public static <E extends Enum<E>> void setWatchLaterSelectedIcon(EnumMap<E, Integer> icons, E watchLaterIcon) {
+    public static void setSelectedNavigationIcons(Map<Enum<?>, Integer> icons,
+                                                  Enum<?> watchLaterIcon,
+                                                  Enum<?> downloadsIcon,
+                                                  Enum<?> historyIcon) {
         if (SHOW_WATCH_LATER_BUTTON) {
             icons.put(watchLaterIcon, ResourceUtils.getIdentifier(
                     ResourceType.DRAWABLE, "morphe_watch_later_selected"));
+        }
+        if (SHOW_DOWNLOADS_BUTTON) {
+            icons.putIfAbsent(downloadsIcon, ResourceUtils.getIdentifier(
+                    ResourceType.DRAWABLE, "morphe_downloads_selected"));
+        }
+        if (SHOW_HISTORY_BUTTON) {
+            icons.putIfAbsent(historyIcon, ResourceUtils.getIdentifier(
+                    ResourceType.DRAWABLE, "morphe_history_selected"));
         }
     }
 
