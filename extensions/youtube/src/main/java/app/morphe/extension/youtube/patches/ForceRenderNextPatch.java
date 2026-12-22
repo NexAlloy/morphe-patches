@@ -8,6 +8,8 @@
 package app.morphe.extension.youtube.patches;
 
 import android.content.Context;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -16,14 +18,20 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
-import app.morphe.extension.shared.patches.components.LithoFilterPatch;
+import app.morphe.extension.shared.patches.components.RenderNextFilterPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Draws with RenderNext every element that the app can draw with it, instead of Litho.
  * <p>
  * The elements that a Litho filter hides are still drawn with Litho, so the filters keep hiding them.
+ * <p>
+ * YouTube can also draw with RenderNext by itself, so what only fixes the elements drawn with RenderNext
+ * does not depend on the setting.
  */
 @SuppressWarnings("unused")
 public final class ForceRenderNextPatch {
@@ -37,10 +45,22 @@ public final class ForceRenderNextPatch {
             "view_replies_button_cell.eml"
     );
 
+    private static final int THEME_TYPE_ATTRIBUTE =
+            ResourceUtils.getIdentifier(ResourceType.ATTR, "ytThemeType");
+
     private static WeakReference<Context> lastServicesContext = new WeakReference<>(null);
     private static WeakReference<Object> lastServices = new WeakReference<>(null);
 
     private static volatile WeakReference<Object> renderNextPresenterProvider = new WeakReference<>(null);
+
+    /**
+     * @return If the patch was included, which needs YouTube 21.51 or newer. The setting can still be turned on
+     *         from an app version that had it.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
 
     /**
      * Injection point.
@@ -52,8 +72,8 @@ public final class ForceRenderNextPatch {
      * the replies can't be shown or hidden.
      */
     public static boolean forceRenderNextElement(boolean renderNext) {
-        return renderNext || (FORCE_RENDERNEXT && !LithoFilterPatch.isRenderNextCheckFiltered()
-                && !LITHO_ELEMENTS.check(LithoFilterPatch.getRenderNextCheckElement()).isFiltered());
+        return renderNext || (FORCE_RENDERNEXT && !RenderNextFilterPatch.isRenderNextCheckFiltered()
+                && !LITHO_ELEMENTS.check(RenderNextFilterPatch.getRenderNextCheckElement()).isFiltered());
     }
 
     /**
@@ -72,10 +92,12 @@ public final class ForceRenderNextPatch {
      * Called with the flag of RenderNext that draws the texts with a paragraph of native code.
      * It is turned off, as the paragraph is released once laid out: the patches can't read or
      * replace these texts, such as the likes and the views of the videos, the titles of DeArrow
-     * and the dislikes of the player.
+     * and the dislikes of the player. Also turned off if RenderNext is not forced,
+     * as YouTube can draw with it by itself. Litho does not use the flag.
      */
-    public static boolean forceRenderTextEngineFlag(boolean enabled) {
-        return enabled && !FORCE_RENDERNEXT;
+    @SuppressWarnings("SameReturnValue")
+    public static boolean disableRenderTextEngineFlag(boolean enabled) {
+        return false;
     }
 
     /**
@@ -85,8 +107,6 @@ public final class ForceRenderNextPatch {
      */
     public static void setRenderNextPresenterProvider(Map<?, ?> presenters, Map<?, ?> otherPresenters,
                                                       Class<?> renderNextElementClass) {
-        if (!FORCE_RENDERNEXT) return;
-
         Object provider = presenters.get(renderNextElementClass);
         if (provider == null) {
             provider = otherPresenters.get(renderNextElementClass);
@@ -108,7 +128,7 @@ public final class ForceRenderNextPatch {
     @Nullable
     public static Object getMissingRenderNextPresenterProvider(Map<?, ?> viewTypes, Class<?> itemClass,
                                                                Class<?> renderNextElementClass) {
-        if (FORCE_RENDERNEXT && itemClass == renderNextElementClass && !viewTypes.containsKey(itemClass)) {
+        if (itemClass == renderNextElementClass && !viewTypes.containsKey(itemClass)) {
             return renderNextPresenterProvider.get();
         }
         return null;
@@ -116,7 +136,7 @@ public final class ForceRenderNextPatch {
 
     /**
      * Injection point.
-     * Called with the flag that lets the app draw an element outside of a list with RenderNext,
+     * Called with the flags that let the app draw an element outside of a list with RenderNext,
      * such as the overlay of the Shorts player. The element is then checked as an element of a list.
      */
     public static boolean forceRenderNextUi(boolean enabled) {
@@ -130,7 +150,7 @@ public final class ForceRenderNextPatch {
      * The element is then as wide as its container, or as the screen if the container is not laid out yet.
      */
     public static int getRenderNextUiWidthSpec(ViewGroup container, int widthSpec) {
-        if (!FORCE_RENDERNEXT || View.MeasureSpec.getMode(widthSpec) != View.MeasureSpec.UNSPECIFIED) {
+        if (View.MeasureSpec.getMode(widthSpec) != View.MeasureSpec.UNSPECIFIED) {
             return widthSpec;
         }
         int width = container.getWidth();
@@ -148,10 +168,6 @@ public final class ForceRenderNextPatch {
      */
     @Nullable
     public static Object getElementsServices(@Nullable Object services, Context context) {
-        if (!FORCE_RENDERNEXT) {
-            return services;
-        }
-
         if (services != null) {
             lastServicesContext = new WeakReference<>(context);
             lastServices = new WeakReference<>(services);
@@ -161,6 +177,21 @@ public final class ForceRenderNextPatch {
         return lastServicesContext.get() == context
                 ? lastServices.get()
                 : null;
+    }
+
+    /**
+     * Injection point.
+     * Called with the context that the color of a tinted icon is read from, from a background thread.
+     *
+     * @return The context, or if it has no theme of the app, such as the application context,
+     *         the context with the theme the app uses.
+     */
+    public static Context getThemedContext(Context context) {
+        if (context.getTheme().resolveAttribute(THEME_TYPE_ATTRIBUTE, new TypedValue(), true)) {
+            return context;
+        }
+        return new ContextThemeWrapper(context, ResourceUtils.getIdentifierOrThrow(ResourceType.STYLE,
+                Utils.isDarkModeEnabled() ? "Theme.YouTube.Dark" : "Theme.YouTube.Light"));
     }
 
 }

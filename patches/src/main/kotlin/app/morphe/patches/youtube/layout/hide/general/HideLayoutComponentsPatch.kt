@@ -57,6 +57,7 @@ import app.morphe.patches.youtube.layout.hide.updatescreen.hideUpdateScreenPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextSpannableString
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.litho.node.treeNodeElementHookPatch
 import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
@@ -234,6 +235,7 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
             SwitchPreference("morphe_hide_comments_gifs_and_images", summary = true),
             SwitchPreference("morphe_hide_comments_none_yet"),
+            SwitchPreference("morphe_hide_comments_preview_comment", summary = true),
             SwitchPreference("morphe_hide_comments_preview_comment_cards", summary = true),
             SwitchPreference("morphe_hide_comments_topics", summary = true),
             SwitchPreference("morphe_hide_comments_visit_the_community_section")
@@ -879,6 +881,10 @@ val hideLayoutComponentsPatch = patch(
         // region hide comments carousel and Topics, and disable collapsing of the replies
 
         hookElement("$COMMENTS_FILTER->onCommentsLoaded")
+
+        // The title of the carousel scrolls its pages while the preview comment is hidden.
+        // Litho uses the touch listener of the view.
+        hookRenderNextTouch("$COMMENTS_FILTER->onRenderNextTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z")
 
         // endregion
 

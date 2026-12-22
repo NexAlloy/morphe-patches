@@ -156,15 +156,33 @@ message CarouselTitleDatas {
     string title = 1;
 }
 
+// Some responses provide the comments page directly, with references to the preview.
+message DirectCommentTeaser {
+    OpenCommentsCommand openCommentsCommand = 2;
+    repeated bytes teaserKeys = 7;
+}
+
 message CarouselItemDatas {
+    DirectCommentTeaser directCommentTeaser = 8;
     CarouselItemViewModel carouselItemViewModel = 11;
 }
 
 message CarouselItemViewModel {
+    CommentsSimpleboxViewModel commentsSimpleboxViewModel = 1304;
     CommentTeaserCarouselItemViewModel commentTeaserCarouselItemViewModel = 33561759;
 }
 
+// The box to write a comment, with the avatar of the account, shown when the video has no preview comment.
+message CommentsSimpleboxViewModel {
+    OpenCommentsCommand openCommentsCommand = 3;
+}
+
+// The page of the comments and its title open the comments with it.
+message OpenCommentsCommand {
+}
+
 message CommentTeaserCarouselItemViewModel {
+    OpenCommentsCommand openCommentsCommand = 2;
     repeated CommentTeasers teasers = 7;
 }
 
