@@ -148,6 +148,8 @@ Second \"item\" text"</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">የሁለቴ ንክኪ ምዕራፍ ዝላይን አግድ</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">ምዕራፎችን የሚዘልለውን የሁለት ጣት ባለ ሁለት ጊዜ መነካካት ምልክትን ያጠፋል፤ ይህም በአንድ ጣት በስህተት ሊነካ ስለሚችል ነው</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">የሁለት ጊዜ ንካሽ ፍለጋ ፒልን አጥፋ</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">ከሁለት ጊዜ ንካሽ በኋላ የፍለጋ ባሩን መያዣ የሚከተለውን የተዘለሉ ሰከንዶች የሚያሳይ ፒል ያጠፋል</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">YouTube ይህ መሳሪያ ሊያጫውታቸው አይችልም ብሎ ቢወስንም እንኳ የ1440p እና 4K ማውረድ አማራጮችን ያቀርባል</string>
@@ -396,6 +398,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">ለአባላት ብቻ የሆኑ Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">ለአባላት ብቻ የሆኑ የቀጥታ ስርጭቶች</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">የፕሌይሊስት ፓነል ቦታን ጠብቅ</string>
+  <string name="morphe_keep_playlist_panel_position_summary">በተጫዋቹ በታች ያለው ፕሌይሊስት በውስጡ ያለን ቪዲዮ ሲነኩ አይንሸራተቱም</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">የየመጫወቻ ዝርዝር ማስወገጃ ስናክባርን ደብቅ</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">ቪዲዮ ከመጫወቻ ዝርዝር ውስጥ ከተወገደ በኋላ ማረጋገጫ አይታይም</string>
   <string name="morphe_playlist_long_press_drag_title">የዘረዘር ቪዲዮዎችን ቅደም ተከተል ለመቀየር ረዘም አድርገው ይጫኑ</string>
@@ -697,6 +701,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">የመነሻ ገጽ ቁልፍን ደብቅ</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">እርስዎ</string>
+  <string name="morphe_move_you_button_to_toolbar_title">የእርስዎ ቁልፍን ወደ መሳሪያ አሞሌ ያግኙ</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">ከናቪጌሽን ባር ይልቅ የእርስዎ ቁልፍን በመሳሪያ አሞሌው ላይ ያሳያል</string>
   <string name="morphe_hide_you_button_title">\"እርስዎ\" ቁልፍን ደብቅ</string>
   <string name="morphe_hide_you_button_user_dialog_message">"ይህ ወደ ቅንብሮች ለመግባት የሚያገለግለውን የ'እርስዎ' ቁልፍ ይደብቃል።
 
@@ -826,8 +833,8 @@ Second \"item\" text"</string>
 'የካፕሽን ኩኪዎች' መሰጠት አለባቸው"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">የግርጌ ጽሁፎች</string>
-  <string name="morphe_captions_enabled_title">የMorphe የግርጌ ጽሁፎችን ይጠቀሙ</string>
-  <string name="morphe_captions_enabled_summary">የYouTubeን የውስጥ የግርጌ ጽሁፎች እና የትራንስክሪፕት ቁጥጥሮችን ለመጠቀም ያጥፉ። ቅንብሮችዎ ተቀምጠዋል</string>
+  <string name="morphe_captions_enabled_title">የMorphe የርዕስ ገለፃ ባህሪያትን አብራ</string>
+  <string name="morphe_captions_enabled_summary">በMorphe የተጨመሩ የርዕስ ገለፃ ባህሪያትን በሙሉ ለማጥፋት አጥፋው</string>
   <string name="morphe_captions_advanced_title">የላቀ</string>
   <string name="morphe_captions_advanced_summary">የኩኪ እና የትራንስክሪፕት አማራጮች</string>
   <string name="morphe_captions_languages_title">ቋንቋ እና ትርጉም</string>
@@ -988,6 +995,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">በስዕል በስዕል ውስጥ ያሉ የግርጌ ጽሁፎች</string>
   <string name="morphe_captions_in_miniplayer_title">በትንሹ ተጫዋች ውስጥ ያሉ የርዕስ ገለጻዎች</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">ሙሉ ስክሪን ላይ በሚሳብበት ጊዜ የርዕስ ገጹን ደብቅ</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">እስኪያላቅቁ ድረስ የርዕስ ገጹን ለመደበቅ ሙሉ ስክሪን ላይ ትንሽ ወደ ታች ይሳቡ</string>
   <string name="morphe_captions_about_export_title">የትራንስክሪፕት ላኪ</string>
   <string name="morphe_captions_about_export_summary">"በAdvanced ስር ትራንስክሪፕትን ኮፒ ማድረግን ያብሩ፣ ከዚያ የቪዲዮውን የትራንስክሪፕት ፓነል ይክፈቱ። ኮፒ ማድረግ ጽሑፉን ወደ ክሊፕቦርድ ይልከዋል፤ ኤክስፖርት (Export) የAndroid ሰነድ መራጫን በመጠቀም TXT፣ SRT ወይም WebVTT ፋይሎችን ያስቀምጣል።
 
@@ -1243,6 +1252,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">የYouTube ተራ</string>
   <string name="morphe_queue_type_entry_3">የMorphe ተራ</string>
   <string name="morphe_queue_type_entry_4">የMorphe ተራ በደንበኛ በኩል</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">የድሮውን የYouTube ፎንት መልስ</string>
+  <string name="morphe_restore_old_youtube_font_summary">ከአዲሱ የYouTube Marquee ፎንት ይልቅ የቀድሞውን የYouTube ፎንት ይጠቀማል</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">የመሣሪያ አቀማመጥ</string>
   <string name="morphe_change_form_factor_ai_hint">መተግበሪያው እንደ ታብሌት፣ ቲቪ ወይም የመኪና ስሪት እንዲመስል ያድርጉ</string>
@@ -1305,6 +1317,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">የመነሻ እና የቻናል ገጾችን የላይኛው ክፍል ከምስሎቻቸው፣ ከባነራቸው ወይም ከአቫታራቸው በሚመጣ ለስላሳ ብርሃን ይቀባቸዋል</string>
   <string name="morphe_shorts_ambient_mode_title">የShorts ambient mode</string>
   <string name="morphe_shorts_ambient_mode_summary">በቪዲዮው ቀለሞች ለስላሳ ብርሃን በመጠቀም በShorts ዙሪያ ያሉትን ጥቁር ቦታዎች ይሞላል</string>
+  <string name="morphe_watch_page_ambient_colors_title">የዕይታ ገጽ አካባቢ ቀለሞች</string>
+  <string name="morphe_watch_page_ambient_colors_summary">በተጫዋቹ ሜኑ ውስጥ Ambient mode ሲጠፋ፣ የዕይታ ገጹን ከተጫዋቹ በታች ከቪዲዮው አጫጭር ምስል የሚወጣ ለስላሳ ብርሃን ይሰጠዋል። የተሻሻለውን Ambient mode ያጠፋዋል</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">ራስ-ሰር የቅድመእይታ ማሳያን ደብቅ</string>
   <string name="morphe_hide_autoplay_preview_summary">ራስ-ሰር ማጫወቻ ከመጀመሩ በፊት የሚመጣውን የቪዲዮ ቅድመ-እይታ በሙሉ ስክሪን ላይ ይደብቃል</string>
@@ -1592,6 +1606,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">የመጨረሻዎቹን 24 ሰዓታት ቆጣሪ ዳግም ያስጀምሩ?</string>
   <string name="morphe_hide_stats_hidden_all_title">የተደበቁ ቪዲዮዎች፣ በሁሉም ጊዜ</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">የሁሉንም ጊዜ ቆጣሪ ዳግም ያስጀምሩ?</string>
+  <string name="morphe_show_full_feed_titles_title">ሙሉ የቪዲዮ ርዕሶችን በፊዶች ላይ አሳይ</string>
+  <string name="morphe_show_full_feed_titles_summary">ረጅም የቪዲዮ ርዕሶችን በፊዶች፣ በቻናል ቪዲዮዎች፣ በቅንብሮች፣ በደንበኝነት ምዝገባዎች እና በዕይታ ታሪክ ውስጥ ያጥቀል</string>
   <string name="morphe_unwatched_videos_screen_title">ያልተመለከቱ ቪዲዮዎች</string>
   <string name="morphe_unwatched_videos_screen_summary">የተመለከቱ ቪዲዮዎችን ያጣሩ እና የቱልባር መቀያየሪያው የት እንደሚታይ ይምረጡ</string>
   <string name="morphe_hide_watched_videos_title">የተመለከቱ ቪዲዮዎችን ደብቅ</string>

@@ -148,6 +148,8 @@ A háttérben történő lejátszás közbeni működéshez állítsd a YouTube 
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Fejezetugrás dupla koppintással letiltása</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Letiltja a kétujjas dupla koppintásos fejezetugrást, amely véletlenül egy ujjal is aktiválódhat</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Kereső pilla dupla koppintással letiltása</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Letiltja azt a pillát, amely a dupla koppintást követően mutatja az átugrott másodperceket a keresősáv jelzője mellett</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Lehetővé teszi a 1440p és 4K felbontású letöltéseket, még akkor is, ha a YouTube úgy dönti, hogy ez az eszköz nem képes lejátszani őket</string>
@@ -396,6 +398,8 @@ Figyelem: Lehet, hogy az élő közvetítéseknél nem működik"</string>
   <string name="morphe_play_all_button_type_entry_11">Csak tag Shortok</string>
   <string name="morphe_play_all_button_type_entry_12">Csak tag élő streamjei</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Playlist panel pozíciójának megtartása</string>
+  <string name="morphe_keep_playlist_panel_position_summary">A lejátszó alatti lejátszási lista nem görgődik, amikor egy videót koppintasz benne</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Lejátszási lista törlésére vonatkozó snackbar elrejtése</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">A videó lejátszási listából való törlése után nem jelenik meg a visszaigazolás</string>
   <string name="morphe_playlist_long_press_drag_title">Hosszú nyomás a lejátszalistai videók sorrendjének módosításához</string>
@@ -697,6 +701,9 @@ A javításhoz kapcsolja be a „Videostreamek meghamisítása” beállítást,
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Kezdőlap gomb elrejtése</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Saját</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Helyezze a Saját gombot az eszközzsávra</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">A Saját gombot az eszközzsávon megjeleníti a navigációs sáv helyett</string>
   <string name="morphe_hide_you_button_title">Saját gomb elrejtése</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Ez elrejti a \"Saját\" gombot, amely a Beállítások eléréséhez szolgál.
 
@@ -826,8 +833,8 @@ A Beállítások eléréséhez engedélyezze a Beállítások gombot itt:
 „Felirat cookie-k” megadása szükséges"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Feliratok</string>
-  <string name="morphe_captions_enabled_title">Morphe feliratok használata</string>
-  <string name="morphe_captions_enabled_summary">Kapcsolja ki a YouTube beépített feliratainak és szöveges átiratainak vezérlése érdekében. A beállításai mentve vannak</string>
+  <string name="morphe_captions_enabled_title">Morphe feliratozási funkciók engedélyezése</string>
+  <string name="morphe_captions_enabled_summary">Kapcsolja ki a Morphe által hozzáadott összes feliratozási funkció deaktiválásához</string>
   <string name="morphe_captions_advanced_title">Haladó</string>
   <string name="morphe_captions_advanced_summary">Süti- és átirat-beállítások</string>
   <string name="morphe_captions_languages_title">Nyelv és fordítás</string>
@@ -988,6 +995,8 @@ A keresés csak a videó azonosítóját küldi el, nem a YouTube sütiket vagy 
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Feliratok a kép a képben módban</string>
   <string name="morphe_captions_in_miniplayer_title">Feliratok a minilejátóban</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Feliratsok elrejtése teljes képernyős húzás 시</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Húzzon kissé lefelé teljes képernyős módban a feliratsok elrejtéséhez az elengedésig</string>
   <string name="morphe_captions_about_export_title">Szöveges átirat exportálása</string>
   <string name="morphe_captions_about_export_summary">"Engedélyezze a Szöveges átirat másolását a Haladó beállítások alatt, majd nyissa meg a videó szöveges átirat paneljét. a Másolás funkció a vágólapra másolja a szöveget; az Exportálás pedig TXT, SRT vagy WebVTT fájlt ment ment az Android dokumentumválasztó segítségével.
 
@@ -1243,6 +1252,9 @@ A változások ezeket tartalmazzák:
   <string name="morphe_queue_type_entry_2">Beépített sor</string>
   <string name="morphe_queue_type_entry_3">Morphe sor</string>
   <string name="morphe_queue_type_entry_4">Morphe klienstoldali sor</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Régi YouTube betűtípus visszaállítása</string>
+  <string name="morphe_restore_old_youtube_font_summary">Az előző YouTube betűtípust használja az új YouTube Marquee betűtípus helyett</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Eszköz elrendezés</string>
   <string name="morphe_change_form_factor_ai_hint">Tegye úgy, hogy az alkalmazás úgy nézzen ki, mint a táblaszámítós, TV-s vagy autós verzió</string>
@@ -1305,6 +1317,8 @@ Autós elrendezés
   <string name="morphe_interface_ambient_colors_summary">Lágy fényvel színezi a kezdőoldal és a csatornaoldalak felső részét a bélyegképek, bannerek vagy avatarok alapján</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts mozifilmes világítás</string>
   <string name="morphe_shorts_ambient_mode_summary">Lágy fényvel tölti fel a Shorts körüli sötét területeket a videó színeiben</string>
+  <string name="morphe_watch_page_ambient_colors_title">Lejátszási oldal környezeti színei</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Lágy ragyogással színezi a lejátszási oldalt a lejátszó alatt a videó bélyegképe alapján, amíg a lejátszó menüben a Környezeti mód ki van kapcsolva. Kikapcsolja a továbbfejlesztett környezeti módot</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Automatikus előnézet elrejtése</string>
   <string name="morphe_hide_autoplay_preview_summary">Elrejti a következő videó előnézetét teljes képernyős módban az automatikus lejátszás megkezdése előtt</string>
@@ -1592,6 +1606,8 @@ A kulcsszavak bármilyen a videók címében szereplő szöveg lehet. Az @Felhas
   <string name="morphe_hide_stats_hidden_24h_reset_title">Visszaállítsam az elmúlt 24 óra számlálóját?</string>
   <string name="morphe_hide_stats_hidden_all_title">Elrejtett videók, összességében</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Visszaállítja az összes idő alatti számlálót?</string>
+  <string name="morphe_show_full_feed_titles_title">Teljes videocímek megjelenítése a hírsícren</string>
+  <string name="morphe_show_full_feed_titles_summary">Törésben jeleníti meg a hosszú videocímeket a hírsícren, a csatorna videóinál, a lejátszási listákon, az előfizetéseknél és a megtekintési előzményekben</string>
   <string name="morphe_unwatched_videos_screen_title">Megtekintetlen videók</string>
   <string name="morphe_unwatched_videos_screen_summary">Szűrd ki a megtekintett videókat, és válaszd ki, hol jelenjen meg az eszköznupszó kapcsolója</string>
   <string name="morphe_hide_watched_videos_title">Megtekintett videók elrejtése</string>

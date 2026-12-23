@@ -24,6 +24,8 @@ import android.widget.TextView;
 import android.widget.Toolbar;
 import android.window.OnBackInvokedDispatcher;
 
+import androidx.annotation.Nullable;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -31,6 +33,8 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
+import app.morphe.extension.shared.settings.search.ToolbarSearchViewController;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
 
@@ -48,6 +52,13 @@ public abstract class BaseActivityHook extends Activity {
             ResourceUtils.getIdentifierOrThrow(ResourceType.ID, "morphe_toolbar_parent");
     public static final int LAYOUT_MORPHE_SETTINGS_WITH_TOOLBAR =
             ResourceUtils.getIdentifierOrThrow(ResourceType.LAYOUT, "morphe_settings_with_toolbar");
+
+    /**
+     * Search of the main settings screen. Null if the settings were not opened yet.
+     */
+    @SuppressLint("StaticFieldLeak")
+    @Nullable
+    public static BaseSearchViewController searchViewController;
 
     /**
      * Layout parameters for the toolbar, extracted from the dummy toolbar.
@@ -93,7 +104,7 @@ public abstract class BaseActivityHook extends Activity {
                 );
             }
 
-            PreferenceFragment fragment = hook.createPreferenceFragment();
+            ToolbarPreferenceFragment fragment = hook.createPreferenceFragment();
             hook.createToolbar(activity, fragment);
 
             activity.getFragmentManager()
@@ -132,7 +143,7 @@ public abstract class BaseActivityHook extends Activity {
      * Creates and configures a toolbar for the activity, replacing a dummy placeholder.
      */
     @SuppressLint("UseCompatLoadingForDrawables")
-    protected void createToolbar(Activity activity, PreferenceFragment fragment) {
+    protected void createToolbar(Activity activity, ToolbarPreferenceFragment fragment) {
         // Replace dummy placeholder toolbar.
         // This is required to fix submenu title alignment issue with Android ASOP 15+
         ViewGroup toolBarParent = activity.findViewById(ID_MORPHE_TOOLBAR_PARENT);
@@ -158,7 +169,7 @@ public abstract class BaseActivityHook extends Activity {
         }
         setToolbarLayoutParams(toolbar);
 
-        onPostToolbarSetup(activity, toolbar, fragment);
+        searchViewController = new ToolbarSearchViewController(activity, toolbar, fragment);
 
         toolBarParent.addView(toolbar, 0);
     }
@@ -194,16 +205,5 @@ public abstract class BaseActivityHook extends Activity {
     /**
      * Creates the PreferenceFragment to be injected into the activity.
      */
-    protected PreferenceFragment createPreferenceFragment() {
-        return new ToolbarPreferenceFragment();
-    }
-
-    /**
-     * Performs additional setup after the toolbar is configured.
-     *
-     * @param activity The activity hosting the toolbar.
-     * @param toolbar  The configured toolbar.
-     * @param fragment The PreferenceFragment associated with the activity.
-     */
-    protected void onPostToolbarSetup(Activity activity, Toolbar toolbar, PreferenceFragment fragment) {}
+    protected abstract ToolbarPreferenceFragment createPreferenceFragment();
 }

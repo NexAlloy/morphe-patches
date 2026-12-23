@@ -148,6 +148,8 @@ Agar tetap berfungsi selama pemutaran latar belakang, atur penggunaan baterai Yo
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Nonaktifkan lewati bab dengan ketuk dua kali</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Menonaktifkan gerakan ketuk dua jari yang melewati bab, yang mungkin terpicu secara tidak sengaja dengan satu jari</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Nonaktifkan pill pencarian ketuk dua kali</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Menonaktifkan pill dengan detik yang dilewati yang mengikuti handle seekbar setelah ketuk dua kali</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Menawarkan download 1440p dan 4K meskipun YouTube memutuskan bahwa perangkat ini tidak dapat memutarnya</string>
@@ -396,6 +398,8 @@ Info: Mungkin tidak berfungsi pada siaran langsung"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts hanya untuk Pelanggan</string>
   <string name="morphe_play_all_button_type_entry_12">Siaran langsung hanya untuk Pelanggan</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Pertahankan posisi panel daftar putar</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Daftar putar di bawah pemutar tidak akan bergulir saat Anda mengetuk video di dalamnya</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Sembunyikan snackbar penghapusan daftar putar</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Konfirmasi tidak ditampilkan setelah video dihapus dari daftar putar</string>
   <string name="morphe_playlist_long_press_drag_title">Tekan lama untuk mengatur ulang urutan video daftar putar</string>
@@ -697,6 +701,9 @@ Untuk mengatasinya, aktifkan 'Palsukan aliran video' dan ubah 'Klien bawaan' men
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Sembunyikan tombol Beranda</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Anda</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Pindahkan tombol Anda ke toolbar</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Menampilkan tombol Anda di toolbar, bukan di bilah navigasi</string>
   <string name="morphe_hide_you_button_title">Sembunyikan tombol Anda</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Ini menyembunyikan tombol 'Anda', yang digunakan untuk mengakses Pengaturan.
 
@@ -760,8 +767,8 @@ Untuk mengakses Pengaturan, aktifkan tombol Pengaturan melalui:
   <string name="morphe_you_button_account_switcher_summary">Tekan lama tombol \'Anda\' untuk membuka pengalih akun</string>
   <string name="morphe_hide_account_picture_title">Sembunyikan foto akun</string>
   <string name="morphe_hide_account_picture_summary">Mengganti foto profil Anda di tab \'Anda\' dengan ikon akun generik</string>
-  <string name="morphe_hide_account_picture_as_library_title">Tampilkan tab sebagai Perpustakaan</string>
-  <string name="morphe_hide_account_picture_as_library_summary">Mengganti foto profil Anda di tab \'Anda\' dengan ikon perpustakaan video, dan menamai tab tersebut Perpustakaan</string>
+  <string name="morphe_hide_account_picture_as_library_title">Tampilkan tab sebagai Koleksi</string>
+  <string name="morphe_hide_account_picture_as_library_summary">Mengganti foto profil Anda di tab \'Anda\' dengan ikon koleksi video, dan menamai tab tersebut Koleksi</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Tombol hamparan</string>
   <string name="morphe_overlay_buttons_screen_summary">Pilih tombol mana yang muncul di atas pemutar video</string>
@@ -826,8 +833,8 @@ Untuk mengakses Pengaturan, aktifkan tombol Pengaturan melalui:
 'Cookie teks' harus disertakan"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Teks</string>
-  <string name="morphe_captions_enabled_title">Gunakan takarir Morphe</string>
-  <string name="morphe_captions_enabled_summary">Nonaktifkan untuk menggunakan kontrol takarir dan transkrip bawaan YouTube. Pengaturan Anda tersimpan</string>
+  <string name="morphe_captions_enabled_title">Aktifkan fitur caption Morphe</string>
+  <string name="morphe_captions_enabled_summary">Matikan untuk menonaktifkan semua fitur caption yang ditambahkan oleh Morphe</string>
   <string name="morphe_captions_advanced_title">Lanjutan</string>
   <string name="morphe_captions_advanced_summary">Setelan cookie dan transkrip</string>
   <string name="morphe_captions_languages_title">Bahasa dan terjemahan</string>
@@ -988,6 +995,8 @@ Penemuan mengirimkan ID video, bukan cookie atau kredensial akun YouTube. Konten
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Teks dalam picture-in-picture</string>
   <string name="morphe_captions_in_miniplayer_title">Teks di miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Sembunyikan takarir saat geser layar penuh</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Tarik sedikit ke bawah saat layar penuh untuk menyembunyikan takarir sampai Anda melepaskannya</string>
   <string name="morphe_captions_about_export_title">Ekspor transkrip</string>
   <string name="morphe_captions_about_export_summary">"Aktifkan Salin transkrip di bawah Lanjutan, lalu buka panel transkrip video. Salin menempatkan teks di papan klip; Ekspor menyimpan TXT, SRT atau WebVTT menggunakan pemilih dokumen Android.
 
@@ -1243,6 +1252,9 @@ Perubahan mencakup:
   <string name="morphe_queue_type_entry_2">Antrean Native</string>
   <string name="morphe_queue_type_entry_3">Antrean Morphe</string>
   <string name="morphe_queue_type_entry_4">Antrean Morphe sisi klien</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Pulihkan font lama YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Menggunakan font YouTube sebelumnya daripada font YouTube Marquee yang baru</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Tata letak perangkat</string>
   <string name="morphe_change_form_factor_ai_hint">Buat tampilan aplikasi seperti versi tablet, TV, atau mobil</string>
@@ -1305,6 +1317,8 @@ Tata letak Otomotif
   <string name="morphe_interface_ambient_colors_summary">Mewarnai bagian atas halaman beranda dan saluran dengan cahaya lembut dari thumbnail, banner, atau avatar mereka</string>
   <string name="morphe_shorts_ambient_mode_title">Mode ambien Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Mengisi area gelap di sekitar Shorts dengan cahaya lembut sesuai warna video</string>
+  <string name="morphe_watch_page_ambient_colors_title">Warna pencahayaan sinematik halaman tontonan</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Memberi warna pada halaman tonton di bawah pemutar dengan cahaya lembut dari thumbnail video saat Mode pencahayaan sinematik dinonaktifkan di menu pemutar. Menonaktifkan Mode pencahayaan sinematik yang ditingkatkan</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Sembunyikan pratinjau putar otomatis</string>
   <string name="morphe_hide_autoplay_preview_summary">Menyembunyikan pratinjau video yang akan datang dalam mode layar penuh sebelum pemutaran otomatis dimulai</string>
@@ -1592,6 +1606,8 @@ Kata kunci dapat berupa teks apa pun yang muncul dalam judul video. Kata kunci @
   <string name="morphe_hide_stats_hidden_24h_reset_title">Atur ulang penghitung 24 jam terakhir?</string>
   <string name="morphe_hide_stats_hidden_all_title">Video disembunyikan, sepanjang waktu</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Atur ulang semua penghitung waktu?</string>
+  <string name="morphe_show_full_feed_titles_title">Tampilkan judul video lengkap di feed</string>
+  <string name="morphe_show_full_feed_titles_summary">Membungkus judul video panjang di feed, video saluran, daftar putar, subscription, dan histori tontonan</string>
   <string name="morphe_unwatched_videos_screen_title">Video yang belum ditonton</string>
   <string name="morphe_unwatched_videos_screen_summary">Filter video yang sudah ditonton dan pilih tempat untuk menampilkan toggle toolbar</string>
   <string name="morphe_hide_watched_videos_title">Sembunyikan video yang sudah ditonton</string>
@@ -1716,7 +1732,7 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <!-- 'Loop video' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_loop_video_title">Sembunyikan menu \'Putar ulang video\'</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_hide_player_flyout_on_the_go_title">Sembunyikan menu \'Mode mendengarkan\'</string>
+  <string name="morphe_hide_player_flyout_on_the_go_title">Sembunyikan menu \'Mode perjalanan\'</string>
   <!-- 'Quality' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_quality_title">Sembunyikan menu Kualitas</string>
   <string name="morphe_hide_player_flyout_quality_footer_title">Sembunyikan menu footer Kualitas</string>

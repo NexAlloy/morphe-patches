@@ -148,6 +148,8 @@ Aby funkcia fungovala aj pri prehrávaní na pozadí, nastavte spotrebu batérie
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Zakázať preskočenie kapitoly dvojitým ťuknutím</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Zakáže gestá dvojitého ťuknutia dvoma prstami, ktoré preskakujú kapitoly, ktoré sa môžu neúmyselne spustiť jedným prstom</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Vypnúť indikátor presunu dvojitým ťuknutím</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Vypne indikátor s preskočenými sekundami, ktorý sa po dvojitom ťuknutí zobrazí vedľa posuvníka</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Ponúka sťahovanie vo 1440p a 4K, aj keď YouTube rozhodne, že toto zariadenie ich neprehrá</string>
@@ -396,6 +398,8 @@ Poznámka: Možno nebude fungovať na živých prenosoch"</string>
   <string name="morphe_play_all_button_type_entry_11">Iba Shorts členov</string>
   <string name="morphe_play_all_button_type_entry_12">Iba živé prenosy členov</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Udržať pozíciu panela playlistu</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Playlist pod prehrávačom sa neposúva, keď v ňom klepnete na video</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Skryť snackbar pri odberaní z playlistu</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Po odstránení videa z playlistu sa nezobrazí potvrdenie</string>
   <string name="morphe_playlist_long_press_drag_title">Dlhým stlačením zmeníte poradie videí v zozname ጠ 재생</string>
@@ -697,6 +701,9 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skryť tlačidlo Domov</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Vy</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Presunúť tlačidlo Vy do nástrojového panela</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Zobrazuje tlačidlo Vy v nástrojovom paneli namiesto navigačného panela</string>
   <string name="morphe_hide_you_button_title">Skryť tlačidlo Vy</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Týmto sa skryje tlačidlo \"Vy\", ktoré slúži na prístup k Nastaveniam.
 
@@ -826,8 +833,8 @@ Prístup k Nastaveniam umožnite aktivovaním tlačidla Nastavenia cez:
 Je potrebné poskytnúť 'Cookies pre titulky'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Titulky</string>
-  <string name="morphe_captions_enabled_title">Používať titulky Morphe</string>
-  <string name="morphe_captions_enabled_summary">Vypnite, ak chcete používať vstavané titulky a ovládacie prvky prepisov YouTube. Vaše nastavenia sú uložené</string>
+  <string name="morphe_captions_enabled_title">Povoliť funkcie titulkov Morphe</string>
+  <string name="morphe_captions_enabled_summary">Vypnite, aby ste deaktivovali všetky funkcie titulkov pridané aplikáciou Morphe</string>
   <string name="morphe_captions_advanced_title">Pokročilé</string>
   <string name="morphe_captions_advanced_summary">Možnosti cookies a prepisov</string>
   <string name="morphe_captions_languages_title">Jazyk a preklad</string>
@@ -988,6 +995,8 @@ Vyhľadávanie odosiela ID videa, nie súbory cookie YouTube alebo údaje účtu
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Titulky v režime obraz v obraze</string>
   <string name="morphe_captions_in_miniplayer_title">Titulky v miniplayeri</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Skryť titulky pri potiahnutí v celoblastnom režime</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">V celoblastnom režime mierne potiahnite nadol, aby ste skryli titulky až do momentu, kým nepustíte</string>
   <string name="morphe_captions_about_export_title">Export prepisu</string>
   <string name="morphe_captions_about_export_summary">"V časti Advanced povoleňte možnosť Kopírovať prepis a následne otvorte panel s prepisom videa. Funkcia Kopírovať vloží text do schránky; Export uloží súbor vo formáte TXT, SRT alebo WebVTT pomocou Androidovského vyberača dokumentov.
 
@@ -1241,6 +1250,9 @@ Zmeny zahŕňajú:
   <string name="morphe_queue_type_entry_2">Natívna rada</string>
   <string name="morphe_queue_type_entry_3">Rada Morphe</string>
   <string name="morphe_queue_type_entry_4">Klientská strana rady Morphe</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Obnoviť staré písmo YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Používa predchádzajúce písmo YouTube namiesto nového písma YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Rozloženie zariadenia</string>
   <string name="morphe_change_form_factor_ai_hint">Nastavte vzhľad aplikácie tak, aby zodpovedal verzii pre tablet, televízor alebo auto</string>
@@ -1303,6 +1315,8 @@ Rozloženie pre automobil
   <string name="morphe_interface_ambient_colors_summary">Farebne vyzdobí hornú časť domovskej stránky a stránok kanálov jemnou žiarou odvodenou z ich náhľadov, bannera alebo avatara</string>
   <string name="morphe_shorts_ambient_mode_title">Ambientný režim pre Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Vyplní tmavé oblasti okolo Shorts jemnou žiarou v farbách videa</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ambientné farby stránky sledovania</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Farebne vy zvýrazní stránku sledovania pod prehrávačom jemnou žiarou z náhľadu videa, keď je v menu prehrávača vypnutý ambientný režim. Vypína vylepšený ambientný režim</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Skryť automatické náhľady</string>
   <string name="morphe_hide_autoplay_preview_summary">Skryje náhľad nadchádzajúceho videa na celú obrazovku pred spustením automatického prehrávania</string>
@@ -1590,6 +1604,8 @@ Kľúčové slová môžu byť akýkoľvek text zobrazený v názvoch videí. K�
   <string name="morphe_hide_stats_hidden_24h_reset_title">Resetovať posledných 24 hodín?</string>
   <string name="morphe_hide_stats_hidden_all_title">Skryté videá, všetko</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Resetovať celkové počítadlo?</string>
+  <string name="morphe_show_full_feed_titles_title">Zobrazovať celé názvy videí vo feedoch</string>
+  <string name="morphe_show_full_feed_titles_summary">Zalamuje dlhé názvy videí vo feedoch, videách kanála, playlistoch, odobere a histórii sledovania</string>
   <string name="morphe_unwatched_videos_screen_title">Neprehliadnuté videá</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtrujte prehliadnuté videá a vyberte, kde sa má zobraziť prepínač nástrojového panela</string>
   <string name="morphe_hide_watched_videos_title">Skryť prehliadnuté videá</string>

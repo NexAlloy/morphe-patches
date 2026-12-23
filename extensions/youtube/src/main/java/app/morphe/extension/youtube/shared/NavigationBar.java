@@ -39,12 +39,12 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
-import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
+import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.UnwatchedVideosButton;
-import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayToolbarButton;
+import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -311,11 +311,7 @@ public final class NavigationBar {
     private static volatile WeakReference<View> previousPageBackButtonRef = new WeakReference<>(null);
 
     private static final View.OnAttachStateChangeListener previousPageBackButtonRemovedListener =
-            new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View view) {
-                }
-
+            new AfterDetached() {
                 @Override
                 public void onViewDetachedFromWindow(@NonNull View view) {
                     view.removeOnAttachStateChangeListener(this);

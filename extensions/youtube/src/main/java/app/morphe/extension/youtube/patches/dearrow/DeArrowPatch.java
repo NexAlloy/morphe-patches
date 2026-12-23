@@ -895,7 +895,7 @@ public final class DeArrowPatch {
                 return originalURL;
             }
 
-            final var decodedURL = DecodedThumbnailURL.decodeImageURL(originalURL);
+            var decodedURL = DecodedThumbnailURL.decodeImageURL(originalURL);
             if (decodedURL == null) {
                 return originalURL; // Not a thumbnail.
             }

@@ -26,9 +26,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.os.Handler;
-import android.os.HandlerThread;
 import android.os.Looper;
-import android.os.Process;
 import android.os.SystemClock;
 import android.view.PixelCopy;
 import android.view.SurfaceView;
@@ -52,10 +50,12 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.youtube.patches.utils.BackgroundHandler;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.GlassFinish;
 import app.morphe.extension.youtube.shared.LithoMountedDrawables;
@@ -71,7 +71,8 @@ import app.morphe.extension.youtube.shared.VideoSurfaces;
  * video is drawn by the window itself, a small copy of the video is blurred within each background instead
  * ({@link VideoCopy}), as the glass menus then blur a copy of the app. The background of the app is drawn over the
  * blur as its tint, which keeps its ripple and the opacity of the settings, and the sheen and the rim of the glass are
- * drawn over it. If the video cannot be copied either, such as a video with DRM, only the background of the app is
+ * drawn over it. The copy is also used where the window blur is lost once the controls fade
+ * ({@link #WINDOW_BLUR_LOST_AFTER_FADE}). If the video cannot be copied either, such as a video with DRM, only the background of the app is
  * drawn.
  */
 @SuppressWarnings("unused")
@@ -89,6 +90,12 @@ public final class GlassPlayerControlsPatch {
     public static final String TINT_AMBIENT = "ambient";
 
     private static final float BLUR_RADIUS_DP = 12;
+    /**
+     * If the window blur does not come back once it was drawn faded. HyperOS reports the blur as on and creates it,
+     * but blurs only behind the buttons that were never faded, so the glass looks other each time the controls show.
+     */
+    private static final boolean WINDOW_BLUR_LOST_AFTER_FADE = "Xiaomi".equalsIgnoreCase(Build.MANUFACTURER);
+
     /** How many layouts above a control are searched for the video, as the controls are deep in the player. */
     private static final int MAX_VIDEO_ANCESTORS = 14;
     /** How much the sides of a circle can differ, as when it is inset by an odd number of pixels. */
@@ -144,7 +151,7 @@ public final class GlassPlayerControlsPatch {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private static int getTint(@Nullable WatchedGlass drawn, @Nullable View surface) {
-        final String tint = Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT.get();
+        String tint = Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT.get();
         final int color;
         if (TINT_AMBIENT.equals(tint)) {
             if (!(surface instanceof SurfaceView video)) {
@@ -166,7 +173,7 @@ public final class GlassPlayerControlsPatch {
             return Color.TRANSPARENT;
         }
         final int intensity = Math.max(0, Math.min(100, Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT_INTENSITY.get()));
-        return (color & 0xFFFFFF) | (Math.round(intensity * 2.55f) << 24);
+        return Utils.withAlpha(color, Math.round(intensity * 2.55f));
     }
 
     /**
@@ -240,9 +247,9 @@ public final class GlassPlayerControlsPatch {
                 sample = bitmap;
             }
             sampling = true;
-            final Bitmap target = bitmap;
+            Bitmap target = bitmap;
             // Before Android 14 the request blocks until the copy is finished.
-            VideoCopy.worker().post(() -> {
+            VideoCopy.worker.get().post(() -> {
                 try {
                     if (video.getHolder().getSurface().isValid()) {
                         PixelCopy.request(video, target, VideoTint::onSampled, handler);
@@ -322,8 +329,7 @@ public final class GlassPlayerControlsPatch {
         /** The glass drawn since the last new copy, drawn again with the next one. */
         private static final Set<WatchedGlass> drawnGlass = Collections.newSetFromMap(new WeakHashMap<>());
         private static WeakReference<View> videoRef = new WeakReference<>(null);
-        @Nullable
-        private static Handler worker;
+        private static final BackgroundHandler worker = new BackgroundHandler("GlassPlayerControls");
         /** The copy the glass is drawn with. */
         @Nullable
         private static Bitmap shown;
@@ -365,15 +371,6 @@ public final class GlassPlayerControlsPatch {
             return failedCopies >= FAILED_COPIES_BEFORE_BACKOFF ? FAILED_COPY_INTERVAL_MS : COPY_INTERVAL_MS;
         }
 
-        private static Handler worker() {
-            if (worker == null) {
-                HandlerThread thread = new HandlerThread("GlassPlayerControls", Process.THREAD_PRIORITY_BACKGROUND);
-                thread.start();
-                worker = new Handler(thread.getLooper());
-            }
-            return worker;
-        }
-
         private static void copy() {
             View video = videoRef.get();
             // Stops once the glass is not shown with the copy, such as when the controls are hidden.
@@ -393,10 +390,10 @@ public final class GlassPlayerControlsPatch {
                 next = bitmap;
             }
             copying = true;
-            final Bitmap target = bitmap;
+            Bitmap target = bitmap;
             if (video instanceof SurfaceView surface) {
                 // Before Android 14 the request blocks until the copy is finished.
-                worker().post(() -> {
+                worker.get().post(() -> {
                     try {
                         if (surface.getHolder().getSurface().isValid()) {
                             PixelCopy.request(surface, target, result -> onCopied(result, target), handler);
@@ -457,8 +454,8 @@ public final class GlassPlayerControlsPatch {
             final float radius = BLUR_RADIUS_DP * density;
             // The blur near the edges of the shape also uses the video around it.
             final int margin = Math.round(radius * 2);
-            area.set((int) Math.floor(shape.left) - margin, (int) Math.floor(shape.top) - margin,
-                    (int) Math.ceil(shape.right) + margin, (int) Math.ceil(shape.bottom) + margin);
+            shape.roundOut(area);
+            area.inset(-margin, -margin);
             if (!area.intersect(Math.round(video.left), Math.round(video.top),
                     Math.round(video.right), Math.round(video.bottom))) {
                 return false;
@@ -655,13 +652,13 @@ public final class GlassPlayerControlsPatch {
 
         /**
          * @return If the window blur shows the video: the video is a surface below the window, and the system blurs
-         *         behind the window.
+         *         behind the window, also while the controls fade.
          */
         final boolean showsWindowBlur(View host, View video) {
             final boolean enabled = BlurRegion.isWindowBlurEnabled(host);
             drawnWindowBlurEnabled = enabled;
             BlurRegion.logBlurEnabled(host.getContext(), enabled);
-            return enabled && video instanceof SurfaceView;
+            return enabled && !WINDOW_BLUR_LOST_AFTER_FADE && video instanceof SurfaceView;
         }
 
         /**

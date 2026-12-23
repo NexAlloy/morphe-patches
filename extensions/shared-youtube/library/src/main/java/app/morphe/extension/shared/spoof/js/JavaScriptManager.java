@@ -20,14 +20,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.SocketTimeoutException;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -43,10 +38,13 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Format;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.StreamingData;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.LongSetting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 
 /**
@@ -109,6 +107,18 @@ public final class JavaScriptManager {
      * Url used to find variables used in JavaScript url.
      */
     private static final String IFRAME_API_URL = "https://www.youtube.com/iframe_api";
+    /**
+     * Host of the player JavaScript and the iframe API.
+     */
+    private static final String YOUTUBE_HOST = "://www.youtube.com/";
+    /**
+     * Hosts with the same files, used if {@link #YOUTUBE_HOST} cannot be reached, as some networks block it
+     * but not the hosts the app uses. The mobile website has the player JavaScript but not the iframe API.
+     */
+    private static final String[] YOUTUBE_FALLBACK_HOSTS = {
+            "://youtube.googleapis.com/",
+            "://m.youtube.com/"
+    };
     /**
      * Player JavaScript is approximately 3MB in size,
      * So downloading it every time the app is launched results in unnecessary data usage.
@@ -239,7 +249,7 @@ public final class JavaScriptManager {
                 // There is no player JavaScript save in the cache,
                 // or if there is a player JavaScript, it has been more than 7 days since it was last saved.
                 // Download the latest player JavaScript.
-                String playerJs = downloadUrl(playerJsUrl);
+                String playerJs = downloadYouTubeUrl(playerJsUrl);
                 if (isNotEmpty(playerJs)) {
                     cachedPlayerJs = playerJs;
                     saveToFile(cacheFile, playerJs);
@@ -271,7 +281,7 @@ public final class JavaScriptManager {
                 // There is no hash save in the settings,
                 // or if there is a hash, it has been more than 7 days since it was last saved.
                 // To get the latest hash, fetch the iframe API.
-                String iframeContent = downloadUrl(IFRAME_API_URL);
+                String iframeContent = downloadYouTubeUrl(IFRAME_API_URL);
                 if (isNotEmpty(iframeContent)) {
                     Matcher matcher = PLAYER_JS_HASH_PATTERN.matcher(iframeContent);
                     if (matcher.find()) {
@@ -335,6 +345,18 @@ public final class JavaScriptManager {
         return PLAYER_JS_VARIANT.name();
     }
 
+    /**
+     * Downloads a url of {@link #YOUTUBE_HOST}, or the same file of another host if that fails.
+     */
+    @Nullable
+    private static String downloadYouTubeUrl(String url) {
+        String content = downloadUrl(url);
+        for (int i = 0; !isNotEmpty(content) && i < YOUTUBE_FALLBACK_HOSTS.length; i++) {
+            content = downloadUrl(url.replace(YOUTUBE_HOST, YOUTUBE_FALLBACK_HOSTS[i]));
+        }
+        return content;
+    }
+
     @Nullable
     public static String downloadUrl(String url) {
         if (!Utils.isNetworkConnected()) {
@@ -358,7 +380,7 @@ public final class JavaScriptManager {
             connection.setReadTimeout(connectionTimeoutMillis);
             final int responseCode = connection.getResponseCode();
 
-            final String content;
+            String content;
             if (responseCode == HttpURLConnection.HTTP_OK) {
                 content = Requester.parseString(connection);
             } else {
@@ -483,9 +505,9 @@ public final class JavaScriptManager {
                         // The url-parameter from signatureCipher.
                         String obfuscatedUrl = urlParamMatcher.group(1);
                         if (isNotEmpty(obfuscatedSParameter) && isNotEmpty(obfuscatedUrl)) {
-                            obfuscatedUrl = decodeURL(obfuscatedUrl);
+                            obfuscatedUrl = UrlEncoding.decode(obfuscatedUrl);
 
-                            obfuscatedSParameters.add(decodeURL(obfuscatedSParameter));
+                            obfuscatedSParameters.add(UrlEncoding.decode(obfuscatedSParameter));
                             obfuscatedUrlParameters.add(obfuscatedUrl);
 
                             if (obfuscatedNParameter == null) {
@@ -586,20 +608,9 @@ public final class JavaScriptManager {
         return matcher.find() ? matcher.group(1) : "";
     }
 
-    private static String decodeURL(String urlDecoded) {
-        try {
-            //noinspection CharsetObjectCanBeUsed
-            urlDecoded = URLDecoder.decode(urlDecoded, "UTF-8");
-        } catch (UnsupportedEncodingException ex) {
-            Logger.printException(() -> "Failed to decode url", ex);
-        }
-        return urlDecoded;
-    }
-
     private static String readFromFile(File file) {
         try {
-            //noinspection ReadWriteStringCanBeUsed
-            return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            return StreamUtils.readText(file);
         } catch (IOException ex) {
             Logger.printException(() -> "Failed to read file", ex);
             return null;
@@ -610,23 +621,13 @@ public final class JavaScriptManager {
      * A new player is released every few days, so the old ones of every variant would pile up.
      */
     private static void deleteOtherPlayerJsFiles(File current) {
-        File directory = current.getParentFile();
-        if (directory == null) {
-            return;
-        }
-        File[] files = directory.listFiles((dir, name) -> {
+        Folders.deleteFiles(current.getParentFile(), name -> {
             if (name.equals(current.getName())) return false;
             for (JavaScriptVariant variant : JavaScriptVariant.values()) {
                 if (name.startsWith(getPlayerJsFilePrefix(variant))) return true;
             }
             return false;
         });
-        if (files != null) {
-            for (File old : files) {
-                Logger.printDebug(() -> "Deleting old Player js cache: " + old.getName());
-                Utils.deleteQuietly(old);
-            }
-        }
     }
 
     private static String getPlayerJsFilePrefix(JavaScriptVariant variant) {
@@ -634,8 +635,8 @@ public final class JavaScriptManager {
     }
 
     private static void saveToFile(File file, String content) {
-        try (FileOutputStream fos = new FileOutputStream(file)) {
-            fos.write(content.getBytes(StandardCharsets.UTF_8));
+        try {
+            StreamUtils.writeText(file, content);
         } catch (IOException ex) {
             Logger.printException(() -> "Failed to save file", ex);
         }

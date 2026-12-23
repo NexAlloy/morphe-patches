@@ -177,7 +177,7 @@ final class NekoCapPlayback {
         ViewGroup player = host.get();
         final boolean attached = player != null && player.isAttachedToWindow();
         // A hidden community layer keeps its track and follows the current clock on return.
-        final boolean visible = attached && player.isShown() && !hiddenInCompactPlayer();
+        final boolean visible = attached && player.isShown() && !hiddenByPlayerType();
         // Validate the session after the native read. Playback may change while sampling.
         final long time = visible ? VideoInformation.localPlaybackTime() : -1;
         if (!owns(active.session) || PlayerType.getCurrent().isNoneHiddenOrSlidingMinimized()) {
@@ -208,8 +208,12 @@ final class NekoCapPlayback {
         main.postDelayed(tick, CUE_TICK_MS);
     }
 
-    private static boolean hiddenInCompactPlayer() {
-        if (PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED) return !CaptionsInPipPatch.showInMiniplayer();
+    /** This layer is not part of the YouTube caption overlay, so the same settings are applied here. */
+    private static boolean hiddenByPlayerType() {
+        PlayerType type = PlayerType.getCurrent();
+        if (type == PlayerType.WATCH_WHILE_MINIMIZED) return !CaptionsInPipPatch.showInMiniplayer();
+        if (type == PlayerType.WATCH_WHILE_SLIDING_MAXIMIZED_FULLSCREEN
+                && Settings.HIDE_CAPTIONS_ON_FULLSCREEN_DRAG.get()) return true;
         return !Settings.CAPTIONS_IN_PIP.get() && CaptionVideoGeometry.isCaptionPictureInPicture();
     }
 

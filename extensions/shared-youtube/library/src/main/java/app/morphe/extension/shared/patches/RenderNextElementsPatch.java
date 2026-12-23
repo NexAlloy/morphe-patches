@@ -51,6 +51,7 @@ public final class RenderNextElementsPatch {
     public static final HostAdapter<NodeViewInterface> NODE_VIEW = new HostAdapter<>(NodeViewInterface.class);
     public static final HostAdapter<TextPaintUnitInterface> TEXT = new HostAdapter<>(TextPaintUnitInterface.class);
     public static final HostAdapter<ImagePaintUnitInterface> IMAGE = new HostAdapter<>(ImagePaintUnitInterface.class);
+    public static Class<?> animationPaintUnitClass = AnimationPaintUnitInterface.class;
     public static Class<?> rollingNumberPaintUnitClass = RollingNumberPaintUnitInterface.class;
 
     /**
@@ -195,6 +196,13 @@ public final class RenderNextElementsPatch {
          *         An item is null if the paint unit has no such source.
          */
         Object[] patch_getImageSources();
+    }
+
+    /**
+     * Interface added during patching to the RenderNext paint unit class that draws an animation,
+     * such as the like button of a liked Short.
+     */
+    public interface AnimationPaintUnitInterface {
     }
 
     /**
@@ -559,6 +567,13 @@ public final class RenderNextElementsPatch {
      */
     public static boolean isRollingNumber(Object unit) {
         return rollingNumberPaintUnitClass.isInstance(unit);
+    }
+
+    /**
+     * @return If the RenderNext paint unit draws an animation, such as the like button of a liked Short.
+     */
+    public static boolean isAnimation(Object unit) {
+        return animationPaintUnitClass.isInstance(unit);
     }
 
     /**
@@ -977,7 +992,7 @@ public final class RenderNextElementsPatch {
      *         see {@link ElementHostsPatch#getDrawnContentHash(View)}.
      */
     static int getDrawnUnitsHash(PaintUnitsInterface paintUnits) {
-        final int[] hash = {0};
+        int[] hash = {0};
         forEachDrawnUnit(paintUnits, unit -> {
             hash[0] = 31 * hash[0] + System.identityHashCode(unit);
             ImagePaintUnitInterface imageUnit = IMAGE.get(unit);
