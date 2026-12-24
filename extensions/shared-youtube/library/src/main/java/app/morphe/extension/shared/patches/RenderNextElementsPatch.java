@@ -434,7 +434,7 @@ public final class RenderNextElementsPatch {
      *         of a newer A/B test. Null if none is found.
      */
     @Nullable
-    static String findElementIdentifier(byte[] element) {
+    public static String findElementIdentifier(byte[] element) {
         for (int index = indexOfTemplateExtension(element, 0); index >= 0;
              index = indexOfTemplateExtension(element, index + 1)) {
             int end = index + TEMPLATE_EXTENSION.length;
@@ -1018,6 +1018,20 @@ public final class RenderNextElementsPatch {
             }
         });
         return drawnTexts;
+    }
+
+    /**
+     * @return Where a RenderNext view draws its texts and images, see {@link ElementHostsPatch#getDrawnBounds(View)}.
+     */
+    static List<Rect> getDrawnBounds(View view, PaintUnitsInterface paintUnits) {
+        List<Rect> drawnBounds = new ArrayList<>();
+        for (DrawnText text : getDrawnTexts(view, paintUnits)) {
+            drawnBounds.add(new Rect(text.bounds()));
+        }
+        for (DrawnImage image : getDrawnImages(view)) {
+            drawnBounds.add(new Rect(image.bounds()));
+        }
+        return drawnBounds;
     }
 
     /**
