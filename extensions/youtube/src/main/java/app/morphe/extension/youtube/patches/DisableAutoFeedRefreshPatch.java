@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -379,6 +380,13 @@ public class DisableAutoFeedRefreshPatch {
         }
     }
 
+    // NexAlloy: the host view cannot implement an interface added by a bytecode patch.
+    private static Function<View, TabsBar> tabsBarAdapter = view -> (TabsBar) view;
+
+    public static void setTabsBarAdapter(Function<View, TabsBar> adapter) {
+        tabsBarAdapter = adapter;
+    }
+
     /**
      * Tabs that a page shows in the bar of the tabs, which the page opened from it replaces with its own tabs.
      */
@@ -394,7 +402,7 @@ public class DisableAutoFeedRefreshPatch {
         final int containerVisibility;
 
         private TabsBarState(View tabsBar, View container) {
-            TabsBar bar = (TabsBar) tabsBar;
+            TabsBar bar = tabsBarAdapter.apply(tabsBar);
             tabsBarRef = new WeakReference<>(tabsBar);
             containerRef = new WeakReference<>(container);
             tabs = new ArrayList<>(bar.patch_getTabs());
@@ -434,7 +442,7 @@ public class DisableAutoFeedRefreshPatch {
                     return;
                 }
 
-                TabsBar bar = (TabsBar) tabsBar;
+                TabsBar bar = tabsBarAdapter.apply(tabsBar);
                 bar.patch_clearTabs();
                 for (View tab : tabs) {
                     if (tab.getParent() instanceof ViewGroup parent) {
