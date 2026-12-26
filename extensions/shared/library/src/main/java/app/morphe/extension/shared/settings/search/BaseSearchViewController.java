@@ -72,6 +72,7 @@ import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory;
+import app.morphe.extension.shared.settings.preference.PreferenceNavigator;
 import app.morphe.extension.shared.settings.preference.SettingsGroupCategory;
 import app.morphe.extension.shared.settings.preference.ToolbarButtons;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
@@ -365,7 +366,7 @@ public abstract class BaseSearchViewController {
     // Abstract interface for preference fragments.
     public interface BasePreferenceFragment {
         PreferenceScreen getPreferenceScreenForSearch();
-        View getView();
+        PreferenceNavigator getNavigator();
         Activity getActivity();
     }
 
@@ -569,13 +570,6 @@ public abstract class BaseSearchViewController {
         }
     }
 
-    public void navigateAndScrollToPreferenceByKey(String preferenceKey) {
-        BaseSearchResultItem item = keyToSearchItem.get(preferenceKey);
-        if (item != null) {
-            searchResultsAdapter.navigateAndScrollToPreferenceAccurately(item);
-        }
-    }
-
     /**
      * Closes the settings, such as with the toolbar back button of the main screen while
      * search is not open.
@@ -719,7 +713,7 @@ public abstract class BaseSearchViewController {
             String currentPath = null;
             for (BaseSearchResultItem item : filteredSearchItems) {
                 if (!item.navigationPath.equals(currentPath)) {
-                    BaseSearchResultItem header = new BaseSearchResultItem.GroupHeaderItem(item.navigationPath, item.navigationKeys);
+                    BaseSearchResultItem header = new BaseSearchResultItem.GroupHeaderItem(item);
                     displayItems.add(header);
                     currentPath = item.navigationPath;
                 }

@@ -33,16 +33,20 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
 
+import app.morphe.extension.music.patches.subscriptions.NewEntriesDot;
+import app.morphe.extension.music.patches.subscriptions.SubscriptionsFeedPatch;
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.ToolbarButton;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.ButtonRenderer;
@@ -56,6 +60,7 @@ import app.morphe.extension.shared.innertube.GuideResponseOuterClass.TextRun;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.VideoType;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
 import app.morphe.extension.shared.patches.ButtonsOrder;
+import app.morphe.extension.shared.patches.SettingsButtonMode;
 
 @SuppressWarnings("unused")
 public class NavigationBarPatch {
@@ -78,6 +83,10 @@ public class NavigationBarPatch {
             return;
         }
 
+        if (BACK_OPENS_HOME && NavigationButton.HOME.ytEnumNames.contains(lastYTNavigationEnumName)) {
+            homeButton = new WeakReference<>(view);
+        }
+
         // Hide navigation buttons based on their type.
         for (NavigationButton button : NavigationButton.values()) {
             if (button.ytEnumNames.contains(lastYTNavigationEnumName)) {
@@ -88,7 +97,7 @@ public class NavigationBarPatch {
     }
 
     //
-    // Samples, Downloads and Settings buttons, and the order of the buttons
+    // Samples, Subscriptions, Downloads and Settings buttons, and the order of the buttons
     //
 
     private static final String HOME_BUTTON_BROWSE_ID = "FEmusic_home";
@@ -124,19 +133,34 @@ public class NavigationBarPatch {
      */
     private static final String DOWNLOADS_LABEL_STRING_NAME = "morphe_change_start_page_entry_downloads";
 
-    private static final boolean SHOW_NAVIGATION_BAR_SETTINGS_BUTTON = Settings.SHOW_NAVIGATION_BAR_SETTINGS_BUTTON.get();
+    private static final boolean SHOW_NAVIGATION_BAR_SETTINGS_BUTTON =
+            Settings.NAVIGATION_BAR_SETTINGS_BUTTON.get() != SettingsButtonMode.OFF;
 
     /**
      * If a tap of the Settings button opens the Morphe settings and a long press the YouTube Music settings,
      * or the other way around.
      */
     private static final boolean NAVIGATION_BAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE =
-            Settings.SHOW_NAVIGATION_BAR_SETTINGS_BUTTON_TYPE.get();
+            Settings.NAVIGATION_BAR_SETTINGS_BUTTON.get() == SettingsButtonMode.MORPHE_SETTINGS;
 
     /**
      * Browse id of the Settings button of the navigation bar, which has no page.
      */
     private static final String SETTINGS_BUTTON_BROWSE_ID = "morphe_settings";
+
+    /**
+     * Pivot identifier of the Library tab.
+     */
+    private static final String LIBRARY_BUTTON_BROWSE_ID = "FEmusic_library_landing";
+
+    /**
+     * Icon of the Subscriptions button, which is filled if the button is selected.
+     * The icon the app has for it is the one of YouTube.
+     */
+    private static final int SUBSCRIPTIONS_ICON_ID =
+            ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "morphe_music_subscriptions");
+
+    private static WeakReference<ImageView> subscriptionsIcon = new WeakReference<>(null);
 
     /**
      * Name of the app string used as the label of the Settings buttons.
@@ -167,8 +191,9 @@ public class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Adds the Samples button after the Home button, the Downloads and Settings buttons after the other
-     * buttons of the navigation bar, and sorts the buttons in the order of the order setting.
+     * Adds the Samples button after the Home button, the Subscriptions button before the Library button, the
+     * Downloads and Settings buttons after the other buttons of the navigation bar, and sorts the buttons
+     * in the order of the order setting.
      *
      * @param buttonFactory Calls the app factory with its receiver on 9.50 and newer.
      * @param buttons       Proto messages of the navigation buttons.
@@ -177,19 +202,25 @@ public class NavigationBarPatch {
                                                 BiFunction<Object, byte[], Object> parseWithRegistry) {
         final boolean restoreSamples = Settings.RESTORE_NAVIGATION_BAR_SAMPLES_TAB.get()
                 && !Settings.HIDE_NAVIGATION_BAR_SAMPLES_BUTTON.get();
+        final boolean showSubscriptions = Settings.SHOW_NAVIGATION_BAR_SUBSCRIPTIONS_BUTTON.get();
         final boolean showDownloads = Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get();
-        final boolean showSettings = SHOW_NAVIGATION_BAR_SETTINGS_BUTTON;
 
         try {
             List<Object> newButtons = new ArrayList<>(buttons);
             if (restoreSamples) {
                 addSamplesButton(buttonFactory, newButtons, parseWithRegistry);
             }
+            if (showSubscriptions) {
+                final int libraryIndex = indexOfButton(newButtons, LIBRARY_BUTTON_BROWSE_ID);
+                newButtons.add(libraryIndex < 0 ? newButtons.size() : libraryIndex,
+                        buttonFactory.create(SubscriptionsFeedPatch.BROWSE_ID,
+                                str(SubscriptionsFeedPatch.TITLE_STRING_NAME), YTIconType.SUBSCRIPTIONS_VALUE));
+            }
             if (showDownloads) {
                 newButtons.add(buttonFactory.create(DOWNLOADS_BUTTON_BROWSE_ID,
                         str(DOWNLOADS_LABEL_STRING_NAME), YTIconType.OFFLINE_DOWNLOAD_VALUE));
             }
-            if (showSettings) {
+            if (SHOW_NAVIGATION_BAR_SETTINGS_BUTTON) {
                 newButtons.add(buttonFactory.create(SETTINGS_BUTTON_BROWSE_ID,
                         str(SETTINGS_LABEL_STRING_NAME), YTIconType.SETTINGS_VALUE));
             }
@@ -221,16 +252,7 @@ public class NavigationBarPatch {
      */
     private static void addSamplesButton(NavigationButtonFactory buttonFactory, List<Object> buttons,
                                          BiFunction<Object, byte[], Object> parseWithRegistry) throws Exception {
-        int homeIndex = -1;
-        for (int i = 0, size = buttons.size(); i < size; i++) {
-            NavigationButtonInfo info = getNavigationButtonInfo(buttons.get(i));
-            if (info == null) continue;
-
-            if (SAMPLES_BUTTON_BROWSE_ID.equals(info.id())) return;
-            if (homeIndex < 0 && HOME_BUTTON_BROWSE_ID.equals(info.id())) {
-                homeIndex = i;
-            }
-        }
+        if (indexOfButton(buttons, SAMPLES_BUTTON_BROWSE_ID) >= 0) return;
 
         Object button = buttonFactory.create(SAMPLES_BUTTON_BROWSE_ID,
                 str(SAMPLES_LABEL_STRING_NAME), YTIconType.TAB_SAMPLES_VALUE);
@@ -252,7 +274,18 @@ public class NavigationBarPatch {
                 .setNavigationEndpoint(endpoint.toByteString())
                 .build().toByteArray();
 
-        buttons.add(homeIndex + 1, parseWithRegistry.apply(button, renderer));
+        buttons.add(indexOfButton(buttons, HOME_BUTTON_BROWSE_ID) + 1, parseWithRegistry.apply(button, renderer));
+    }
+
+    /**
+     * @return The index of the button, or -1 if there is none.
+     */
+    private static int indexOfButton(List<Object> buttons, String id) {
+        for (int i = 0, size = buttons.size(); i < size; i++) {
+            NavigationButtonInfo info = getNavigationButtonInfo(buttons.get(i));
+            if (info != null && id.equals(info.id())) return i;
+        }
+        return -1;
     }
 
     // The host and the module load different copies of MessageLite.
@@ -284,6 +317,28 @@ public class NavigationBarPatch {
 
     public interface NavigationButtonFactory {
         Object create(String browseId, String label, int iconType);
+    }
+
+    /**
+     * Injection point.
+     * Called for every navigation button, after {@link #setLastAppNavigationEnum(Enum)}.
+     */
+    public static void setNavigationSubscriptionsButton(ImageView icon) {
+        if (!YTIconType.SUBSCRIPTIONS.name().equals(lastYTNavigationEnumName)) return;
+
+        icon.setImageResource(SUBSCRIPTIONS_ICON_ID);
+        subscriptionsIcon = new WeakReference<>(icon);
+        NewEntriesDot.setButtonIcon(icon);
+    }
+
+    // The host may override ImageView.setImageResource. Reapply the selector once per tab update.
+    public static void updateSubscriptionsIcon(boolean selected) {
+        ImageView icon = subscriptionsIcon.get();
+        if (icon == null) return;
+
+        icon.setImageResource(SUBSCRIPTIONS_ICON_ID);
+        icon.setSelected(selected);
+        if (selected) NewEntriesDot.update();
     }
 
     /**
@@ -397,13 +452,136 @@ public class NavigationBarPatch {
     }
 
     //
+    // Back
+    //
+
+    /**
+     * Added to the class that has the back callback of the app.
+     */
+    public interface BackCallback {
+        /**
+         * Enables the callback if back opens a page. Otherwise back closes the app.
+         */
+        void patch_updateBackCallback();
+    }
+
+    /**
+     * Time to go back again on the Home tab, which closes the app.
+     */
+    private static final long BACK_AGAIN_MILLISECONDS = 3_000;
+
+    private static final boolean BACK_OPENS_HOME = Settings.BACK_OPENS_HOME.get()
+            && !Settings.HIDE_NAVIGATION_BAR_HOME_BUTTON.get();
+
+    private static WeakReference<BackCallback> backCallback = new WeakReference<>(null);
+
+    /**
+     * Not set if the navigation bar is hidden. Back is not changed then.
+     */
+    private static WeakReference<View> homeButton = new WeakReference<>(null);
+
+    private static boolean homeButtonSelected = true;
+
+    /**
+     * If there is a page to go back to, when the back callback was updated last.
+     */
+    private static boolean hasPreviousPage;
+
+    /**
+     * If back closes the app on the first page of the Home tab, as it was already used once.
+     */
+    private static boolean backClosesApp;
+
+    private static final Runnable backAgainTimeout = () -> {
+        backClosesApp = false;
+        updateBackCallback();
+    };
+
+    /**
+     * Injection point.
+     * Called for every button when the app shows which one is selected, also if it was not tapped.
+     *
+     * @param id         Pivot identifier of the button.
+     * @param selectedId Pivot identifier of the selected button.
+     */
+    public static void setSelectedButton(String id, String selectedId) {
+        if (!BACK_OPENS_HOME || !id.equals(selectedId)) return;
+
+        homeButtonSelected = id.equals(HOME_BUTTON_BROWSE_ID);
+        // The Home tab can also be opened with its button, and then back must be used twice again.
+        if (!homeButtonSelected) backClosesApp = false;
+        // After the app closed the pages of the last tab.
+        Utils.runOnMainThread(NavigationBarPatch::updateBackCallback);
+    }
+
+    private static void updateBackCallback() {
+        BackCallback callback = backCallback.get();
+        if (callback != null) callback.patch_updateBackCallback();
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param enabled If there is a page to go back to.
+     */
+    public static boolean isBackCallbackEnabled(BackCallback callback, boolean enabled) {
+        if (!BACK_OPENS_HOME) return enabled;
+
+        backCallback = new WeakReference<>(callback);
+        hasPreviousPage = enabled;
+        View homeTab = homeButton.get();
+        if (homeTab == null) return enabled;
+
+        // The app was in the background.
+        if (!homeTab.hasWindowFocus()) backClosesApp = false;
+        return enabled || !homeButtonSelected || !backClosesApp;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the app must not go back.
+     */
+    public static boolean onBack() {
+        if (!BACK_OPENS_HOME) return false;
+
+        try {
+            View homeTab = homeButton.get();
+            if (homeTab == null) return false;
+
+            homeTab.removeCallbacks(backAgainTimeout);
+            // Older app versions do not update the callback when a page is opened.
+            updateBackCallback();
+            if (hasPreviousPage) {
+                // The Search tab is a page above the last tab, so this can also open the Home tab.
+                backClosesApp = !homeButtonSelected;
+                return false;
+            }
+
+            backClosesApp = true;
+            if (!homeButtonSelected) {
+                return homeTab.performClick();
+            }
+
+            Utils.showToastShort(str("morphe_music_back_opens_home_toast"));
+            updateBackCallback();
+            homeTab.postDelayed(backAgainTimeout, BACK_AGAIN_MILLISECONDS);
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onBack failure", ex);
+            return false;
+        }
+    }
+
+    //
     // Toolbar
     //
 
-    private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON = Settings.SHOW_TOOLBAR_SETTINGS_BUTTON.get();
+    private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON =
+            Settings.TOOLBAR_SETTINGS_BUTTON.get() != SettingsButtonMode.OFF;
 
     private static final boolean TOOLBAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE =
-            Settings.SHOW_TOOLBAR_SETTINGS_BUTTON_TYPE.get();
+            Settings.TOOLBAR_SETTINGS_BUTTON.get() == SettingsButtonMode.MORPHE_SETTINGS;
 
     /**
      * Menu item of the Settings button of the toolbar, added to the menu resource during patching.
