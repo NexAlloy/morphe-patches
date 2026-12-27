@@ -163,6 +163,14 @@ public class NavigationBarPatch {
     private static WeakReference<ImageView> subscriptionsIcon = new WeakReference<>(null);
 
     /**
+     * Icon of the selected Downloads button. The app has no filled icon for it.
+     */
+    private static final int DOWNLOADS_SELECTED_ICON_ID =
+            ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "morphe_music_downloads_selected");
+
+    private static WeakReference<ImageView> downloadsIcon = new WeakReference<>(null);
+
+    /**
      * Name of the app string used as the label of the Settings buttons.
      */
     private static final String SETTINGS_LABEL_STRING_NAME = "settings";
@@ -331,14 +339,112 @@ public class NavigationBarPatch {
         NewEntriesDot.setButtonIcon(icon);
     }
 
-    // The host may override ImageView.setImageResource. Reapply the selector once per tab update.
-    public static void updateSubscriptionsIcon(boolean selected) {
-        ImageView icon = subscriptionsIcon.get();
-        if (icon == null) return;
+    /**
+     * Injection point.
+     * Called for every navigation button, after {@link #setLastAppNavigationEnum(Enum)}.
+     */
+    public static void setNavigationDownloadsButton(ImageView icon) {
+        if (!YTIconType.OFFLINE_DOWNLOAD.name().equals(lastYTNavigationEnumName)) return;
 
-        icon.setImageResource(SUBSCRIPTIONS_ICON_ID);
+        downloadsIcon = new WeakReference<>(icon);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param browseId ID of a page, which is also the pivot identifier if the page has a navigation button.
+     * @return If the page is the Downloads page, and it has a navigation button.
+     */
+    public static boolean isDownloadsButtonPage(String browseId) {
+        return Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get() && DOWNLOADS_BUTTON_BROWSE_ID.equals(browseId);
+    }
+
+    /**
+     * If the page that is opened next is for the Library button.
+     */
+    private static boolean openPageOfLibraryButton;
+
+    /**
+     * Injection point.
+     * Called when a navigation button opens a page, before {@link #openLibrary(String, boolean)}.
+     */
+    public static void openPageOfTab(String browseId) {
+        openPageOfLibraryButton = LIBRARY_BUTTON_BROWSE_ID.equals(browseId);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param browseId ID of the page that is opened.
+     * @param original If the app opens the library instead of the page.
+     */
+    public static boolean openLibrary(String browseId, boolean original) {
+        final boolean isLibraryButton = openPageOfLibraryButton;
+        openPageOfLibraryButton = false;
+
+        // Without a connection the library cannot be shown, and the app opens the Downloads page.
+        return original || (isLibraryButton && isDownloadsButtonPage(browseId) && Utils.isNetworkConnected());
+    }
+
+    // NexAlloy: the browse ID is a local in the host. Redirect through its existing liked-page
+    // branch so the app rebuilds the library endpoint with the flags of this version.
+    public static Object openLibraryPage(Object command, BiFunction<Object, byte[], Object> parseWithRegistry) {
+        if (!openPageOfLibraryButton) return command;
+        try {
+            byte[] bytes = (byte[]) command.getClass().getMethod("toByteArray").invoke(command);
+            NavigationEndpoint page = NavigationEndpoint.parseFrom(bytes);
+            if (openLibrary(page.getBrowseEndpoint().getBrowseId(), false)) {
+                return parseWithRegistry.apply(command, page.toBuilder()
+                        .setBrowseEndpoint(page.getBrowseEndpoint().toBuilder().setBrowseId("FEmusic_liked"))
+                        .build().toByteArray());
+            }
+        } catch (Exception ex) {
+            openPageOfLibraryButton = false;
+            Logger.printException(() -> "openLibraryPage failure", ex);
+        }
+        return command;
+    }
+
+    /**
+     * Injection point.
+     * Called for the icon of every navigation button when the app shows which button is selected.
+     */
+    public static void setNavigationButtonSelected(View icon, boolean selected) {
+        final boolean isSubscriptions = icon == subscriptionsIcon.get();
+        if (!isSubscriptions && icon != downloadsIcon.get()) return;
+
         icon.setSelected(selected);
-        if (selected) NewEntriesDot.update();
+        if (isSubscriptions && selected) NewEntriesDot.update();
+    }
+
+    /**
+     * Injection point.
+     * Called after {@link #setNavigationButtonSelected(View, boolean)}.
+     *
+     * @param iconId The icon of the app.
+     */
+    public static int getNavigationButtonIcon(ImageView icon, int iconId) {
+        if (icon == subscriptionsIcon.get()) return SUBSCRIPTIONS_ICON_ID;
+        if (icon == downloadsIcon.get() && icon.isSelected()) return DOWNLOADS_SELECTED_ICON_ID;
+        return iconId;
+    }
+
+    /**
+     * Injection point.
+     * NexAlloy: the host may override ImageView.setImageResource. Update the two custom
+     * icons once after the tab update, when the host has restored the unselected icons.
+     */
+    public static void updateNavigationIcons(String selectedId) {
+        ImageView subscriptions = subscriptionsIcon.get();
+        if (subscriptions != null) {
+            setNavigationButtonSelected(subscriptions, SubscriptionsFeedPatch.BROWSE_ID.equals(selectedId));
+            subscriptions.setImageResource(getNavigationButtonIcon(subscriptions, 0));
+        }
+        ImageView downloads = downloadsIcon.get();
+        if (downloads != null) {
+            setNavigationButtonSelected(downloads, DOWNLOADS_BUTTON_BROWSE_ID.equals(selectedId));
+            if (downloads.isSelected()) downloads.setImageResource(getNavigationButtonIcon(downloads, 0));
+        }
     }
 
     /**

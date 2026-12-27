@@ -57,6 +57,9 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
+import app.morphe.extension.youtube.patches.utils.LithoTextDrawables;
+import app.morphe.extension.youtube.patches.utils.LithoTextDrawables.ComponentHostInterface;
+import app.morphe.extension.youtube.patches.utils.LithoTextDrawables.TextDrawableInterface;
 import app.morphe.extension.youtube.patches.utils.PostTexts;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -150,47 +153,6 @@ public final class PostTranslatePatch {
      */
     private record TranslatedDrawable(Layout originalLayout, CharSequence originalText,
                                       Layout translatedLayout, String key) {
-    }
-
-    /**
-     * Interface added to the Litho component host class during patching.
-     */
-    public interface ComponentHostInterface {
-        /**
-         * @return The contents mounted in the host, such as its drawables and views.
-         */
-        List<Object> patch_getMountedContents();
-    }
-
-    /**
-     * Interface added to the Litho text drawable class during patching.
-     */
-    public interface TextDrawableInterface {
-        @Nullable
-        Layout patch_getLayout();
-
-        void patch_setLayout(Layout layout);
-
-        @Nullable
-        CharSequence patch_getText();
-
-        void patch_setText(CharSequence text);
-
-        default Drawable patch_getDrawable() {
-            return (Drawable) this;
-        }
-    }
-
-    private static java.util.function.Function<ViewGroup, ComponentHostInterface> hostAdapter =
-            host -> (ComponentHostInterface) host;
-    private static java.util.function.Function<Object, TextDrawableInterface> drawableAdapter =
-            content -> content instanceof TextDrawableInterface drawable ? drawable : null;
-
-    public static void setComponentAdapters(
-            java.util.function.Function<ViewGroup, ComponentHostInterface> hosts,
-            java.util.function.Function<Object, TextDrawableInterface> drawables) {
-        hostAdapter = hosts;
-        drawableAdapter = drawables;
     }
 
     @SuppressWarnings("SameReturnValue")
@@ -377,8 +339,10 @@ public final class PostTranslatePatch {
         }
 
         List<CharSequence> drawableTexts = new ArrayList<>();
-        for (Object content : hostAdapter.apply(host).patch_getMountedContents()) {
-            TextDrawableInterface drawable = drawableAdapter.apply(content);
+        ComponentHostInterface componentHost = LithoTextDrawables.asHost(host);
+        if (componentHost == null) return;
+        for (Object content : componentHost.patch_getMountedContents()) {
+            TextDrawableInterface drawable = LithoTextDrawables.asTextDrawable(content);
             if (drawable == null) {
                 continue;
             }

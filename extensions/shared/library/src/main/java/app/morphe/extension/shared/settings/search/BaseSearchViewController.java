@@ -35,7 +35,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
@@ -44,8 +43,6 @@ import android.widget.FrameLayout;
 import android.widget.ListView;
 import android.widget.SearchView;
 import android.widget.Toolbar;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -74,10 +71,12 @@ import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory;
 import app.morphe.extension.shared.settings.preference.PreferenceNavigator;
 import app.morphe.extension.shared.settings.preference.SettingsGroupCategory;
+import app.morphe.extension.shared.settings.preference.SettingsPreviewPreference;
 import app.morphe.extension.shared.settings.preference.ToolbarButtons;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.AfterDetached;
+import app.morphe.extension.shared.ui.BackCallback;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
 
@@ -102,7 +101,8 @@ public abstract class BaseSearchViewController {
     protected MenuItem searchMenuItem;
     protected FrameLayout overlayContainer;
     protected final FrameLayout searchContainer;
-    protected Object nativeBackCallback;
+    @Nullable
+    private Runnable stopBackCallback;
     protected final SearchHistoryManager searchHistoryManager;
     protected SearchView searchView;
     protected EditText searchEditText;
@@ -382,7 +382,8 @@ public abstract class BaseSearchViewController {
         return includeDepth <= currentDepth
                 && !(preference instanceof PreferenceCategory)
                 && !(preference instanceof NoTitlePreferenceCategory)
-                && !(preference instanceof PreferenceScreen);
+                && !(preference instanceof PreferenceScreen)
+                && !(preference instanceof SettingsPreviewPreference && Utils.isEmpty(preference.getTitle()));
     }
 
     /**
@@ -768,8 +769,8 @@ public abstract class BaseSearchViewController {
         }
         Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && nativeBackCallback == null) {
-            nativeBackCallback = PredictiveBackHandler.register(window, this::handleBackPress);
+        if (stopBackCallback == null) {
+            stopBackCallback = BackCallback.register(window, this::handleBackPress);
         }
 
         setMenuItemsVisible(false);
@@ -793,9 +794,9 @@ public abstract class BaseSearchViewController {
         isShowingSearchHistory = false;
         Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(preferenceChangeListener);
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && nativeBackCallback != null) {
-            PredictiveBackHandler.unregister(window, nativeBackCallback);
-            nativeBackCallback = null;
+        if (stopBackCallback != null) {
+            stopBackCallback.run();
+            stopBackCallback = null;
         }
 
         searchHistoryManager.hideSearchHistoryContainer();
@@ -887,17 +888,7 @@ public abstract class BaseSearchViewController {
     public boolean handleBackPress() {
         if (!isSearchActive) return false;
 
-        boolean isKeyboardVisible = false;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsets insets = window.getDecorView().getRootWindowInsets();
-            if (insets != null) {
-                isKeyboardVisible = insets.isVisible(WindowInsets.Type.ime());
-            }
-        }
-
-        if (isKeyboardVisible) {
-            inputMethodManager.hideSoftInputFromWindow(searchView.getWindowToken(), 0);
-        } else {
+        if (!BackCallback.hideKeyboard(window)) {
             closeSearch();
         }
         return true;
@@ -908,23 +899,5 @@ public abstract class BaseSearchViewController {
      */
     public boolean isSearchActive() {
         return isSearchActive;
-    }
-
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private static class PredictiveBackHandler {
-        static Object register(Window window, Runnable onBackAction) {
-            OnBackInvokedCallback callback = onBackAction::run;
-            window.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                    OnBackInvokedDispatcher.PRIORITY_OVERLAY,
-                    callback
-            );
-            return callback;
-        }
-
-        static void unregister(Window window, Object callbackObj) {
-            if (callbackObj instanceof OnBackInvokedCallback callback) {
-                window.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(callback);
-            }
-        }
     }
 }
