@@ -145,6 +145,11 @@ public final class PlaylistTagsPatch {
         }
     }
 
+    // NexAlloy serializes host protos before crossing the class loader boundary.
+    public static boolean isBackupPlaylist(byte[] item) {
+        return LayoutComponentsFilter.hideLibraryItem(PlaylistTagsProto.readGridItemBrowseId(item));
+    }
+
     // region Library
 
     /**

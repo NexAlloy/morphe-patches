@@ -43,6 +43,7 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle.StyleA
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.CleanupMode;
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.StorageMode;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
 import app.morphe.extension.music.patches.soundproof.domain.AiDetectionPolicy;
 import app.morphe.extension.music.patches.uploaddate.ShowUploadDatePatch.UploadDateFormat;
 import app.morphe.extension.music.sponsorblock.MusicSponsorBlockConfig;
@@ -53,6 +54,7 @@ import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.FloatSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
+import app.morphe.extension.shared.settings.LongSetting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
@@ -191,7 +193,7 @@ public class Settings extends SharedYouTubeSettings {
     /** Fullscreen landscape cover preset; its parameters are kept per style in LYRICS_COVER_STYLE_PARAMS. */
     public static final StringSetting LYRICS_COVER_STYLE = new StringSetting("morphe_music_lyrics_cover_style", CoverStyleConfig.DEFAULT_STYLE, false, parent(LYRICS_ENABLED));
     /** Per-style cover parameters as a JSON map; editable from the cards/fullscreen settings entry. */
-    public static final StringSetting LYRICS_COVER_STYLE_PARAMS = new StringSetting("morphe_music_lyrics_cover_style_params", CoverStyleConfig.DEFAULT_PARAMS_JSON, false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_COVER_STYLE_PARAMS = new StringSetting("morphe_music_lyrics_cover_style_params", CoverStyleConfig.DEFAULT_PARAMS_JSON, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_FULLSCREEN_LANDSCAPE_COVER)));
     /** Tuning variables for lyric visuals (spring, glow, gradient stops, scale) as one JSON map. */
     public static final StringSetting LYRICS_TUNING_PARAMS = new StringSetting("morphe_music_lyrics_tuning_params", LyricsTuningConfig.DEFAULT_PARAMS_JSON, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_SHOW_SECTION = new BooleanSetting("morphe_music_lyrics_show_section", FALSE, false, parent(LYRICS_ENABLED));
@@ -319,7 +321,10 @@ public class Settings extends SharedYouTubeSettings {
     }
 
     public static WordHighlightMode wordHighlightMode() {
-        String mode = wordAnimationMode();
+        return wordHighlightMode(wordAnimationMode());
+    }
+
+    public static WordHighlightMode wordHighlightMode(String mode) {
         return switch (mode) {
             case WORD_ANIM_SMOOTH -> WordHighlightMode.SMOOTH;
             case WORD_ANIM_CHARACTER -> WordHighlightMode.CHARACTER;
@@ -339,7 +344,13 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<LyricsHiddenLines> LYRICS_HIDDEN_LINES = new EnumSetting<>("morphe_music_lyrics_hidden_lines", LyricsHiddenLines.NONE, false, parent(LYRICS_ENABLED));
     /** Master switch for separating background vocals and harmony from the lead line. */
     public static final BooleanSetting LYRICS_SPLIT_BACKGROUND = new BooleanSetting("morphe_music_lyrics_split_background", TRUE, false, parent(LYRICS_ENABLED));
-    public static final BooleanSetting LYRICS_PRESERVE_BACKGROUND_BRACKETS = new BooleanSetting("morphe_music_lyrics_preserve_background_brackets", FALSE, false, parent(LYRICS_ENABLED));
+    public static final BooleanSetting LYRICS_PRESERVE_BACKGROUND_BRACKETS = new BooleanSetting("morphe_music_lyrics_preserve_background_brackets", FALSE, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_SPLIT_BACKGROUND)));
+
+    /** Whether background vocals keep their brackets, which needs them split out first. */
+    public static boolean preserveBackgroundBrackets() {
+        return LYRICS_SPLIT_BACKGROUND.get() && LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+    }
+
     public static final IntegerSetting LYRICS_TEXT_SIZE = new IntegerSetting("morphe_music_lyrics_text_size", 28, false, parent(LYRICS_ENABLED));
     public static final IntegerSetting LYRICS_OFFSET_MS = new IntegerSetting("morphe_music_lyrics_offset_ms", 0, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_SB_MATCHING = new BooleanSetting("morphe_music_lyrics_sb_matching", TRUE, false, parent(LYRICS_ENABLED));
@@ -444,6 +455,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting LYRICS_FULLSCREEN_TEXT_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_fullscreen_text_color_slot", 0, false, parentsAll(LYRICS_ENABLED, LYRICS_TEXT_COLOR_SEPARATE));
     /** Dedicated fullscreen custom text color when LYRICS_FULLSCREEN_TEXT_COLOR_SLOT is -1. */
     public static final StringSetting LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR = new StringSetting("morphe_music_lyrics_fullscreen_custom_text_color", "#FFFFFF", false, parent(LYRICS_ENABLED));
+    /** Dedicated fullscreen custom lyrics font when LYRICS_TEXT_COLOR_SEPARATE is enabled. */
+    public static final StringSetting LYRICS_FULLSCREEN_CUSTOM_FONT = new StringSetting("morphe_music_lyrics_fullscreen_custom_font", "", false, parentsAll(LYRICS_ENABLED, LYRICS_TEXT_COLOR_SEPARATE));
 
     // Lyrics metadata and line filtering live with the filter itself. Touching that class
     // is what puts the three settings into the framework's registry.
@@ -487,6 +500,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting AUDIO_VIDEO_BACKGROUND_SEARCH_WIFI_ONLY = new BooleanSetting("morphe_music_background_audio_video_wifi_only", FALSE, parent(AUDIO_VIDEO_BACKGROUND_SEARCH));
     public static final BooleanSetting HIDE_LYRICS_SHARE_BUTTON = new BooleanSetting("morphe_music_hide_lyrics_share_button", FALSE, true);
     public static final BooleanSetting HIDE_LYRICS_TRANSLATE_BUTTON = new BooleanSetting("morphe_music_hide_lyrics_translate_button", FALSE, true);
+    public static final BooleanSetting HIDE_PLAYER_ARROWS = new BooleanSetting("morphe_music_hide_player_arrows", FALSE, true);
     public static final BooleanSetting HIDE_REPEAT_BUTTON = new BooleanSetting("morphe_music_hide_repeat_button", FALSE, true);
     public static final BooleanSetting HIDE_SHUFFLE_BUTTON = new BooleanSetting("morphe_music_hide_shuffle_button", FALSE, true);
     public static final BooleanSetting NO_AUTOMATIC_MIX = new BooleanSetting("morphe_music_no_automatic_mix", FALSE);
@@ -688,6 +702,19 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting SMART_DOWNLOADS_BATTERY_GUARD = new BooleanSetting("morphe_music_smart_downloads_battery_guard", TRUE, parent(SMART_DOWNLOADS));
     public static final BooleanSetting SMART_DOWNLOADS_TOOLBAR_BUTTON = new BooleanSetting("morphe_music_smart_downloads_toolbar_button", TRUE, parent(SMART_DOWNLOADS));
     public static final BooleanSetting SMART_DOWNLOADS_RECOMMENDATIONS = new BooleanSetting("morphe_music_smart_downloads_recommendations", TRUE, parent(SMART_DOWNLOADS));
+    public static final BooleanSetting SMART_DOWNLOADS_CLOUD_SYNC = new BooleanSetting("morphe_music_smart_downloads_cloud_sync", FALSE, parent(SMART_DOWNLOADS));
+    public static final EnumSetting<SmartSyncManager.Schedule> SMART_DOWNLOADS_SYNC_SCHEDULE = new EnumSetting<>("morphe_music_smart_downloads_sync_schedule", SmartSyncManager.Schedule.DAILY, parentsAll(SMART_DOWNLOADS, SMART_DOWNLOADS_CLOUD_SYNC));
+    /** Id of the playlist that has the backup of this device, or empty if there is none yet. */
+    public static final StringSetting SMART_DOWNLOADS_SYNC_PLAYLIST_ID = new StringSetting("morphe_music_smart_downloads_sync_playlist_id", "", false, ImportExport.EXCLUDE);
+    public static final LongSetting SMART_DOWNLOADS_SYNC_LAST_BACKUP_MS = new LongSetting("morphe_music_smart_downloads_sync_last_backup_ms", 0L, false, ImportExport.EXCLUDE);
+    /** When the backup was made that has no songs this device does not know. */
+    public static final LongSetting SMART_DOWNLOADS_SYNC_KNOWN_BACKUP_SEC = new LongSetting("morphe_music_smart_downloads_sync_known_backup_sec", 0L, false, ImportExport.EXCLUDE);
+    /** Hash of the songs on this device when they were backed up. */
+    public static final StringSetting SMART_DOWNLOADS_SYNC_CONTENT_HASH = new StringSetting("morphe_music_smart_downloads_sync_content_hash", "", false, ImportExport.EXCLUDE);
+    /** If the backup was restored on this device, or there was none. */
+    public static final BooleanSetting SMART_DOWNLOADS_SYNC_RESTORE_CHECKED = new BooleanSetting("morphe_music_smart_downloads_sync_restore_checked", FALSE, false, ImportExport.EXCLUDE);
+    /** If the dashboard has to tell that songs were restored. */
+    public static final BooleanSetting SMART_DOWNLOADS_SYNC_WELCOME_PENDING = new BooleanSetting("morphe_music_smart_downloads_sync_welcome_pending", FALSE, false, ImportExport.EXCLUDE);
 
     // Ask Music
     public static final BooleanSetting ASK_MUSIC_ENABLED = new BooleanSetting("morphe_music_ask_music_enabled", FALSE, true);
