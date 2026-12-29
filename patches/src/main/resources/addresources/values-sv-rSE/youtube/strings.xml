@@ -846,7 +846,19 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_player_top_buttons_background_summary">Visar även bakgrunden för kontrollknapparna bakom knapparna längst upp i spelaren, så att de förblir läsbara över en ljus video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Bakgrund för uppspelningens glaskontroller</string>
-  <string name="morphe_glass_player_control_buttons_summary">Ritar bakgrunden för spelarens kontrollknappar, videotiden, snabbåtgärderna i helskärm, SponsorBlocks hoppknappar, överlägget för svepkontroller och värmekartan som visas vid sökning som frostat glas. Kräver Android 12 eller senare</string>
+  <string name="morphe_glass_player_control_buttons_summary">Ritar bakgrunden för spelarkontrollerna som frostat glas. Välj nedan var det ska användas. Kräver Android 12 eller senare</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Spelarknappar</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Ritar spelarknapparna och videotiden som glas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Knappar för minispelare</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Ritar knapparna för den minimalistiska minispelaren som glas, och möjliggör flytande glas för knapparna på alla minispelare</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Snabbåtgärder i helskärmsläge</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Ritar snabbåtgärder i helskärmsläge som glas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-hoppknappar</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Ritar SponsorBlock-hoppknappar som glas</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay för svepgester</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Ritar overlay för svepgester som glas</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap för sökfältet</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Ritar värmekartan som visas vid sökning som glas</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Kant för glaspelarkontroller</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Ritar den ljusa kanten runt glaset för spelarkontrollerna</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Färgton för uppspelningens glaskontroller</string>
@@ -1878,8 +1890,12 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_liquid_glass_menus_title">Menyer och popup-fönster</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Applicerar liquid glass på den minimalistiska miniplayern i glas</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Applicerar liquid glass på navigationsfältet i glas</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Tillämpar flytande glas på spelarens glaskontroller, värmekartan som visas vid sökning och minispelarknapparna om spelarens glaskontroller är påslagna</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Knappar för spelaren och minispelaren</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Applicerar flytande glas på spelarknapparna och videotiden</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Applicerar flytande glas på minispelarens knappar</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Applicerar flytande glas på snabbåtgärderna i helskärmsläge</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Applicerar flytande glas på SponsorBlocks hoppöver-knappar</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Applicerar flytande glas på överlägget för svepkontroller</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Applicerar flytande glas på värmekartan som visas vid sökning</string>
   <string name="morphe_liquid_glass_snackbar_summary">Tillämpar flytande glas på glas-snackbaren</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Visar en sökknapp i sin egen glascirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Frilagd sökknapp</string>
@@ -2317,6 +2333,9 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Av</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Pausa alltid när enheten är låst</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pausa om trådlöst ljud inte är anslutet</string>
+  <string name="morphe_media_notification_only_in_background_title">Mediaavisering endast i bakgrunden</string>
+  <string name="morphe_media_notification_only_in_background_summary">Visa mediaaviseringen först när du lämnar appen, så att mediakontrollerna i en musikapp förblir synliga medan en video spelas</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Behåll Samsung Now Bar eller aviseringen från en annan musikspelare medan du tittar på en video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Ta bort begränsningar för uppspelning i bakgrunden</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Fortsätt spela ljud med skärmen avstängd, medan telefonen är låst eller efter att ha bytt till en annan app</string>
   <string name="morphe_shorts_disable_background_playback_title">Inaktivera uppspelning i bakgrunden</string>
@@ -2541,10 +2560,10 @@ Om du märker dessa problem, stäng av den här inställningen."</string>
   <string name="morphe_shorts_player_screen_summary">Välj vilka komponenter som visas i Shorts-spelaren</string>
   <string name="morphe_translation_screen_summary">Språk och tjänst som används för att översätta livechatt, kommentarer och inlägg</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Återställ det gamla undertextbeteendet</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Återställ det gamla beteendet för undertexter</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 – Återställ gamla Spara i spellista</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 – Inaktivera ikoner i fet stil</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Återställ kanalnamnet nedanför videospelaren</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Återställ kanalnamnet under videospelaren</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Förfalska enhetens mått</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Falska en större skärmupplösning så att YouTube erbjuder uppspelningsalternativ för 1440p eller 4K</string>
@@ -2951,6 +2970,8 @@ Tryck här för att öppna OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Kunde inte hämta videons ljud för Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex översätter inte videor som är längre än 4 timmar</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex kunde inte översätta den här videon</string>
+  <string name="morphe_vot_yandex_fallback_title">Reservröst för Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Använd en annan röst medan Yandex förbereder översättningen eller om den misslyckas. Stäng av för att höra originalljudet istället</string>
   <string name="morphe_vot_yandex_intro_title">Yandex-röster</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex både översätter och talar, så översättningstjänsten används endast tills Yandex-rösten är klar.
 
@@ -2978,7 +2999,7 @@ Dela aldrig token, eftersom den ger åtkomst till ditt Yandex-konto"</string>
   <string name="morphe_vot_yandex_track_downloading">Laddar ned översättningen: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex översätter</string>
   <string name="morphe_vot_yandex_uploading">Skickar ljudet till Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, live</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, livröst</string>
   <string name="morphe_vot_yandex_voice_live_summary">Kopierar den ursprungliga rösten så nära som möjligt. Kräver ett Yandex-konto</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

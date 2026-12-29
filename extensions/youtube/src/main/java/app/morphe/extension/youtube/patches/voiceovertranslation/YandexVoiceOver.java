@@ -18,7 +18,6 @@ import java.util.function.Consumer;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
-import app.morphe.extension.youtube.patches.PlayerVolumePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.VideoState;
@@ -31,7 +30,7 @@ import app.morphe.extension.youtube.yandex.YandexVoice;
 
 /**
  * Speaks a video with a voice of Yandex, whose translation is one track of the whole video.
- * The text-to-speech voices speak until the track is ready, or if there is none.
+ * The text-to-speech voices speak until the track is ready, or if there is none, unless the user turned that off.
  * Must be used on the main thread.
  */
 final class YandexVoiceOver {
@@ -64,10 +63,6 @@ final class YandexVoiceOver {
      */
     private static final long MAX_WAIT_FOR_LENGTH_MILLISECONDS = 5_000;
     private static final int MAX_TRACK_ERRORS = 3;
-    /**
-     * How long the video stays quiet while the track seeks or loads.
-     */
-    private static final long MAX_SILENCE_MILLISECONDS = 1_500;
 
     // The part of the ring that is filled when each step begins.
     private static final float PROGRESS_CHECKING = 0.03f;
@@ -111,7 +106,6 @@ final class YandexVoiceOver {
      * When the video moved, paused or started, to know how long it stands still.
      */
     private static long lastActiveTime;
-    private static long lastSpeechTime;
 
     private static Phase phase = Phase.OFF;
     /**
@@ -126,7 +120,6 @@ final class YandexVoiceOver {
     @Nullable
     private static Failure failure;
     private static YandexVoice trackVoice = YandexVoice.OFF;
-    private static boolean videoDucked;
     private static boolean downloading;
     /**
      * If the user was told to sign in again. Shown once, and not for each video.
@@ -208,7 +201,7 @@ final class YandexVoiceOver {
         }
         suspended = false;
         if (phase == Phase.PARTLY_READY) {
-            startTextToSpeech();
+            startFallback();
         }
         startTicking();
         VoiceOverTranslationPatch.notifyStateChanged();
@@ -231,6 +224,7 @@ final class YandexVoiceOver {
         }
         if (phase == Phase.WORKING && job == null) {
             if (VideoInformation.isLiveStream()) {
+                // Yandex never translates live streams, so another voice is not a fallback here.
                 startTextToSpeech();
                 close();
                 return false;
@@ -238,7 +232,7 @@ final class YandexVoiceOver {
             if (VideoInformation.getVideoLength() > 0 && VideoInformation.getVideoId().equals(videoId)) {
                 startJob();
             } else if (SystemClock.elapsedRealtime() - openTime > MAX_WAIT_FOR_LENGTH_MILLISECONDS) {
-                startTextToSpeech();
+                startFallback();
             }
         }
         return (currentPlayer != null && currentPlayer.covers(timeMs))
@@ -303,14 +297,14 @@ final class YandexVoiceOver {
                     @Override
                     public void onStep(Step newStep, long done, long total) {
                         if (newStep != Step.CHECKING) {
-                            startTextToSpeech();
+                            startFallback();
                         }
                         setStep(newStep, done, total);
                     }
 
                     @Override
                     public void onRetry() {
-                        startTextToSpeech();
+                        startFallback();
                     }
 
                     @Override
@@ -342,6 +336,12 @@ final class YandexVoiceOver {
         }
     }
 
+    private static void startFallback() {
+        if (Settings.VOT_YANDEX_FALLBACK.get()) {
+            startTextToSpeech();
+        }
+    }
+
     private static void startTextToSpeech() {
         if (!suspended && !textToSpeechStarted && textToSpeech != null) {
             textToSpeechStarted = true;
@@ -357,7 +357,7 @@ final class YandexVoiceOver {
         failure = newFailure;
         setPhase(Phase.FAILED);
         if (newFailure != Failure.SAME_LANGUAGE) {
-            startTextToSpeech();
+            startFallback();
             Utils.showSnackbarLong(getFailureText(newFailure));
         }
     }
@@ -395,7 +395,7 @@ final class YandexVoiceOver {
         setPhase(track.isComplete() ? Phase.READY : Phase.PARTLY_READY);
         if (!track.isComplete()) {
             // Speaks after the end of the track, until the rest is ready.
-            startTextToSpeech();
+            startFallback();
         }
         try {
             nextPlayer = new TrackPlayer(track, getVolume(), new TrackPlayer.Listener() {
@@ -511,31 +511,21 @@ final class YandexVoiceOver {
                 replacedPlayer.release();
                 replacedPlayer = null;
             }
-            duckVideo();
+            OriginalAudioDucker.onSpeech();
+        } else if (playing) {
+            OriginalAudioDucker.onSilence();
+        } else {
+            // Not restored for a pause or a seek, as the video would be loud until the track plays again.
+            OriginalAudioDucker.restartSilence();
         }
-        if (player.isPlaying() || !playing) {
-            lastSpeechTime = now;
-        }
-        // Not restored for a pause or a seek, as the video would be loud until the track plays again.
-        if (!player.covers(timeMs) || now - lastSpeechTime > MAX_SILENCE_MILLISECONDS) {
-            restoreVideoVolume();
-        }
-    }
-
-    private static void duckVideo() {
-        videoDucked = true;
-        PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100f);
     }
 
     /**
-     * Only undoes {@link #duckVideo()}, as the text-to-speech voices also lower the volume.
+     * The text-to-speech voices also lower the volume, and can still speak.
      */
     private static void restoreVideoVolume() {
-        if (videoDucked) {
-            videoDucked = false;
-            if (!TTSEngine.INSTANCE.isSpeaking()) {
-                PlayerVolumePatch.clearDuckMultiplier();
-            }
+        if (!TTSEngine.INSTANCE.isSpeaking()) {
+            OriginalAudioDucker.restore();
         }
     }
 
@@ -557,8 +547,7 @@ final class YandexVoiceOver {
             VoiceOverTranslationPatch.interruptSpeech();
         }
         // Stopping the text-to-speech voice restored the volume.
-        lastSpeechTime = SystemClock.elapsedRealtime();
-        duckVideo();
+        OriginalAudioDucker.onSpeech();
         VoiceOverTranslationPatch.notifyStateChanged();
     }
 

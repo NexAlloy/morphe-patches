@@ -846,7 +846,19 @@ Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
   <string name="morphe_player_top_buttons_background_summary">Affiche également l\'arrière-plan derrière les boutons de contrôle situés en haut du lecteur, afin qu\'ils restent lisibles sur une vidéo lumineuse</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Arrière-plan des contrôles du lecteur en verre</string>
-  <string name="morphe_glass_player_control_buttons_summary">Affiche l\'arrière-plan des boutons de contrôle du lecteur, la durée de la vidéo, les actions rapides en plein écran, les boutons de saut de SponsorBlock, l\'overlay des contrôles de balayage ainsi que la carte thermique affichée pendant la navigation avec un effet de verre dépoli. Nécessite Android 12 ou version ultérieure</string>
+  <string name="morphe_glass_player_control_buttons_summary">Affiche l\'arrière-plan des contrôles du lecteur avec un effet de verre dépoli. Choisissez ci-dessous où l\'utiliser. Nécessite Android 12 ou version ultérieure</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Boutons du lecteur</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Affiche les boutons du lecteur et la durée de la vidéo avec un effet de verre</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Boutons du mini-lecteur</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Affiche les boutons du mini-lecteur minimaliste avec un effet de verre et permet l\'effet verre liquide pour les boutons de tous les mini-lecteurs</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Actions rapides en plein écran</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Affiche les actions rapides en plein écran avec un effet de verre</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Boutons de saut SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Affiche les boutons de saut SponsorBlock avec un effet de verre</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay des contrôles par balayage</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Affiche l\'overlay des contrôles par balayage avec un effet de verre</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Carte thermique de la barre de progression</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Affiche la carte thermique affichée lors de la navigation avec un effet de verre</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Contour des contrôles du lecteur en verre</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Affiche le contour lumineux autour du verre des contrôles du lecteur</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Teinte des contrôles du lecteur en verre</string>
@@ -1880,8 +1892,12 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_liquid_glass_menus_title">Menus et pop-up</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Applique l\'effet de verre liquide au mini-lecteur minimaliste en verre</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Applique l\'effet de verre liquide à la barre de navigation en verre</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Applique l\'effet de verre liquide aux contrôles du lecteur en verre, la carte thermique affichée pendant la navigation ainsi qu\'aux boutons du mini-lecteur si les contrôles du lecteur en verre sont activées</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Boutons du lecteur et du mini-lecteur</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Applique l\'effet de verre liquide aux boutons du lecteur et à la durée de la vidéo</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Applique l\'effet de verre liquide aux boutons du mini-lecteur</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Applique l\'effet de verre liquide aux actions rapides en plein écran</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Applique l\'effet de verre liquide aux boutons de saut SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Applique l\'effet de verre liquide à l\'overlay des contrôles par balayage</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Applique l\'effet de verre liquide à la carte thermique affichée lors de la navigation</string>
   <string name="morphe_liquid_glass_snackbar_summary">Applique l\'effet de verre liquide à la snackbar en verre</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Affiche un bouton de recherche dans son propre cercle en verre</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Bouton de recherche détaché</string>
@@ -2319,6 +2335,9 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
   <string name="morphe_auto_pause_on_screen_lock_off">Désactivé</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Toujours mettre en pause lorsque l\'appareil est verrouillé</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Mettre en pause sauf si un appareil audio sans fil est connecté</string>
+  <string name="morphe_media_notification_only_in_background_title">Notification média uniquement en arrière-plan</string>
+  <string name="morphe_media_notification_only_in_background_summary">Afficher la notification média uniquement après avoir quitté l\'application, afin que les contrôles de lecture de l\'application musicale restent visibles pendant la lecture d\'une vidéo</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Conserver la barre Now de Samsung ou la notification d\'un autre lecteur de musique pendant le visionnage d\'une vidéo</string>
   <string name="morphe_remove_background_playback_restrictions_title">Supprimer les restrictions de lecture en arrière-plan</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Maintenir la lecture audio lorsque l\'écran est éteint, que le téléphone est verrouillé, ou après avoir changé d\'application</string>
   <string name="morphe_shorts_disable_background_playback_title">Désactiver la lecture en arrière-plan</string>
@@ -2953,6 +2972,8 @@ Appuyez ici pour ouvrir OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Impossible de récupérer l\'audio de cette vidéo pour Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ne traduit pas les vidéos de plus de 4 heures</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex n\'a pas pu traduire cette vidéo</string>
+  <string name="morphe_vot_yandex_fallback_title">Voix de secours pour Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Utiliser une autre voix pendant que Yandex prépare la traduction, ou en cas d\'échec. Désactiver pour écouter l\'audio original à la place</string>
   <string name="morphe_vot_yandex_intro_title">Voix Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex traduit et parle à la fois, le fournisseur de traduction n'est donc utilisé que jusqu'à ce que la voix Yandex soit prête.
 
@@ -2980,7 +3001,7 @@ Ne partagez jamais le jeton : il donne accès à votre compte Yandex"</string>
   <string name="morphe_vot_yandex_track_downloading">Téléchargement de la traduction : %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex traduit</string>
   <string name="morphe_vot_yandex_uploading">Envoi de l\'audio à Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, en direct</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, voix en direct</string>
   <string name="morphe_vot_yandex_voice_live_summary">Clone la voix d\'origine aussi fidèlement que possible. Nécessite un compte Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

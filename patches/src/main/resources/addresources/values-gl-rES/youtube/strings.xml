@@ -846,7 +846,19 @@ Para acceder aos Axustes, activa o botón de Axustes a través de:
   <string name="morphe_player_top_buttons_background_summary">Mostra tamén o fondo dos botóns de control detrás dos botóns na parte superior do reproductor, para que sexan lexibles sobre un vídeo brillante</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fondo de contros do reproductor de vidro</string>
-  <string name="morphe_glass_player_control_buttons_summary">Debuxa o fondo dos botóns de control do reprodutor, a duración do vídeo, as accións rápidas de pantalla completa, os botóns de omitir de SponsorBlock, os controis de desprazamento lateral e o mapa de calor que se mostra ao buscar como vidro esmerilado. Require Android 12 ou posterior</string>
+  <string name="morphe_glass_player_control_buttons_summary">Debuxa o fondo dos controlos do reprodutor como vidro esmerilado. Elixe a continuación onde usalo. Require Android 12 ou posterior</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Botóns do reprodutor</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Debuxa os botóns do reprodutor e o tempo do vídeo como vidro</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Botóns do mini-reprodutor</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Debuxa os botóns do mini-reprodutor minimalista como vidro, e permite vidro líquido para os botóns de todos os mini-reprodutores</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Acciones rápidas de pantalla completa</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Dibuas as acciones rápidas de pantalla completa como vidro</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Botóns de salto de SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Dibuas os botóns de salto de SponsorBlock como vidro</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Superposición de controis por esvaros</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Dibuas a superposición de controis por esvaros como vidro</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Mapa de calor da barra de busca</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Debuxa o mapa de calor mostrado ao buscar como vidro</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Borde dos controlos do reprodutor de vidro</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Debuxa o borde luminoso arredor do vidro dos controlos do reprodutor</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tinte dos contros do reproductor de vidro</string>
@@ -1878,8 +1890,12 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_liquid_glass_menus_title">Menús e popups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Aplica vidro líquido ao miniplayer minimalista de vidro</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplica vidro líquido á barra de navegación de vidro</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos controis do reprodutor de vidro, ao mapa de calor que se mostra ao buscar e aos botóns do minirreprodutor se os controis de vidro do reprodutor están activados</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Botóns do reprodutor e do reprodutor minimizado</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos botóns do reprodutor e ao tempo do vídeo</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Aplica vidro líquido aos botóns do reprodutor minimizado</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Aplica vidro líquido ás accións rápidas de pantalla completa</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Aplica vidro líquido aos botóns de salto de SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Aplica vidro líquido á superposición de controls de deslizamento</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Aplica vidro líquido ao mapa de calor mostrado ao buscar</string>
   <string name="morphe_liquid_glass_snackbar_summary">Aplica vidro líquido á snackbar de vidro</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Mostra un botón de busca no seu propio círculo de vidro</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Botón de busca despregado</string>
@@ -2317,6 +2333,9 @@ A lista descárgase desde GitHub e os vídeos fíltranse no seu dispositivo"</st
   <string name="morphe_auto_pause_on_screen_lock_off">Desactivado</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Fai sempre unha pausa cando estea bloqueado</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pausa a menos que haxa son sen fíos conectado</string>
+  <string name="morphe_media_notification_only_in_background_title">Notificación multimedia só en segundo plano</string>
+  <string name="morphe_media_notification_only_in_background_summary">Mostra a notificación multimedia só despois de saír da aplicación, para que os controis multimedia dunha aplicación de música sigan visibles mentres se reproduce un vídeo</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Manter a Samsung Now Bar ou a notificación doutro reprodutor de música mentres se ve un vídeo</string>
   <string name="morphe_remove_background_playback_restrictions_title">Eliminar as restricións de reprodución en segundo plano</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Mantén o audio reproducíndose coa pantalla apagada, mentres o teléfono está bloqueado ou despois de cambiar a outra aplicación</string>
   <string name="morphe_shorts_disable_background_playback_title">Desactivar a reprodución en segundo plano</string>
@@ -2541,10 +2560,10 @@ Se notas estes problemas, desactiva este axuste."</string>
   <string name="morphe_shorts_player_screen_summary">Escolle que compoñentes aparecen no reprodutor de Shorts</string>
   <string name="morphe_translation_screen_summary">Lingua e servizo utilizados para traducir o chat en directo, os comentarios e as publicacións</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Restaurar o comportamento antigo das subtitulacións</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Restaurar o comportamento antigo das lendas</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Restaurar o antigo gardar na lista de reprodución</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Desactivar iconas en negrita</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Restaurar o nome do canle baixo o reprodutor de vídeo</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Restaurar o nome do canal debaixo do reprodutor de vídeo</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Simular as dimensións do dispositivo</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Fingue unha resolución de pantalla maior para que YouTube ofreza opcións de reprodución de 1440p ou 4K</string>
@@ -2951,6 +2970,8 @@ Toca aquí para abrir OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Non se puido obter o audio deste vídeo para Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex non traduce vídeos de máis de 4 horas</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex non puido traducir este vídeo</string>
+  <string name="morphe_vot_yandex_fallback_title">Voz de reserva para Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Usa outra voz mentres Yandex prepara a tradución ou se falla. Desactiva para escoitar o audio orixinal</string>
   <string name="morphe_vot_yandex_intro_title">Voces de Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex tradúce e tamén fala, polo que o provedor de tradución só se usa ata que a voz de Yandex estea lista.
 
@@ -2978,7 +2999,7 @@ Nunca compartas o token, xa que dá acceso á túa conta de Yandex"</string>
   <string name="morphe_vot_yandex_track_downloading">Descargando a tradución: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex está traducindo</string>
   <string name="morphe_vot_yandex_uploading">Enviando o audio a Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, en directo</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, voz en directo</string>
   <string name="morphe_vot_yandex_voice_live_summary">Clona a voz orixinal o máis fielmente posible. Require unha conta de Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

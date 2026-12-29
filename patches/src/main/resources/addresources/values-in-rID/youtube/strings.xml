@@ -846,7 +846,19 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui:
   <string name="morphe_player_top_buttons_background_summary">Menampilkan latar belakang tombol kontrol di belakang tombol di bagian atas pemutar juga, sehingga tetap terbaca di atas video yang terang</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Latar belakang kontrol pemutar kaca</string>
-  <string name="morphe_glass_player_control_buttons_summary">Menampilkan latar belakang tombol kontrol pemutar, waktu video, tindakan cepat layar penuh, tombol lewati SponsorBlock, overlay kontrol geser, dan heatmap yang muncul saat menggeser posisi video sebagai kaca buram. Memerlukan Android 12 atau yang lebih baru</string>
+  <string name="morphe_glass_player_control_buttons_summary">Menggambar latar belakang kontrol pemutar sebagai kaca buram. Pilih di bawah ini tempat untuk menggunakannya. Memerlukan Android 12 atau yang lebih baru</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Tombol pemutar</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Menggambar tombol pemutar dan waktu video sebagai kaca</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Tombol pemutar mini</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Menggambar tombol pemutar mini minimalis sebagai kaca, dan memungkinkan kaca cair untuk tombol semua pemutar mini</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Tindakan cepat layar penuh</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Menggambar tindakan cepat layar penuh sebagai kaca</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Tombol lewati SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Menggambar tombol lewati SponsorBlock sebagai kaca</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay kontrol usap</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Menggambar overlay kontrol usap sebagai kaca</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Menggambar heatmap yang ditampilkan saat mencari sebagai kaca</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Tepi kontrol pemutar kaca</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Menggambar tepi cahaya di sekitar kaca kontrol pemutar</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Warna kontrol pemutar kaca</string>
@@ -1878,8 +1890,12 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_liquid_glass_menus_title">Menu dan popup</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Menerapkan liquid glass ke miniplayer minimal glass</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Menerapkan liquid glass ke bilah navigasi glass</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Menerapkan liquid glass pada kontrol pemutar kaca, pada heatmap yang ditampilkan saat menggeser posisi video, dan pada tombol pemutar mini jika kontrol pemutar kaca diaktifkan</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Tombol pemutar dan miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Menerapkan liquid glass pada tombol pemutar dan waktu video</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Menerapkan liquid glass pada tombol miniplayer</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Menerapkan liquid glass pada tindakan cepat layar penuh</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Menerapkan liquid glass pada tombol lewati SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Menerapkan liquid glass pada overlay kontrol geser</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Menerapkan liquid glass pada heatmap yang ditampilkan saat mencari</string>
   <string name="morphe_liquid_glass_snackbar_summary">Menerapkan liquid glass pada snackbar kaca</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Menampilkan tombol pencarian dalam lingkaran glass tersendiri</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Tombol pencarian terpisah</string>
@@ -2317,6 +2333,9 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Nonaktif</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Selalu jeda saat perangkat dikunci</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Jeda kecuali jika audio nirkabel terhubung</string>
+  <string name="morphe_media_notification_only_in_background_title">Notifikasi media hanya di latar belakang</string>
+  <string name="morphe_media_notification_only_in_background_summary">Tampilkan notifikasi media hanya setelah meninggalkan aplikasi, sehingga kontrol media dari aplikasi musik tetap terlihat saat video diputar</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Pertahankan Samsung Now Bar atau notifikasi dari pemutar musik lain saat menonton video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Hapus pembatasan pemutaran latar belakang</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Tetap putar audio dengan layar mati, saat ponsel terkunci, atau setelah beralih ke aplikasi lain</string>
   <string name="morphe_shorts_disable_background_playback_title">Nonaktifkan pemutaran di latar belakang</string>
@@ -2951,6 +2970,8 @@ Ketuk di sini untuk membuka OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Tidak dapat mengambil audio video ini untuk Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex tidak dapat menerjemahkan video yang lebih dari 4 jam</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex tidak dapat menerjemahkan video ini</string>
+  <string name="morphe_vot_yandex_fallback_title">Suara cadangan untuk Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Gunakan suara lain saat Yandex menyiapkan terjemahan, atau jika gagal. Nonaktifkan untuk mendengar audio asli sebagai gantinya</string>
   <string name="morphe_vot_yandex_intro_title">Suara Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex menerjemahkan sekaligus mengucapkan, jadi penyedia terjemahan hanya digunakan hingga suara Yandex siap.
 
@@ -2978,7 +2999,7 @@ Jangan pernah membagikan token, karena token memberikan akses ke akun Yandex And
   <string name="morphe_vot_yandex_track_downloading">Mengunduh terjemahan: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex sedang menerjemahkan</string>
   <string name="morphe_vot_yandex_uploading">Mengirim audio ke Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, langsung</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, suara langsung</string>
   <string name="morphe_vot_yandex_voice_live_summary">Mengkloning suara asli semirip mungkin. Memerlukan akun Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

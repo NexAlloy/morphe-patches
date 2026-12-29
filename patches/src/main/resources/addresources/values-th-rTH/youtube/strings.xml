@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">แสดงพื้นหลังของปุ่มควบคุมที่อยู่ด้านหลังปุ่มที่ด้านบนของเครื่องเล่นด้วย เพื่อให้ปุ่มเหล่านั้นยังคงอ่านออกได้เมื่ออยู่บนวิดีโอที่มีความสว่าง</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">พื้นหลังส่วนควบคุมเครื่องเล่นแบบกระจก</string>
-  <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของปุ่มควบคุมเครื่องเล่น เวลาวิดีโอ ทางลัดการทำงานด่วนในโหมดเต็มจอ ปุ่มข้ามของ SponsorBlock การซ้อนทับควบคุมการปัด และแผนที่ความร้อนที่แสดงขณะเลื่อนหาตำแหน่ง ให้เป็นกระจกฝ้า ต้องใช้ Android 12 ขึ้นไป</string>
+  <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของส่วนควบคุมเครื่องเล่นให้เป็นแบบกระจกฝ้า เลือกตำแหน่งที่ต้องการใช้งานได้ที่ด้านล่าง ต้องใช้ Android 12 หรือเวอร์ชันที่ใหม่กว่า</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">ปุ่มเครื่องเล่น</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">วาดปุ่มเครื่องเล่นและเวลาของวิดีโอให้เป็นแบบกระจก</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">ปุ่มมินิเพลเยอร์</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">วาดปุ่มของมินิเพลเยอร์แบบมินิมัลให้เป็นแบบกระจก และอนุญาตให้ใช้กระจกแบบลิควิดสำหรับปุ่มของมินิเพลเยอร์ทั้งหมด</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">การดำเนินการด่วนแบบเต็มหน้าจอ</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">วาดการดำเนินการด่วนแบบเต็มหน้าจอเป็นแบบกระจก</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">ปุ่มข้ามของ SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">วาดปุ่มข้ามของ SponsorBlock เป็นแบบกระจก</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">โอเวอร์เลย์ตัวปัดควบคุม</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">วาดโอเวอร์เลย์ตัวปัดควบคุมเป็นแบบกระจก</string>
+  <string name="morphe_glass_player_controls_heatmap_title">ฮีทแมพของ Seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">วาดฮีทแมพที่แสดงขณะเลื่อนหาตำแหน่งในรูปแบบแก้ว</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ขอบปุ่มควบคุมเครื่องเล่นแบบ Glass</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">วาดขอบแสงรอบๆ ส่วน Glass ของปุ่มควบคุมเครื่องเล่น</string>
   <string name="morphe_glass_player_control_buttons_tint_title">สีแต้มส่วนควบคุมเครื่องเล่นแบบกระจก</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">เมนูและป๊อปอัป</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ใช้ liquid glass กับมินิเพลเยอร์แบบมินิมอลที่เป็นกระจก</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ใช้ liquid glass กับแถบนำทางที่เป็นกระจก</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ใช้กระจกเหลวกับการควบคุมเครื่องเล่นแบบกระจก แผนที่ความร้อนที่แสดงขณะเลื่อนหาตำแหน่ง และปุ่มของมินิเพลเยอร์ หากเปิดการควบคุมเครื่องเล่นแบบกระจกไว้</string>
-  <string name="morphe_liquid_glass_player_buttons_title">ปุ่มเครื่องเล่นและปุ่มเครื่องเล่นขนาดเล็ก</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ใช้เอฟเฟกต์ Liquid Glass กับปุ่มควบคุมเครื่องเล่นและเวลาของวิดีโอ</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">ใช้เอฟเฟกต์ Liquid Glass กับปุ่มในเครื่องเล่นขนาดเล็ก</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">ใช้เอฟเฟกต์ Liquid Glass กับการดำเนินการด่วนในโหมดเต็มหน้าจอ</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">ใช้เอฟเฟกต์ Liquid Glass กับปุ่มข้ามของ SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">ใช้เอฟเฟกต์ Liquid Glass กับเลเยอร์ควบคุมการปัด</string>
+  <string name="morphe_liquid_glass_heatmap_summary">ใช้ liquid glass กับ heatmap ที่แสดงขณะเลื่อนหา</string>
   <string name="morphe_liquid_glass_snackbar_summary">ใช้กระจกเหลวกับสแนคบาร์แบบกระจก</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">แสดงปุ่มค้นหาในวงกลมกระจกของตัวเอง</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">ปุ่มค้นหาแบบแยกส่วน</string>
@@ -2317,6 +2333,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">ปิด</string>
   <string name="morphe_auto_pause_on_screen_lock_always">หยุดทุกครั้งเมื่อล็อกหน้าจอ</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">หยุดเว้นแต่เชื่อมต่อเสียงไร้สาย</string>
+  <string name="morphe_media_notification_only_in_background_title">การแจ้งเตือนสื่อเฉพาะเมื่ออยู่เบื้องหลัง</string>
+  <string name="morphe_media_notification_only_in_background_summary">แสดงการแจ้งเตือนสื่อเฉพาะหลังออกจากแอป เพื่อให้ตัวควบคุมสื่อของแอปเพลงยังคงแสดงอยู่ขณะเล่นวิดีโอ</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">คง Samsung Now Bar หรือการแจ้งเตือนของเครื่องเล่นเพลงอื่นไว้ขณะรับชมวิดีโอ</string>
   <string name="morphe_remove_background_playback_restrictions_title">ลบข้อจำกัดการเล่นในพื้นหลัง</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">เล่นเสียงต่อไปแม้จะปิดหน้าจอ ล็อกโทรศัพท์ หรือสลับไปยังแอปอื่น</string>
   <string name="morphe_shorts_disable_background_playback_title">ปิดการเล่นพื้นหลัง</string>
@@ -2541,10 +2560,10 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">เลือกส่วนประกอบที่จะแสดงในเครื่องเล่น Shorts</string>
   <string name="morphe_translation_screen_summary">ภาษาและบริการที่ใช้ในการแปลแชทสด ความคิดเห็น และโพสต์</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - กู้คืนพฤติกรรมคำบรรยายแบบเดิม</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - คืนค่าพฤติกรรมคำบรรยายแบบเดิม</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - คืนค่าการบันทึกลงเพลย์ลิสต์แบบเก่า</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - ปิดไอคอนตัวหนา</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - กู้คืนชื่อช่องใต้เครื่องเล่นวิดีโอ</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - ปิดใช้งานไอคอนตัวหนา</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - คืนชื่อช่องใต้เครื่องเล่นวิดีโอ</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">ปลอมแปลงมิติของอุปกรณ์</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">จำลองความละเอียดหน้าจอให้ใหญ่ขึ้นเพื่อให้ YouTube นำเสนอตัวเลือกการเล่นแบบ 1440p หรือ 4K</string>
@@ -2951,6 +2970,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">ไม่สามารถรับเสียงของวิดีโอนี้สำหรับ Yandex ได้</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ไม่แปลวิดีโอที่ยาวกว่า 4 ชั่วโมง</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex ไม่สามารถแปลวิดีโอนี้ได้</string>
+  <string name="morphe_vot_yandex_fallback_title">เสียงสำรองสำหรับ Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">ใช้เสียงอื่นขณะที่ Yandex กำลังเตรียมการแปล หรือเมื่อการแปลล้มเหลว ปิดเพื่อฟังเสียงต้นฉบับแทน</string>
   <string name="morphe_vot_yandex_intro_title">เสียง Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex ทั้งแปลและพูด ดังนั้นผู้ให้บริการแปลจะใช้เฉพาะจนกว่าเสียง Yandex จะพร้อม
 
@@ -2978,7 +2999,7 @@ Yandex จะได้รับลิงก์และชื่อของท�
   <string name="morphe_vot_yandex_track_downloading">กำลังดาวน์โหลดการแปล: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex กำลังแปล</string>
   <string name="morphe_vot_yandex_uploading">กำลังส่งเสียงไปยัง Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex สด</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex เสียงสด</string>
   <string name="morphe_vot_yandex_voice_live_summary">โคลนเสียงต้นฉบับให้ใกล้เคียงที่สุด ต้องใช้บัญชี Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

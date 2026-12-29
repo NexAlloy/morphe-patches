@@ -846,7 +846,19 @@ Ukuze ufinyelele eZilungiselelweni, vula inkinobho yeZilungiselelo nge:
   <string name="morphe_player_top_buttons_background_summary">Ikhombisa isizinda sezinkinobho zokulawula ngemuva kwezinobho zesezingeni lomdlali nayo, ukuze zihlale zifundeka phezu kwevidiyo ekhanyayo</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Isizindalo sezilawuli zomdlali we-Glass</string>
-  <string name="morphe_glass_player_control_buttons_summary">Idweba ingemuva lezinkinobho zokulawula umdlali, isikhathi sevidiyo, izenzo ezisheshayo zesikrini esigcwele, izinkinobho zokudlulisa ze-SponsorBlock, ukugcizelela kokulawula ukushayela nemephu yokushisa ebonakala lapho usesha njengengilazi eqandayo. Idinga i-Android 12 noma kamuva</string>
+  <string name="morphe_glass_player_control_buttons_summary">Idweba isizinda sezilawuli zomdlali njengeglasi elishiswayo. Khetha ngezansi ukuthi usisebenzise kuphi. Kudinga i-Android 12 noma engaphezulu</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Izinkinobho zomdlali</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Idweba izinkinobho zomdlali nesikhathi sevidiyo njengeglasi</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Izinkinobho ze-miniplayer</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Idweba izinkinobho ze-miniplayer e-minimal njengeglasi, futhi ivumele i-liquid glass ezinkinobhoni ze-miniplayer zonke</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Izenzo ezisheshayo zesikrini esigcwele</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Idweba izenzo ezisheshayo zesikrini esigcwele njengengilazi</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Izinkinobho zokugxuma ze-SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Idweba izinkinobho zokugxuma ze-SponsorBlock njengengilazi</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Oveleyi wezilawulo zoku-swipe</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Idweba oveleyi wezilawulo zoku-swipe njengengilazi</string>
+  <string name="morphe_glass_player_controls_heatmap_title">I-heatmap ye-seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Idweba i-heatmap ebonakala ngenkathi ufuna njengengilazi</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Uphahla lwezincwadi zokulawula umdlali wegingci</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Idweba uphahla olukhanyayo ezungezeni ingilazi yezincwadi zokulawula umdlali</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Umbala wezilawuli zomdlali we-Glass</string>
@@ -1878,8 +1890,12 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_liquid_glass_menus_title">Imenyu nezinto ezivulayo</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Kufaka i-liquid glass ku-miniplayer we-glass minimal</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Kufaka i-liquid glass ku-navigation bar we-glass</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Isebenzisa ingilazi yoketshezi ekulawuleni komdlali wengilazi, kumephu yokushisa ebonakala lapho useshela nakuzinkinobho ze-miniplayer uma ukulawula komdlali wengilazi kuvulekile</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Izinobho zomdlali ne-miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Faka i-liquid glass kuma-buttons omdlali nesikhathi sevidiyo</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Faka i-liquid glass kuma-buttons ominiplayer</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Faka i-liquid glass kuma-quick actions esikrinini esigcwele</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Faka i-liquid glass kuma-buttons okweqa we-SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Faka i-liquid glass ku-overlay lwezilawulo zokuswayipha</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Faka i-liquid glass ku-heatmap ebonakala ngenkathi ufuna isikhathi</string>
   <string name="morphe_liquid_glass_snackbar_summary">Isebenzisa ingilazi yoketshezi ku-snackbar yengilazi</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Kukhombisa inkinobho yokusesha esing circle sayo ye-glass</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Inkinobho yokusesha ehlukile</string>
@@ -2317,6 +2333,9 @@ Uhlu lulandwa ku-GitHub futhi amavidiyo ahlukaniswa kudivayisi yakho"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Kuvaliwe</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Yima ngaso sonke isikhathi lapho kushidiwe</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Yima ngaphandle kokuba umsindo we-wireless uxhumekile</string>
+  <string name="morphe_media_notification_only_in_background_title">Isaziso semidiya emuva kuphela</string>
+  <string name="morphe_media_notification_only_in_background_summary">Bonisa isaziso semidiya kuphela ngemva kokuphuma kuhlelo lwesicelo, ukuze izilawuli zemidiya zohlelo lomculo zihlale zibonakala ngenkathi ividiyo idlala</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Gcina i-Samsung Now Bar noma isaziso sesinye isidlali somculo ngenkathiubuka ividiyo</string>
   <string name="morphe_remove_background_playback_restrictions_title">Susa imingcele yokudlala ngemuva</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Qhubeka udlale umsindo ngenkathi isikrini sivaliwe, ngenkathi ucingo lukhiywe, noma ngemva kokushintshela kwenye i-app</string>
   <string name="morphe_shorts_disable_background_playback_title">Vala ukudlala ngemuva</string>
@@ -2541,10 +2560,10 @@ Uma ubona lezi zinkinga, vala lesi silungiselelo."</string>
   <string name="morphe_shorts_player_screen_summary">Khetha ukuthi yiziphi izinto okumele zivela ku-Shorts player</string>
   <string name="morphe_translation_screen_summary">Ulimi nesevisi esetshenziswayo ukuhumusha i-live chat, imibhalo nemilayezo</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Buyisela ukuziphatha kwama-captions amdala</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Buyisela ukuziphatha kwangaphambili kwezichazi</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">Buyisela ukulondoloza kwakudala ohlwini lwezingoma</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Khise ama-icon agqamile</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Buyisela igama lasechaneli ngaphansi kwesidlali sevidiyo</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Vimba izithonjana ezinqamile</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Buyisela igama lesiteshi ngaphansi kwesidlali sevidiyo</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Lingisa izici zesikhala sedivayisi</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Yenza sengathi isikrini sinesizathu esikhulu ukuze i-YouTube ikunikeze izinketho zokudlala ze-1440p noma i-4K</string>
@@ -2951,6 +2970,8 @@ Thinta lapha ukuvula i-OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Ayikwazanga ukuthola umsindo walesi sevidiyo ye-Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">I-Yandex ayihumushi amavidiyo amade kunamahora angu-4</string>
   <string name="morphe_vot_yandex_failed_translation">I-Yandex ayikwazanga ukuhumusha le vidiyo</string>
+  <string name="morphe_vot_yandex_fallback_title">Izwi elingasemuva lika-Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Sebenzisa ezinye izwi ngenkathi i-Yandex ilungiselela ukuhumusha, noma uma kwehluleka. Vala ukuze uzwe umsindo wokuqala esikhundleni salokho</string>
   <string name="morphe_vot_yandex_intro_title">Amazwi e-Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"I-Yandex iyahumusha futhi ikhuluma, ngakho umhlinzeki wokuhumusha usetshenziswa kuphela kuze kube yilapho izwi le-Yandex selilungile.
 
@@ -2978,7 +2999,7 @@ Unganwebeli ithokheni, inikeza ukufinyelela ku-akhawunti yakho ye-Yandex"</strin
   <string name="morphe_vot_yandex_track_downloading">Ilanda ukuhumusha: %s%%</string>
   <string name="morphe_vot_yandex_translating">I-Yandex iyahumusha</string>
   <string name="morphe_vot_yandex_uploading">Ithumela umsindo ku-Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">I-Yandex, eqondile</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, izwi eliphilayo</string>
   <string name="morphe_vot_yandex_voice_live_summary">Ikopisha izwi lokuqala ngokuseduze kakhulu. Idinga i-akhawunti ye-Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

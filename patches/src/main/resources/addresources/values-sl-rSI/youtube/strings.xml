@@ -846,7 +846,19 @@ Za dostop do nastavitev omogočite gumb za nastavitve preko:
   <string name="morphe_player_top_buttons_background_summary">Prikaže ozadje kontrolnih gumbov tudi za gumbe na vrhu predvajalnika, tako da ostanejo čitljivi nad svetlim videom</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Ozadje steklenih kontrolnikov predvajalnika</string>
-  <string name="morphe_glass_player_control_buttons_summary">Riše ozadje gumbov predvajalnika, čas videa, hitra dejanja celozaslonskega načina, gumbe za preskok SponsorBlock, prekrivni nadzor drsenja in toplotno karto, prikazano med iskanjem, kot matirano steklo. Zahteva Android 12 ali novejši</string>
+  <string name="morphe_glass_player_control_buttons_summary">Označi ozadje kontrolnikov predvajalnika kot zmrlto steklo. Spodaj izberite, kje ga želite uporabiti. Zahteva Android 12 ali novejši</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Gumbi predvajalnika</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Označi gumbe predvajalnika in čas videoposnetka kot steklo</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Gumbi mini-predvajalnika</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Označi gumbe minimalističnega mini-predvajalnika kot steklo in omogoči tekoče steklo za gumbe vseh mini-predvajalnikov</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Hitre akcije v polnem zaslonu</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Hitre akcije v polnem zaslonu prikaže kot steklo</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Gumbi za preskok SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Gumbon za preskok SponsorBlock prikaže kot steklo</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Prekrivanje nadzora s potezami</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Prekrivanje nadzora s potezami prikaže kot steklo</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Toplotski zemljevid oznake za iskanje</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Izriše toplotni zemljevid, ki se pri iskanju prikaže kot steklo</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Rob steklenih kontrolnikov predvajalnika</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Nariše svetlobni rob okoli stekla kontrolnikov predvajalnika</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Odtenek steklenih kontrolnikov predvajalnika</string>
@@ -1878,8 +1890,12 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_liquid_glass_menus_title">Meni in pojavna okna</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Uporabi tekoče steklo za minimalistični mini predvajalnik</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Uporabi tekoče steklo za navigacijsko vrstico</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Uporabi tekoče steklo na steklenih kontrolnikih predvajalnika, na toplotni karti med iskanjem in na gumbih mini predvajalnika, če so vklopljeni steklasti kontrolniki predvajalnika</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Gumbi predvajalnika in mini predvajalnika</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Uporabi tekoče steklo za gumbe predvajalnika in čas videa</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Uporabi tekoče steklo za gumbe minimiziranega predvajalnika</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Uporabi tekoče steklo za hitre ukrepe v polnem zaslonu</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Uporabi tekoče steklo za gumbe za preskok SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Uporabi tekoče steklo za prevrtni sloj s kontrolami</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Uporabi tekoče steklo za toplotni zemljevid, ki se prikaže pri iskanju</string>
   <string name="morphe_liquid_glass_snackbar_summary">Uporabi tekoče steklo na steklenem obvestilu</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Prikaže gumb za iskanje v lastnem steklenem krogu</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Ločen gumb za iskanje</string>
@@ -2317,6 +2333,9 @@ Seznam se prenese iz GitHub-a, videoposnetki pa se filtrirajo na vaši napravi"<
   <string name="morphe_auto_pause_on_screen_lock_off">Izklopljeno</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Vedno začasno ustavi, ko je naprava zaklenjena</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Začasno ustavi, razen če je povezana brezžična avdio naprava</string>
+  <string name="morphe_media_notification_only_in_background_title">Obvestilo o predstavnosti samo v ozadju</string>
+  <string name="morphe_media_notification_only_in_background_summary">Prikaži obvestilo o predstavnosti šele po zapustitvi aplikacije, tako da so nadzorniki predstavnosti glasbene aplikacije vidni, medtem ko se predvaja video</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Ohrani Samsung Now Bar ali obvestilo drugega glasbenega predvajalnika med gledanjem videa</string>
   <string name="morphe_remove_background_playback_restrictions_title">Odstrani omejitve predvajanja v ozadju</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Naj bo zvok predvajal z izklopljenim zaslonom, zaklenjenim telefonom ali po preklopu v drugo aplikacijo</string>
   <string name="morphe_shorts_disable_background_playback_title">Onemogoči predvajanje v ozadju</string>
@@ -2541,10 +2560,10 @@ Onemogočanje omejitve lahko povzroči:
   <string name="morphe_shorts_player_screen_summary">Izberite, katere komponente se pojavijo v predvajalniku Shorts</string>
   <string name="morphe_translation_screen_summary">Jezik in služba, ki se uporabljata za prevajanje klepeta v živo, komentarjev in objav</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Obnovi staro obnašanje podnapisov</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Obnovi staro obnašanje napisov</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Obnovi staro shranjevanje v seznam predvajanja</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Onemogoči krepke ikone</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Povrni ime kanala pod predvajalnikom videa</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Obnovi ime kanala pod predvajalnikom videa</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Posnemovanje dimenzij naprave</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Ponaredite večjo ločljivost zaslona, da YouTube ponudi možnosti predvajanja v 1440p ali 4K</string>
@@ -2951,6 +2970,8 @@ Tapnite tukaj, da odprete OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Zvoka tega videoposnetka za Yandex ni bilo mogoče pridobiti</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ne prevaja videoposnetkov, daljših od 4 ur</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex tega videoposnetka ni mogel prevesti</string>
+  <string name="morphe_vot_yandex_fallback_title">Nadomestni glas za Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Uporabi drug glas, medtem ko Yandex pripravlja prevod, ali če ta ne uspe. Izklopite, če želite namesto tega slišati izvirni zvok</string>
   <string name="morphe_vot_yandex_intro_title">Glasovi Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex hkrati prevaja in govori, zato se ponudnik prevajanja uporablja le, dokler glas Yandex ni pripravljen.
 
@@ -2978,7 +2999,7 @@ Lastnik strežnika lahko vidi vaš IP naslov, videoposnetke, ki jih prevajate, i
   <string name="morphe_vot_yandex_track_downloading">Prenašanje prevoda: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex prevaja</string>
   <string name="morphe_vot_yandex_uploading">Pošiljanje zvoka Yandexu</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, živo</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, glas v živo</string>
   <string name="morphe_vot_yandex_voice_live_summary">Čim natančneje klonira izvirni glas. Zahteva račun Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -846,7 +846,19 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via:
   <string name="morphe_player_top_buttons_background_summary">Viser også baggrunden for kontrolknapperne bag knapperne øverst i afspilleren, så de forbliver læselige over en lys video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glasbaggrund for afspilningsknapper</string>
-  <string name="morphe_glass_player_control_buttons_summary">Tegner baggrunden for afspillerens kontrolknapper, videotiden, hurtige handlinger i fuldskærm, SponsorBlocks springknapper, overlayet til swipe-styring og søgeoversigten med varmekort som mat glas. Kræver Android 12 eller nyere</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tegner baggrunden af afspillerkontrollerne som matteret glas. Vælg nedenfor, hvor det skal bruges. Kræver Android 12 eller nyere</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Afspillerknapper</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Tegner afspillerknapperne og videotiden som glas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniplayer-knapper</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Tegner knapperne i den minimalistiske miniplayer som glas, og tillader flydende glas for knapperne i alle miniplayere</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Hurtige handlinger i fuldskærm</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Tegner de hurtige handlinger i fuldskærm som glas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock spring-knapper</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Tegner SponsorBlock spring-knapper som glas</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay til strygekontroller</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Tegner overlayet til strygekontroller som glas</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar-heatmap</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Tegner heatmapet, der vises under søgning, som glas</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Kant på glassafspillerkontrol</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tegner den lyse kant omkring glasset på afspillerkontrollerne</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Farvetone for glasafspilningsknapper</string>
@@ -1878,8 +1890,12 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_liquid_glass_menus_title">Menuer og pop-ups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Anvender liquid glass på den minimalistiske glass-miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Anvender liquid glass på glass-navigationslinjen</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Anvender flydende glas på afspillerens glaskontrolknapper, varmekortet vist under søgning og minispillerknapperne, hvis afspillerens glaskontrolknapper er slået til</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Knapper til afspiller og miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Anvender flydende glas på afspillerknapperne og videotiden</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Anvender flydende glas på miniafspillerens knapper</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Anvender flydende glas på hurtige handlinger i fuldskærm</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Anvender flydende glas på SponsorBlock-springknapperne</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Anvender flydende glas på overlayet til swipe-styring</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Anvender flydende glas på heatmapet, der vises under søgning</string>
   <string name="morphe_liquid_glass_snackbar_summary">Anvender flydende glas på glas-snackbaren</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Viser en søgeknap i sin egen glassirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Frakoblet søgeknap</string>
@@ -2317,6 +2333,9 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Fra</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Pause altid, når enheden er låst</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pause, medmindre trådløs lyd er tilsluttet</string>
+  <string name="morphe_media_notification_only_in_background_title">Medieunderretning kun i baggrunden</string>
+  <string name="morphe_media_notification_only_in_background_summary">Vis medieunderretningen først, når du forlader appen, så musikappens medieknapper forbliver synlige, mens en video afspilles</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Behold Samsung Now Bar eller underretningen fra en anden musikafspiller, mens du ser en video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Fjern restriktioner for afspilning i baggrunden</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Fortsæt afspilning af lyd med slukket skærm, mens telefonen er låst, eller efter skift til en anden app</string>
   <string name="morphe_shorts_disable_background_playback_title">Deaktiver baggrundsafspilning</string>
@@ -2541,10 +2560,10 @@ Hvis du bemærker disse problemer, skal du slå denne indstilling fra."</string>
   <string name="morphe_shorts_player_screen_summary">Vælg hvilke elementer der vises i Shorts-afspilleren</string>
   <string name="morphe_translation_screen_summary">Sprog og tjeneste, der bruges til at oversætte live-chat, kommentarer og indlæg</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Genopret den gamle adfærd for undertekster</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Gendan den gamle opførsel for undertekster</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - gendan old save til spilleliste</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Deaktiver fede ikoner</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Gendan kanalnavn under videoplayer</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Gendan kanalnavn under videoafspilleren</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Spoof enhedens dimensioner</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Snyd med en højere skærmopløsning, så YouTube tilbyder afspilningsmuligheder i 1440p eller 4K</string>
@@ -2951,6 +2970,8 @@ Tryk her for at åbne OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Lyden fra denne video kunne ikke hentes til Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex oversætter ikke videoer, der er længere end 4 timer</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex kunne ikke oversætte denne video</string>
+  <string name="morphe_vot_yandex_fallback_title">Alternativ stemme til Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Brug en anden stemme, mens Yandex forbereder oversættelsen, eller hvis den mislykkes. Slå fra for at høre den originale lyd i stedet</string>
   <string name="morphe_vot_yandex_intro_title">Yandex-stemmer</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex både oversætter og taler, så oversættelsesudbyderen bruges kun, indtil Yandex-stemmen er klar.
 
@@ -2978,7 +2999,7 @@ Del aldrig tokenet, da det giver adgang til din Yandex-konto"</string>
   <string name="morphe_vot_yandex_track_downloading">Downloader oversættelsen: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex oversætter</string>
   <string name="morphe_vot_yandex_uploading">Sender lyden til Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, live</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, live-stemme</string>
   <string name="morphe_vot_yandex_voice_live_summary">Kloner den originale stemme så tæt som muligt. Kræver en Yandex-konto</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -846,7 +846,19 @@ Chcete-li přistupovat do Nastavení, povolte tlačítko Nastavení pomocí:
   <string name="morphe_player_top_buttons_background_summary">Zobrazuje pozadí ovládacích tlačítek i za tlačítky v horní části přehrávače, aby zůstala čitelná i přes světlé video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Pozadí ovládacích prvků přehrávače z mléčného skla</string>
-  <string name="morphe_glass_player_control_buttons_summary">Vykreslí pozadí ovládacích tlačítek přehrávače, délku videa, rychlé akce na celou obrazovku, tlačítka přeskočení SponsorBlock, překryv ovládacích gest a náhled při přetáčení jako matné sklo. Vyžaduje Android 12 nebo novější</string>
+  <string name="morphe_glass_player_control_buttons_summary">Vykreslí pozadí ovládacích prvků přehrávače jako mléčné sklo. Vyberte si níže, kde jej použít. Vyžaduje Android 12 nebo novější</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Tlačítka přehrávače</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Vykreslí tlačítka přehrávače a čas videa jako sklo</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Tlačítka mini přehrávače</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Vykreslí tlačítka minimalistického mini přehrávače jako sklo a umožňuje tekuté sklo pro tlačítka všech mini přehrávačů</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Rychlé akce v celledispleji</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Zobrazuje rychlé akce v celledispleji jako sklo</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Tlačítka pro přeskočení SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Zobrazuje tlačítka pro přeskočení SponsorBlock jako sklo</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Vrstva ovládání gesty</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Zobrazuje vrstvu ovládání gesty jako sklo</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Tepelná mapa Seekbaru</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Vykresluje tepelnou mapu zobrazenou při hledání jako sklo</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Hrana skleněných ovládacích prvků přehrávače</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Vykreslí světelnou hranu kolem skla ovládacích prvků přehrávače</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Odstín ovládacích prvků přehrávače z mléčného skla</string>
@@ -1875,8 +1887,12 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_liquid_glass_menus_title">Menu a vyskakovací okna</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Aplikuje efekt tekutého skla na minimalistický mini přehrávač</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplikuje efekt tekutého skla na skleněný navigační panel</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Použije tekuté sklo na skleněné ovládací prvky přehrávače, na náhled při přetáčení a na tlačítka minipřehrávače, pokud jsou zapnuty skleněné ovládací prvky přehrávače</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Tlačítka přehrávače a mini přehrávače</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplikuje tekuté sklo na tlačítka přehrávače a čas videa</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Aplikuje tekuté sklo na tlačítka minimalizovaného přehrávače</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Aplikuje tekuté sklo na rychlé akce v celém obrazu</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Aplikuje tekuté sklo na tlačítka přeskočení SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Aplikuje tekuté sklo na překryv ovládacích prvků posouváním</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Aplikuje tekuté sklo na heatmapu zobrazenou při hledání</string>
   <string name="morphe_liquid_glass_snackbar_summary">Použije tekuté sklo na skleněný snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Zobrazuje tlačítko vyhledávání ve vlastním skleněném kruhu</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Oddělené tlačítko vyhledávání</string>
@@ -2314,6 +2330,9 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_auto_pause_on_screen_lock_off">Vypnuto</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Vždy pozastavit při zamknutí</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pozastavit, pokud není připojeno bezdrátové audio</string>
+  <string name="morphe_media_notification_only_in_background_title">Oznámení médií pouze na pozadí</string>
+  <string name="morphe_media_notification_only_in_background_summary">Zobrazovat oznámení médií až po opuštění aplikace, aby ovládací prvky hudební aplikace zůstaly viditelné během přehrávání videa</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Ponechat Samsung Now Bar nebo oznámení jiného hudebního přehrávače během sledování videa</string>
   <string name="morphe_remove_background_playback_restrictions_title">Odstranit omezení přehrávání na pozadí</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Umožněte přehrávání zvuku při vypnutém displeji, zamčeném telefonu nebo po přepnutí na jinou aplikaci</string>
   <string name="morphe_shorts_disable_background_playback_title">Zakázat přehrávání na pozadí</string>
@@ -2540,8 +2559,8 @@ Pokud si těchto problémů všimnete, vypněte toto nastavení."</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Obnovit staré chování titulků</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Obnovit staré uložení do playlistu</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Vypnout tučné ikony</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 – Obnovit název kanálu pod přehrávačem videa</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Zakázat tučné ikony</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Obnovit název kanálu pod přehrávačem videa</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Spoofovat rozměry zařízení</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Napodobte vyšší rozlišení obrazovky, aby YouTube nabízel možnosti přehrávání ve 1440p nebo 4K</string>
@@ -2948,6 +2967,8 @@ Klepnutím zde otevřete OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Zvuk tohoto videa pro Yandex nelze získat</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex nepřekládá videa delší než 4 hodiny</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex toto video nedokázal přeložit</string>
+  <string name="morphe_vot_yandex_fallback_title">Záložní hlas pro Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Použít jiný hlas, zatímco Yandex připravuje překlad, nebo pokud selže. Vypněte pro přehrání původního zvuku</string>
   <string name="morphe_vot_yandex_intro_title">Hlasy Yandexu</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex překládá i mluví, takže poskytovatel překladu se používá jen do doby, než bude hlas Yandexu připraven.\n\nYandex obdrží odkaz a název každého videa, které přeložíte, a vaši IP adresu. Pokud video dosud nikdo nepřeložil, stáhne se jeho zvuk a odešle se Yandexu. To zabere přibližně 0,7 MB za každou minutu videa, i při mobilních datech"</string>
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
@@ -2969,7 +2990,7 @@ Token nikdy nesdílejte, poskytuje přístup k vašemu účtu Yandex."</string>
   <string name="morphe_vot_yandex_track_downloading">Stahování překladu: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex překládá</string>
   <string name="morphe_vot_yandex_uploading">Odesílání zvuku do Yandexu</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, živě</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, živý hlas</string>
   <string name="morphe_vot_yandex_voice_live_summary">Co nejvěrněji klonuje původní hlas. Vyžaduje účet Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

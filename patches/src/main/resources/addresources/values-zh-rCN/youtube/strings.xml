@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">同时显示播放器顶部按钮背后的控制按钮背景，使其在明亮的视频上依然清晰可见</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">玻璃质感播放器控件背景</string>
-  <string name="morphe_glass_player_control_buttons_summary">为播放器控件按钮、视频时间、全屏快捷操作、SponsorBlock 跳过按钮、滑动控制覆盖层以及拖动进度时显示的热力图绘制磨砂玻璃背景。需要 Android 12 或更高版本</string>
+  <string name="morphe_glass_player_control_buttons_summary">将播放控件的背景绘制为磨砂玻璃。在下方选择使用位置。需要 Android 12 或更高版本</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">播放器按钮</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">将播放器按钮和视频时间绘制为玻璃效果</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">小型播放器按钮</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">将极简小型播放器的按钮绘制为玻璃效果，并允许所有小型播放器的按钮使用流体玻璃效果</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">全屏快捷操作</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">将全屏快捷操作绘制为玻璃效果</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock 跳过按钮</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">将 SponsorBlock 跳过按钮绘制为玻璃效果</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">滑动控制覆盖层</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">将滑动控制覆盖层绘制为玻璃效果</string>
+  <string name="morphe_glass_player_controls_heatmap_title">进度条热力图</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">将进度条跳转时显示的热力图绘制为玻璃效果</string>
   <string name="morphe_glass_player_control_buttons_edge_title">玻璃播放控件边缘</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">在播放控件的玻璃周围绘制光边</string>
   <string name="morphe_glass_player_control_buttons_tint_title">玻璃质感播放器控件色调</string>
@@ -1875,8 +1887,12 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_liquid_glass_menus_title">菜单和弹出窗口</string>
   <string name="morphe_liquid_glass_miniplayer_summary">将液态玻璃效果应用于极简迷你播放器</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">将液态玻璃效果应用于玻璃导航栏</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">如果已开启玻璃播放器控件，则将液态玻璃效果应用于玻璃播放器控件、拖动进度时显示的热力图以及迷你播放器按钮</string>
-  <string name="morphe_liquid_glass_player_buttons_title">播放器和迷你播放器按钮</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">为播放器按钮和视频时间应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">为迷你播放器按钮应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">为全屏快速操作应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">为 SponsorBlock 跳过按钮应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">为滑动控制覆盖层应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_heatmap_summary">为进度条跳转时显示的热力图应用液态玻璃效果</string>
   <string name="morphe_liquid_glass_snackbar_summary">将液态玻璃效果应用于玻璃 Snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">在独立的玻璃圆圈中显示搜索按钮</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">分离式搜索按钮</string>
@@ -2314,6 +2330,9 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_auto_pause_on_screen_lock_off">关闭</string>
   <string name="morphe_auto_pause_on_screen_lock_always">锁定时始终暂停</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">除非连接无线音频，否则暂停</string>
+  <string name="morphe_media_notification_only_in_background_title">仅在后台显示媒体通知</string>
+  <string name="morphe_media_notification_only_in_background_summary">仅在离开应用后显示媒体通知，以便在播放视频时保持音乐应用的媒体控件可见</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">观看视频时保留 Samsung Now Bar 或其他音乐播放器的通知</string>
   <string name="morphe_remove_background_playback_restrictions_title">移除后台播放限制</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">在屏幕关闭、手机锁定或切换到另一个应用后，继续播放音频</string>
   <string name="morphe_shorts_disable_background_playback_title">禁用 Shorts 后台播放</string>
@@ -2539,7 +2558,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_translation_screen_summary">用于翻译实时聊天、评论和帖子的语言和服务</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - 恢复旧版字幕行为</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - 恢复旧的保存到播放列表</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - 恢复旧版“保存到播放列表”</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - 禁用粗体图标</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - 恢复视频播放器下方的频道名称</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
@@ -2948,6 +2967,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">无法获取此视频的音频以供 Yandex 使用</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex 不翻译时长超过 4 小时的视频</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex 无法翻译此视频</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex 备用语音</string>
+  <string name="morphe_vot_yandex_fallback_summary">在 Yandex 准备翻译或翻译失败时使用其他语音。关闭此选项则改为播放原始音频</string>
   <string name="morphe_vot_yandex_intro_title">Yandex 语音</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex 同时提供翻译和语音，因此翻译服务提供方仅在 Yandex 语音准备就绪前使用。\n\nYandex 会接收您翻译的每个视频的链接和标题，以及您的 IP 地址。如果此前没有人翻译过该视频，其音频将被下载并发送给 Yandex。每分钟视频约消耗 0.7 MB 流量，移动数据下同样如此"</string>
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
@@ -2969,7 +2990,7 @@ AVC (H.264)
   <string name="morphe_vot_yandex_track_downloading">正在下载翻译：%s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex 正在翻译</string>
   <string name="morphe_vot_yandex_uploading">正在将音频发送至 Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex，实时</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex，实时语音</string>
   <string name="morphe_vot_yandex_voice_live_summary">尽可能接近原始声音地克隆语音。需要 Yandex 账户</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

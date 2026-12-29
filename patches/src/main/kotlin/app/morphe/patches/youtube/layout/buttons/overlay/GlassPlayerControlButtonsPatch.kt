@@ -58,6 +58,12 @@ val glassPlayerControlButtonsPatch = patch(
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_glass_player_control_buttons", summary = true),
+                    SwitchPreference("morphe_glass_player_controls_player_buttons", summary = true),
+                    SwitchPreference("morphe_glass_player_controls_miniplayer_buttons", summary = true),
+                    SwitchPreference("morphe_glass_player_controls_quick_actions", summary = true),
+                    SwitchPreference("morphe_glass_player_controls_skip_buttons", summary = true),
+                    SwitchPreference("morphe_glass_player_controls_swipe_overlay", summary = true),
+                    SwitchPreference("morphe_glass_player_controls_heatmap", summary = true),
                     SwitchPreference("morphe_glass_player_control_buttons_edge", summary = true),
                     ListPreference(
                         key = "morphe_glass_player_control_buttons_tint",
@@ -69,6 +75,18 @@ val glassPlayerControlButtonsPatch = patch(
         )
 
         addQuickActionsContainerHook("$EXTENSION_CLASS->onQuickActionsContainer(Landroid/view/ViewGroup;)V")
+
+        // The glass shows the thumbnail while it covers the video, and not the last frame of the video.
+        VideoCoverFingerprint.let {
+            val scaleTypeCall = it.instructionMatches.last()
+            val coverRegister = scaleTypeCall.getInstruction<FiveRegisterInstruction>().registerC
+
+            it.method.addInstruction(
+                scaleTypeCall.index + 1,
+                "invoke-static { v$coverRegister }, " +
+                        "$EXTENSION_CLASS->onVideoCoverCreated(Landroid/widget/ImageView;)V"
+            )
+        }
 
         // The app draws the heatmap with one of several styles, and every style draws its shapes as paths.
         HeatmapDrawFingerprint.let {

@@ -846,7 +846,19 @@ Lai piekļūtu iestatījumiem, iespējojiet Iestatījumu pogu šeit:
   <string name="morphe_player_top_buttons_background_summary">Rāda arī vadības pogu fonu aiz pogām spēlētāja augšdaļā, lai tās paliktu lasāmas uz gaiša video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Stikla atskaītes vadības fona krāsa</string>
-  <string name="morphe_glass_player_control_buttons_summary">Atskaņotāja vadības pogas, video laiku, pilnekrāna ātrās darbības, SponsorBlock izlaišanas pogas, vilkšanas vadības pārklājumu un meklēšanas laikā rādīto karstuma karti zīmē kā matētu stiklu. Nepieciešams Android 12 vai jaunāka versija</string>
+  <string name="morphe_glass_player_control_buttons_summary">Zīmē atskaņotāja vadības pogu fonu kā matēnu stiklu. Zemāk izvēlieties, kur to izmantot. Nepieciešams Android 12 vai jaunāka versija</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Atskaņotāja pogas</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Zīmē atskaņotāja pogas un video laiku kā stiklu</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniatūrā atskaņotāja pogas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Zīmē minimalistiskā miniatūrā atskaņotāja pogas kā stiklu un ļauj izmantot šķidro stiklu visu miniatūrā atskaņotāju pogām</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Pilnekrāna ātrās darbības</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Attēla pilnekrāna ātrās darbības kā stikla</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock izlaišanas pogas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Attēla SponsorBlock izlaišanas pogas kā stikla</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Vilkšanas kontroles pārklājums</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Attēla vilkšanas kontroles pārklājums kā stikla</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbara siltumkarte</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Zīmē siltumkarte, kas tiek rādīta meklēšanas laikā, kā stikls</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Stikla atskaitītāja vadības malas</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Zīmē gaišu malu ap atskaitītāja vadības stiklu</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Stikla atskaītes vadības tonis</string>
@@ -1878,8 +1890,12 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_liquid_glass_menus_title">Izvēlnes un uznirstošie logi</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Pielieto šķidruma stikla efektu stikla minimalistiskajam miniplejerim</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Pielieto šķidruma stikla efektu stikla navigācijas joslai</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Šķidro stiklu piemēro stikla atskaņotāja vadības pogām, meklēšanas laikā rādītajai karstuma kartei un mini atskaņotāja pogām, ja ieslēgtas stikla atskaņotāja vadības pogas</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Atskaitītāja un minimālā atskaitītāja pogas</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Pielieto šķidro stiklu atskaitītāja pogām un video laikam</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Pielieto šķidro stiklu minimizētā atskaitītāja pogām</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Pielieto šķidro stiklu piln ekrāna ātrās darbībām</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Pielieto šķidro stiklu SponsorBlock izlaišanas pogām</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Pielieto šķidro stiklu slaucīšanas vadības pārklājumam</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Pielieto šķidro stiklu siltumkartē, kas rādīta meklēšanas laikā</string>
   <string name="morphe_liquid_glass_snackbar_summary">Šķidro stiklu piemēro stikla ziņojumu joslai</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Rāda meklēšanas pogu savā stikla apļā</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Atdalīta meklēšanas poga</string>
@@ -2317,6 +2333,9 @@ Saraksts tiek lejupielādēts no GitHub, un video tiek filtrēti jūsu ierīcē"
   <string name="morphe_auto_pause_on_screen_lock_off">Izslēgts</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Vienmēr apturēt, kad bloķēta</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Apturēt, ja nav pievienots bezvadu audio</string>
+  <string name="morphe_media_notification_only_in_background_title">Multivides paziņojums tikai fonā</string>
+  <string name="morphe_media_notification_only_in_background_summary">Rādīt multivides paziņojumu tikai pēc lietotnes atstāšanas, lai mūzikas lietotnes multivides vadīklas paliktu redzamas, kamēr tiek atskaņots video</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Saglabāt Samsung Now Bar vai cita mūzikas atskaņotāja paziņojumu, kamēr skatāties video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Noņemt atskaņošanas fonā ierobežojumus</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Turpini atskaņot audio ar izslēgtu ekrānu, kamēr tālrunis ir bloķēts vai pēc pārejas uz citu lietotni</string>
   <string name="morphe_shorts_disable_background_playback_title">Atspējot atskaņošanu fonā</string>
@@ -2541,10 +2560,10 @@ Ja pamanāt šīs problēmas, izslēdziet šo iestatījumu."</string>
   <string name="morphe_shorts_player_screen_summary">Izvēlieties, kuras komponentes parādās Shorts plejerā</string>
   <string name="morphe_translation_screen_summary">Valoda un pakalpojums, ko izmanto tiešraides tērzēšanas, komentāru un ierakstu tulkošanai</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Atjaunot veco titru darbību</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Atjaunot veco saglabājumu sarakstā</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Atjaunot veco subtitru darbību</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Atjaunot veco saglabāšanu atskaņošanas sarakstā</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">Atslēgt treknās ikonas</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Atjaunot kanāla nosaukumu zem video plejera</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Atjaunot kanāla nosaukumu zem video atskaņotāja</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Imitēt ierīces izmērus</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Viltojiet lielāku ekrāna izšķirtspēju, lai YouTube piedāvātu 1440p vai 4K atskaņošanas iespējas</string>
@@ -2951,6 +2970,8 @@ Pieskarieties šeit, lai atvērtu OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Nevarēja iegūt šī video audio Yandex vajadzībām</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex netulko video, kas garāki par 4 stundām</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex nevarēja tulkot šo video</string>
+  <string name="morphe_vot_yandex_fallback_title">Rezerves balss Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Izmantot citu balsi, kamēr Yandex sagatavo tulkojumu vai ja tas neizdodas. Izslēdziet, lai dzirdētu oriģinālo audio</string>
   <string name="morphe_vot_yandex_intro_title">Yandex balsis</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex gan tulko, gan runā, tāpēc tulkošanas nodrošinātājs tiek izmantots tikai līdz brīdim, kad Yandex balss ir gatava.
 
@@ -2978,7 +2999,7 @@ Nekad nekopīgojiet marķieri, jo tas piešķir piekļuvi jūsu Yandex kontam"</
   <string name="morphe_vot_yandex_track_downloading">Lejupielādē tulkojumu: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex tulko</string>
   <string name="morphe_vot_yandex_uploading">Audio nosūta uz Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, tiešraide</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, tiešraides balss</string>
   <string name="morphe_vot_yandex_voice_live_summary">Pēc iespējas precīzāk klonē oriģinālo balsi. Nepieciešams Yandex konts</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

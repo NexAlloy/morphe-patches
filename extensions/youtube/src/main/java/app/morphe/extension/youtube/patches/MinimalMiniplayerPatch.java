@@ -1984,7 +1984,7 @@ public final class MinimalMiniplayerPatch {
                 if (glassBackdrop == null) {
                     glassBackdrop = new GlassBackdrop("GlassMinimalMiniplayer", GLASS_BLUR_RADIUS);
                 }
-                glassBackdrop.draw(canvas, container, viewsBehind, background);
+                glassBackdrop.draw(canvas, container, viewsBehind, background, null);
             } catch (Exception ex) {
                 backdropFailed = true;
                 Logger.printException(() -> "Glass miniplayer backdrop failure", ex);
@@ -2460,7 +2460,9 @@ public final class MinimalMiniplayerPatch {
         background.setPaddingMode(LayerDrawable.PADDING_MODE_STACK);
 
         // On the video of the glass bar, the circle is drawn over the blurred video, as the player buttons.
-        button.setBackground(overVideo && GLASS ? GlassPlayerControlsPatch.toGlass(background) : background);
+        button.setBackground(overVideo && GLASS
+                ? GlassPlayerControlsPatch.toGlass(background, GlassPlayerControlsPatch.Surface.MINIPLAYER_BUTTONS)
+                : background);
         GlassPlayerControlsPatch.setLiquidGlass(button, false);
 
         ViewAnimations.applyPressEffect(button);

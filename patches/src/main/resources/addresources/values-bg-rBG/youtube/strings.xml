@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Показва фона на бутоните за управление и зад бутоните в горната част на плейъра, така че те да останат четими върху светло видео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Фон на стъклени контроли на плейъра</string>
-  <string name="morphe_glass_player_control_buttons_summary">Рисува фона на бутоните за управление на плейъра, времето на видеото, бързите действия на цял екран, бутоните за пропускане на SponsorBlock, слоя за контрол с плъзгане и топлинната карта, показвана при търсене, като матово стъкло. Изисква Android 12 или по-нов</string>
+  <string name="morphe_glass_player_control_buttons_summary">Изчертава фоновото изображение на контролите на плейъра като матирано стъкло. Изберете по-долу къде да го използвате. Изисква Android 12 или по-нова версия</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Бутони на плейъра</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Изчертава бутоните на плейъра и времето на видеото като стъкло</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Бутони на миниплейъра</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Изчертава бутоните на минималистичния миниплейър като стъкло и позволява течно стъкло за бутоните на всички миниплейъри</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Бързите действия в пълноекранен режим</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Изчертава бързите действия в пълноекранен режим като стъкло</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Бутони за прескачане на SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Изчертава бутоните за прескачане на SponsorBlock като стъкло</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Послоен панел с плъзгащи контроли</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Изчертава послойния панел с плъзгащи контроли като стъкло</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Топлинна карта на Seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Изчертава топлинната карта, показана по време на превъртането, като стъкло</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Ръб на стъклени контроли на плейъра</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Изчертава светлинен ръб около стъклото на контролите на плейъра</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Цвят на стъклените контроли на плейъра</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">Менюта и изскачащите прозорци</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Прилага течно стъкло към стъкления минималистичен миниплейър</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Прилага течно стъкло към стъклената навигационна лента</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Прилага течно стъкло върху стъклените контроли на плейъра, топлинната карта, показвана при търсене, и бутоните на миниплейъра, ако стъклените контроли на плейъра са включени</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Бутони на плеера и миниплеера</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Прилага течно стъкло към бутоните на плейъра и времето на видеото</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Прилага течно стъкло към бутоните на миниплейъра</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Прилага течно стъкло към бързите действия на цял екран</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Прилага течно стъкло към бутоните за прескачане на SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Прилага течно стъкло към оверлея за управление чрез плъзгане</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Прилага течно стъкло към топлинната карта, показана по време на търсенето</string>
   <string name="morphe_liquid_glass_snackbar_summary">Прилага течно стъкло върху стъкления snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Показва бутон за търсене в собствен стъклен кръг</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Отделен бутон за търсене</string>
@@ -2317,6 +2333,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Изключено</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Винаги поставяне на пауза при заключено устройство</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Поставяне на пауза, освен ако не е свързано безжично аудио устройство</string>
+  <string name="morphe_media_notification_only_in_background_title">Известие за медия само във фонов режим</string>
+  <string name="morphe_media_notification_only_in_background_summary">Показвайте известието за медия само след напускане на приложението, за да остават видими контролите за медия на музикално приложение, докато се възпроизвежда видео</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Запазвайте Samsung Now Bar или известието на друг музикален плейър, докато гледате видео</string>
   <string name="morphe_remove_background_playback_restrictions_title">Премахване на ограниченията за възпроизвеждане във фонов режим</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Поддържайте възпроизвеждането на аудио при изключен екран, докато телефонът е заключен или след превключване към друго приложение</string>
   <string name="morphe_shorts_disable_background_playback_title">Забраняване на възпроизвеждането във фонов режим</string>
@@ -2543,8 +2562,8 @@ Second \"item\" text"</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Възстановяване на старото поведение на субтитрите</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Възстановяване на стария запис в плейлист</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Изключване на удебеляване на иконите</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Възстановяване на името на канала под плейъра на видео</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Деактивиране на получерните икони</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Възстановяване на името на канала под видеоплейъра</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Имитиране на размерите на устройството</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Симулирайте по-голяма резолюция на екрана, за да предложи YouTube опции за възпроизвеждане в 1440p или 4K</string>
@@ -2951,6 +2970,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">Аудиото на това видео не можа да бъде получено за Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex не превежда видеа по-дълги от 4 часа</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex не можа да преведе това видео</string>
+  <string name="morphe_vot_yandex_fallback_title">Резервен глас за Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Използвайте друг глас, докато Yandex подготвя превода, или ако той не успее. Изключете, за да чуете оригиналното аудио</string>
   <string name="morphe_vot_yandex_intro_title">Гласове на Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex едновременно превежда и озвучава, затова доставчикът на превод се използва само докато гласът на Yandex не е готов.
 
@@ -2978,7 +2999,7 @@ Yandex получава линка и заглавието на всяко ви�
   <string name="morphe_vot_yandex_track_downloading">Изтегля се преводът: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex превежда</string>
   <string name="morphe_vot_yandex_uploading">Аудиото се изпраща към Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, на живо</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, глас на живо</string>
   <string name="morphe_vot_yandex_voice_live_summary">Копира максимално точно оригиналния глас. Изисква акаунт в Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
