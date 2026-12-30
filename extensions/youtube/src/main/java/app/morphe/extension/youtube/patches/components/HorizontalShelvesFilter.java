@@ -11,6 +11,7 @@ import java.util.Collections;
 import java.util.Set;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -28,6 +29,8 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings("unused")
 public final class HorizontalShelvesFilter extends Filter {
+    private static final String CELL_PATH = "|CellType|";
+
     /**
      * Identifiers of the shelves hidden outside the player.
      * <p>
@@ -77,6 +80,7 @@ public final class HorizontalShelvesFilter extends Filter {
     private final ByteArrayFilterGroupList descriptionBuffers = new ByteArrayFilterGroupList();
     private final ByteArrayFilterGroupList generalBuffers = new ByteArrayFilterGroupList();
     private final ByteArrayFilterGroup moviesSection;
+    private final ByteArrayFilterGroup postsBuffer;
     private final ByteArrayFilterGroup yourVideosShelf;
 
     public HorizontalShelvesFilter() {
@@ -97,7 +101,11 @@ public final class HorizontalShelvesFilter extends Filter {
         descriptionBuffers.addAll(
                 new ByteArrayFilterGroup(
                         Settings.HIDE_ATTRIBUTES_SECTION,
-                        "cell_video_attribute"
+                        new String[]{"cell_video_attribute"},
+                        // A shelf with a single item, such as the only song of a video, does not have
+                        // the template name of the item. It has the item as a field of the shelf,
+                        // so the key of the field (482513220) is used.
+                        new byte[]{(byte) 0xA2, (byte) 0x94, (byte) 0xD2, (byte) 0xB0, 0x0E}
                 ),
                 new ByteArrayFilterGroup(
                         Settings.HIDE_QUIZZES_SECTION,
@@ -134,6 +142,11 @@ public final class HorizontalShelvesFilter extends Filter {
                 MOVIES_PAGE_URL
         );
 
+        postsBuffer = new ByteArrayFilterGroup(
+                null,
+                "post_base_wrapper_slim.e"
+        );
+
         yourVideosShelf = new ByteArrayFilterGroup(
                 Settings.HIDE_ACCOUNT_MENU_YOUR_VIDEOS,
                 // Browse id of the Your videos page.
@@ -167,6 +180,15 @@ public final class HorizontalShelvesFilter extends Filter {
             }
         }
         return hide;
+    }
+
+    /**
+     * The items of the shelf are also cells, so their paths have the same end as the path of the shelf.
+     *
+     * @return If the path is the root of the shelf: {@code identifier|hash|CellType|}.
+     */
+    static boolean isShelfRoot(CharSequence path) {
+        return Utils.indexOf(path, CELL_PATH, 0) == path.length() - CELL_PATH.length();
     }
 
     private boolean isPlayerOrDescription() {
@@ -207,6 +229,17 @@ public final class HorizontalShelvesFilter extends Filter {
             if (isPlayerOrDescription()) {
                 return true;
             }
+        }
+        // The posts of the Subscriptions tab can be in a horizontal shelf, and have their own setting.
+        // Only the root of the shelf holds the buffer of the whole shelf, so the parts below it can't
+        // tell if the shelf has posts. A shelf without posts is still hidden by its root.
+        if (Settings.HIDE_HORIZONTAL_SHELVES.get()
+                && !Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get()
+                && WatchedVideoFilter.getCurrentPage(contextInterface) == WatchedVideoFilter.Screen.SUBSCRIPTIONS
+                && (postsBuffer.check(buffer).isFiltered()
+                || !(RenderNextElementsPatch.isRenderNextContext(contextInterface)
+                || isShelfRoot(path)))) {
+            return false;
         }
         return hideShelves(contextInterface, identifier);
     }
